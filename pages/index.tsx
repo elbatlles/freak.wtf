@@ -22,7 +22,7 @@ const Home = ({ posts }: { posts: PostSummary[] }) => {
   return (
     <Layout>
       <HeroSection locale={locale} />
-      <Stack gap={{ base: 20, md: 28 }} mt={{ base: 16, md: 24 }}>
+      <Stack gap={{ base: 20, md: 28 }} mt={14}>
         <AboutSection />
 
         <Box as="section">

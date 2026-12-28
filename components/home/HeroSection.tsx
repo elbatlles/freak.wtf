@@ -20,6 +20,9 @@ const VoxelMeHomepage = dynamic(() => import('./VoxelMeHomepage'), {
   ssr: false
 })
 
+// The viewport minus the navbar and the peek of the next section
+const HERO_HEIGHT = 'min(100svh - 176px, 760px)'
+
 const TOGGLE_OPTIONS = [
   { label: '◎ 3D', value: false },
   { label: '> terminal', value: true }
@@ -88,12 +91,12 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
         base: 'minmax(0, 1fr)',
         md: 'minmax(0, 7fr) minmax(0, 5fr)'
       }}
-      templateRows={{ md: '1fr auto 1fr' }}
+      templateRows={{ md: 'auto auto 1fr' }}
       columnGap={{ md: 8, lg: 12 }}
       rowGap={6}
       // Leaves the top of the next section in view, so there is a reason to
       // scroll
-      minH={{ md: 'min(calc(100svh - 160px), 760px)' }}
+      minH={{ md: `calc(${HERO_HEIGHT})` }}
       borderBottom={{ md: '1px solid' }}
       borderColor={{ md: 'line' }}
     >
@@ -164,8 +167,9 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
         gridArea={{ base: 'panel', md: 'model' }}
         display={{ base: showTerminal ? 'none' : 'block', md: 'block' }}
         position="relative"
-        h={{ base: '400px', md: 'auto' }}
-        mt={{ md: 8 }}
+        // Fixed, so the model doesn't rescale when the terminal opens up
+        h={{ base: '400px', md: `calc(${HERO_HEIGHT} - 32px)` }}
+        alignSelf="end"
       >
         <Box
           aria-hidden
@@ -179,7 +183,8 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
           alt="Angel Batlles"
           fill
           unoptimized
-          loading="lazy"
+          loading="eager"
+          fetchPriority="high"
           style={{
             objectFit: 'contain',
             objectPosition: 'bottom',

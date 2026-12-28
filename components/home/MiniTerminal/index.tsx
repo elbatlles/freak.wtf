@@ -163,7 +163,11 @@ export default function MiniTerminal({ locale = 'en' }: MiniTerminalProps) {
       cursor="text"
       onClick={() => inputRef.current?.focus()}
       // Opens up once there is a conversation to read
-      h={isFresh ? { base: '270px', md: '236px' } : '380px'}
+      h={
+        isFresh
+          ? { base: '270px', md: '236px' }
+          : { base: '360px', md: '300px' }
+      }
       transition="height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)"
       display="flex"
       flexDirection="column"
