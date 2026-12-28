@@ -1,51 +1,33 @@
+import { Box, Button, Heading, Text } from '@chakra-ui/react'
 import type { GetStaticProps } from 'next'
-import {
-  Box,
-  Button,
-  Container,
-  Heading,
-  Separator,
-  Text
-} from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
+import Layout from '../components/layouts/article'
+import { PixelScatter } from '../components/motion/PixelScatter'
+import { primaryButton } from '../lib/brand'
 import { getI18nProps } from '../lib/i18n'
 
 const NotFound = () => {
   const t = useTranslations('notFound')
   return (
-    <Container pt={20} pb={10}>
-      <Text
-        fontFamily="mono"
-        fontSize="sm"
-        color="phosphor.400"
-        letterSpacing="0.1em"
-        mb={2}
+    <Layout>
+      <Box h={{ base: '200px', md: '340px' }} mb={{ base: 4, md: 6 }}>
+        <PixelScatter text="404" />
+      </Box>
+      <Heading
+        as="h1"
+        fontSize={{ base: '3xl', md: '4xl' }}
+        letterSpacing="-0.02em"
       >
-        ERROR 404
-      </Text>
-      <Heading as="h1" fontFamily="heading" size="2xl" mb={2}>
         {t('heading')}
       </Heading>
-      <Text color="text-muted" maxW="md">
+      <Text mt={3} color="text-muted" maxW="60ch">
         {t('description')}
       </Text>
-      <Separator my={6} />
-
-      <Box my={6} textAlign="center">
-        <NextLink href="/">
-          <Button
-            borderRadius="md"
-            bg="phosphor.400"
-            color="#0a0e0b"
-            fontWeight="semibold"
-            _hover={{ bg: 'phosphor.300' }}
-          >
-            {t('back')}
-          </Button>
-        </NextLink>
-      </Box>
-    </Container>
+      <Button asChild mt={7} {...primaryButton}>
+        <NextLink href="/">{t('back')}</NextLink>
+      </Button>
+    </Layout>
   )
 }
 

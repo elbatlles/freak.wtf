@@ -29,7 +29,7 @@
     "blogSubtitle": "Tutorials and experiences",
     "readMore": "Read →",
     "alwaysOpen": "Always open to new ideas",
-    "experimentsBtn": "Go to the Lab →",
+    "experimentsBtn": "Go to the Lab",
     "nowTitle": "Now",
     "nowStatus": "Building at Travelport",
     "nowDetail": "AI-assisted product experiences. Memory-driven interfaces.",
@@ -38,7 +38,11 @@
     "aboutDescription": "Software engineer building weird systems, AI agents and fast interfaces.",
     "aboutContext": "Currently at Travelport. Previously shipped MVPs for startups from scratch.",
     "locationBadge": "Barcelona, Spain",
-    "jobBadge": "Senior Developer @ Travelport"
+    "jobBadge": "Senior Developer @ Travelport",
+    "selectedWork": "Selected projects",
+    "allWork": "See all experience",
+    "latestPosts": "Latest posts",
+    "allPosts": "Go to the blog"
   },
   "work": {
     "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts",
@@ -86,8 +90,11 @@
       "tips": "Tips & Tricks",
       "career": "Career",
       "crypto": "Crypto",
-      "tools": "Tools"
-    }
+      "tools": "Tools",
+      "architecture": "Architecture"
+    },
+    "minRead": "{min} min read",
+    "nextPost": "Keep reading"
   },
   "works": {
     "backToWorks": "Past projects",
@@ -111,12 +118,28 @@
     "textWeatherApp": "Weather forecast app built to practise React with Redux for state management, Jest for unit testing, and the useEffect hook for async API calls to a public weather API.",
     "textLittlebox": "E-commerce platform for a subscription box brand targeting camping and outdoor enthusiasts. Built with PHP and PrestaShop, with custom subscription logic and seasonal catalogue management.",
     "textCryptoTracker": "Mobile app built with React Native that lists live cryptocurrency prices and market data, pulling from a public API. A practical project to explore cross-platform mobile development.",
-    "textScrapper": "Automation script written in JavaScript using Selenium to monitor available slots in my CrossFit gym and automatically book a spot when one opens up — so I never miss a class."
+    "textScrapper": "Automation script written in JavaScript using Selenium to monitor available slots in my CrossFit gym and automatically book a spot when one opens up — so I never miss a class.",
+    "namePersonal": "Personal website",
+    "year": "Year",
+    "stack": "Stack",
+    "role": "Role",
+    "location": "Location",
+    "links": "Links",
+    "backExperience": "Experience",
+    "backLab": "Lab",
+    "nextProject": "Next project",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {n}",
+    "screenshot": "Screenshot {n} of {name}",
+    "video": "{name} video",
+    "travelportRoleName": "Software Development Engineer",
+    "travelportPlace": "Barcelona, Spain (hybrid)"
   },
   "navbar": {
     "experience": "Experience",
     "experiments": "Lab",
-    "writing": "Writing",
+    "writing": "Blog",
     "source": "Source",
     "timeline": "Timeline",
     "select": "Select"
@@ -127,13 +150,16 @@
     "travelportBadge": "Current",
     "travelportRole": "Software Development Engineer · Barcelona",
     "travelportDescription": "Building plugin workflows and platform SDKs for a global travel commerce company. Working on developer tooling, API integrations and frontend performance for products used by airlines, hotels and travel agencies worldwide.",
-    "travelportCta": "View details →",
+    "travelportCta": "View details",
     "kumux": "At Kumux",
     "grafix": "At Grafix",
     "kumuxText": "Corporate website for Kumux built with Gatsby and JavaScript.",
     "textAppkumux": "Internal app for lighting designers, built in pure React.",
     "textAQD": "B2B e-commerce for an industrial safety products distributor, built with PHP and PrestaShop.",
-    "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts."
+    "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts.",
+    "lead": "Working in software since 2011: from PHP online shops to SDKs for a global travel platform.",
+    "kumuxTitle": "Kumux website",
+    "appKumuxTitle": "App for designers"
   },
   "experiments": {
     "title": "Lab",
@@ -146,7 +172,12 @@
     "homeAssistant": "Home automation setup using Home Assistant. Devices, automations and dashboards for the house. More hobby than project.",
     "textPideme": "SaaS platform for restaurants: QR menu, table ordering and integrated payment. A freelance project that taught me a lot about product and clients.",
     "textMedia": "Telemedicine platform with AI-assisted diagnostics built for the Chilean health system. Developed with React, Gatsby and Strapi.",
-    "textPersonal": "Previous personal portfolio and services website built with Next.js and TypeScript."
+    "textPersonal": "Previous personal portfolio and services website built with Next.js and TypeScript.",
+    "lead": "What I build on my own: agents, automation and the odd obsession.",
+    "learningProjects": "Learning projects",
+    "active": "Active",
+    "hobby": "Hobby",
+    "ongoing": "no end date"
   },
   "timeline": {
     "title": "My Timeline",
@@ -246,7 +277,8 @@
   },
   "footer": {
     "timeline": "Timeline",
-    "rights": "All Rights Reserved."
+    "rights": "All Rights Reserved.",
+    "lead": "Got something in mind? Write to me."
   },
   "notFound": {
     "heading": "Not found",
@@ -277,6 +309,10 @@
     "404": {
       "title": "Page not found - Angel Batlles",
       "description": "This page does not exist or was moved. Head back home to keep exploring."
+    },
+    "500": {
+      "title": "Server error - Angel Batlles",
+      "description": "The server hit an error. Try again in a moment."
     }
   },
   "terminal": {
@@ -295,6 +331,23 @@
     ],
     "thinking": "thinking...",
     "errorConnect": "  Connection error. Please try again.",
-    "errorDisconnect": "  Could not connect."
+    "errorDisconnect": "  Could not connect.",
+    "send": "Send"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "mainNav": "Main",
+    "today": "today",
+    "website": "Visit site",
+    "source": "View source",
+    "email": "Email",
+    "opensNew": "opens in a new tab"
+  },
+  "serverError": {
+    "heading": "Something broke",
+    "description": "The server hit an error. Try again in a moment."
   }
 }

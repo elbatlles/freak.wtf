@@ -5,8 +5,6 @@ import {
   GridItem,
   Heading,
   HStack,
-  Icon,
-  Text,
   useBreakpointValue,
   VStack
 } from '@chakra-ui/react'
@@ -15,8 +13,9 @@ import dynamic from 'next/dynamic'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
-import { IoReader } from 'react-icons/io5'
-import { LuChevronRight } from 'react-icons/lu'
+import { outlineButton, primaryButton } from '../../lib/brand'
+import { Prompt } from '../PageHeader'
+import { ArrowIcon } from '../SectionHeading'
 
 const MotionBox = motion.create(Box)
 
@@ -26,7 +25,8 @@ const VoxelMeHomepage = dynamic(() => import('./VoxelMeHomepage'), {
 })
 const MiniTerminal = dynamic(() => import('./MiniTerminal'), {
   ssr: false,
-  loading: () => <Box />
+  // Same height as the terminal, so nothing jumps when it arrives
+  loading: () => <Box h={{ base: '360px', md: '300px' }} />
 })
 
 const TOGGLE_OPTIONS = [
@@ -40,8 +40,7 @@ interface HeroSectionProps {
 
 export const HeroSection = ({ locale }: HeroSectionProps) => {
   const t = useTranslations('home')
-  // "Software engineer / AI & CrossFit / Always in beta" → styled segments,
-  // last one highlighted in phosphor.
+  // "Software engineer / AI & CrossFit / Always in beta": one line each
   const segments = (t('subName') as string).split('/')
   // Default to terminal on mobile so Three.js doesn't block initial load.
   // On desktop, Three.js is deferred via requestIdleCallback.
@@ -87,67 +86,37 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
   }, [])
 
   return (
-    <Box mb={{ base: 8, md: 12 }}>
+    <Box>
       <Grid
         templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }}
         gap={{ base: 6, md: 6 }}
         alignItems="center"
       >
         <GridItem colSpan={{ base: 1, md: 2 }} minW={0} overflow="hidden">
-          <VStack align="stretch" gap={5} w="full" minW={0}>
-            {/* Subheading */}
-            <MotionBox
-              w="full"
-              initial={{ y: 10 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-            >
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: '2xs', md: 'xs' }}
-                letterSpacing="0.08em"
-                mb={3}
-                userSelect="none"
-              >
-                <Text as="span" color="gray.500">
-                  ~/
-                </Text>
-                <Text as="span" color="phosphor.300">
-                  angel
-                </Text>
-                <Text as="span" color="gray.500">
-                  :~$
-                </Text>
-              </Text>
+          <VStack align="stretch" gap={6} w="full" minW={0}>
+            <Box>
+              <Prompt path="angel" />
               <Heading
                 as="h1"
-                fontFamily="heading"
-                fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }}
+                fontSize={{ base: '4xl', md: '5xl', lg: '6xl' }}
                 fontWeight="bold"
-                lineHeight={1.15}
-                letterSpacing="-0.02em"
-                mb={1}
+                lineHeight={1.05}
+                letterSpacing="-0.03em"
               >
-                {segments.map((seg, i) => {
-                  const isLast = i === segments.length - 1
-                  return (
-                    <Box as="span" key={seg}>
-                      <Box
-                        as="span"
-                        color={isLast && segments.length > 1 ? 'phosphor.300' : 'gray.100'}
-                      >
-                        {seg.trim()}
-                      </Box>
-                      {!isLast && (
-                        <Box as="span" color="phosphor.700" mx={{ base: 1, md: 2 }}>
-                          /
-                        </Box>
-                      )}
-                    </Box>
-                  )
-                })}
+                {segments.map((segment, i) => (
+                  <Box
+                    as="span"
+                    display="block"
+                    key={segment}
+                    color={
+                      i === segments.length - 1 ? 'phosphor.300' : 'gray.50'
+                    }
+                  >
+                    {segment.trim()}
+                  </Box>
+                ))}
               </Heading>
-            </MotionBox>
+            </Box>
 
             {/* Mobile toggle */}
             <HStack display={{ base: 'flex', md: 'none' }} gap={2} mt={-1}>
@@ -155,8 +124,9 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
                 <Box
                   key={label}
                   as="button"
+                  aria-pressed={showTerminal === value}
                   px={3}
-                  py={1}
+                  py={2}
                   borderRadius="md"
                   fontSize="xs"
                   fontFamily="mono"
@@ -172,7 +142,7 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
                       ? 'rgba(96,224,128,0.12)'
                       : 'transparent'
                   }
-                  color={showTerminal === value ? 'phosphor.300' : 'gray.500'}
+                  color={showTerminal === value ? 'phosphor.300' : 'gray.400'}
                   onClick={() => {
                     setShowTerminal(value)
                     // Trigger Three.js load when user explicitly requests 3D
@@ -226,42 +196,15 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
               </MotionBox>
             )}
 
-            {/* Action buttons */}
-            <HStack gap={{ base: 2, md: 4 }} flexWrap="wrap">
-              <NextLink href="/experience" passHref>
-                <Button
-                  size={{ base: 'md', md: 'lg' }}
-                  borderRadius="md"
-                  bg="phosphor.400"
-                  color="#0a0e0b"
-                  fontWeight="semibold"
-                  _hover={{
-                    bg: 'phosphor.300',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 8px 28px rgba(96,224,128,0.28)'
-                  }}
-                  transition="all 0.25s ease"
-                >
-                  {t('bottomPortfolio')} <LuChevronRight />
-                </Button>
-              </NextLink>
-              <NextLink href="/blog" passHref>
-                <Button
-                  size={{ base: 'md', md: 'lg' }}
-                  variant="outline"
-                  borderRadius="md"
-                  borderColor="phosphor.600"
-                  color="phosphor.300"
-                  _hover={{
-                    bg: 'rgba(96,224,128,0.1)',
-                    borderColor: 'phosphor.400',
-                    transform: 'translateY(-2px)'
-                  }}
-                  transition="all 0.25s ease"
-                >
-                  Blog <Icon as={IoReader} />
-                </Button>
-              </NextLink>
+            <HStack gap={3} flexWrap="wrap">
+              <Button asChild size="lg" {...primaryButton}>
+                <NextLink href="/experience" className="group">
+                  {t('bottomPortfolio')} <ArrowIcon />
+                </NextLink>
+              </Button>
+              <Button asChild size="lg" variant="outline" {...outlineButton}>
+                <NextLink href="/blog">Blog</NextLink>
+              </Button>
             </HStack>
           </VStack>
         </GridItem>

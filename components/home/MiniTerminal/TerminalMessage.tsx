@@ -5,16 +5,16 @@ import type { Message } from './types'
 
 export function BlinkingCursor() {
   return (
-        <Text
-          as="span"
-          display="inline-block"
-          w="7px"
-          h="13px"
-          bg="phosphor.300"
-          ml="1px"
-          verticalAlign="text-bottom"
-          style={{ animation: 'blink 0.8s step-end infinite' }}
-        />
+    <Text
+      as="span"
+      display="inline-block"
+      w="7px"
+      h="13px"
+      bg="phosphor.300"
+      ml="1px"
+      verticalAlign="text-bottom"
+      style={{ animation: 'blink 0.8s step-end infinite' }}
+    />
   )
 }
 

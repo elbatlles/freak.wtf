@@ -29,7 +29,7 @@
     "blogSubtitle": "Tutoriales y experiencias",
     "readMore": "Leer →",
     "alwaysOpen": "Siempre abierto a nuevas ideas",
-    "experimentsBtn": "Ir al Lab →",
+    "experimentsBtn": "Ir al Lab",
     "nowTitle": "Ahora",
     "nowStatus": "Construyendo en Travelport",
     "nowDetail": "Experiencias de producto con IA. Interfaces con memoria.",
@@ -38,7 +38,11 @@
     "aboutDescription": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos.",
     "aboutContext": "Actualmente en Travelport. Antes lanzando MVPs para startups de cero.",
     "locationBadge": "Barcelona, España",
-    "jobBadge": "Senior Developer @ Travelport"
+    "jobBadge": "Senior Developer @ Travelport",
+    "selectedWork": "Proyectos destacados",
+    "allWork": "Ver toda la experiencia",
+    "latestPosts": "Últimos posts",
+    "allPosts": "Ver el blog"
   },
   "work": {
     "textLittlebox": "E-commerce para una marca de cajas de suscripción para el sector camping",
@@ -86,8 +90,11 @@
       "tips": "Tips y Trucos",
       "career": "Carrera",
       "crypto": "Crypto",
-      "tools": "Herramientas"
-    }
+      "tools": "Herramientas",
+      "architecture": "Arquitectura"
+    },
+    "minRead": "{min} min de lectura",
+    "nextPost": "Sigue leyendo"
   },
   "works": {
     "backToWorks": "Proyectos pasados",
@@ -111,12 +118,28 @@
     "textWeatherApp": "Aplicación del tiempo creada para practicar React con Redux en la gestión del estado, Jest para tests unitarios y el hook useEffect para llamadas asíncronas a una API pública del tiempo.",
     "textLittlebox": "Plataforma e-commerce para una marca de cajas de suscripción orientada al sector camping y actividades al aire libre. Desarrollada con PHP y PrestaShop, con lógica de suscripción personalizada y catálogo por temporada.",
     "textCryptoTracker": "App móvil desarrollada con React Native que muestra precios y datos de mercado de criptomonedas en tiempo real, consumiendo una API pública. Proyecto práctico para explorar el desarrollo mobile multiplataforma.",
-    "textScrapper": "Script de automatización escrito en JavaScript con Selenium que monitoriza los huecos disponibles en mi gimnasio de CrossFit y reserva automáticamente una plaza cuando hay una libre — sin perder más clases."
+    "textScrapper": "Script de automatización escrito en JavaScript con Selenium que monitoriza los huecos disponibles en mi gimnasio de CrossFit y reserva automáticamente una plaza cuando hay una libre — sin perder más clases.",
+    "namePersonal": "Web personal",
+    "year": "Año",
+    "stack": "Stack",
+    "role": "Rol",
+    "location": "Ubicación",
+    "links": "Enlaces",
+    "backExperience": "Experiencia",
+    "backLab": "Lab",
+    "nextProject": "Siguiente proyecto",
+    "prevImage": "Imagen anterior",
+    "nextImage": "Imagen siguiente",
+    "goToImage": "Ir a la imagen {n}",
+    "screenshot": "Captura {n} de {name}",
+    "video": "Vídeo de {name}",
+    "travelportRoleName": "Software Development Engineer",
+    "travelportPlace": "Barcelona (híbrido)"
   },
   "navbar": {
     "experience": "Experiencia",
     "experiments": "Lab",
-    "writing": "Writing",
+    "writing": "Blog",
     "source": "Código",
     "timeline": "Timeline",
     "select": "Escoge idioma"
@@ -127,13 +150,16 @@
     "travelportBadge": "Actual",
     "travelportRole": "Software Development Engineer · Barcelona",
     "travelportDescription": "Trabajo en plugin workflows y SDKs de plataforma para una empresa global de comercio de viajes. Foco en tooling para desarrolladores, integraciones de API y rendimiento frontend para productos usados por aerolíneas, hoteles y agencias de viaje en todo el mundo.",
-    "travelportCta": "Ver detalles →",
+    "travelportCta": "Ver detalles",
     "kumux": "En Kumux",
     "grafix": "En Grafix",
     "kumuxText": "Web corporativa de Kumux desarrollada con Gatsby y JavaScript.",
     "textAppkumux": "App interna para diseñadores de iluminación, desarrollada en React puro.",
     "textAQD": "E-commerce B2B para un distribuidor de productos de seguridad industrial, desarrollado con PHP y PrestaShop.",
-    "textLittlebox": "E-commerce para una marca de cajas de suscripción enfocada en el sector camping y outdoor."
+    "textLittlebox": "E-commerce para una marca de cajas de suscripción enfocada en el sector camping y outdoor.",
+    "lead": "Llevo desde 2011 trabajando en software: de tiendas online en PHP a SDKs para una plataforma global de viajes.",
+    "kumuxTitle": "Web de Kumux",
+    "appKumuxTitle": "App para diseñadores"
   },
   "experiments": {
     "title": "Lab",
@@ -146,7 +172,12 @@
     "homeAssistant": "Setup de domótica con Home Assistant. Dispositivos, automatizaciones y dashboards para casa. Más hobby que proyecto.",
     "textPideme": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado. Un proyecto freelance del que aprendí mucho sobre producto y clientes.",
     "textMedia": "Plataforma de telemedicina con diagnósticos asistidos por IA para el sistema de salud chileno. Desarrollada con React, Gatsby y Strapi.",
-    "textPersonal": "Portfolio personal anterior y web de servicios profesionales desarrollada con Next.js y TypeScript."
+    "textPersonal": "Portfolio personal anterior y web de servicios profesionales desarrollada con Next.js y TypeScript.",
+    "lead": "Lo que construyo por mi cuenta: agentes, automatización y alguna que otra manía.",
+    "learningProjects": "Proyectos de aprendizaje",
+    "active": "En marcha",
+    "hobby": "Hobby",
+    "ongoing": "sin fecha de fin"
   },
   "timeline": {
     "title": "Mi Timeline",
@@ -246,7 +277,8 @@
   },
   "footer": {
     "timeline": "Timeline",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "lead": "¿Tienes algo entre manos? Escríbeme."
   },
   "seo": {
     "home": {
@@ -272,6 +304,10 @@
     "404": {
       "title": "Página no encontrada - Angel Batlles",
       "description": "Esta página no existe o fue movida. Vuelve al inicio para seguir explorando."
+    },
+    "500": {
+      "title": "Error del servidor - Angel Batlles",
+      "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
     }
   },
   "terminal": {
@@ -290,11 +326,28 @@
     ],
     "thinking": "pensando...",
     "errorConnect": "  Error al conectar. Inténtalo de nuevo.",
-    "errorDisconnect": "  No se pudo conectar."
+    "errorDisconnect": "  No se pudo conectar.",
+    "send": "Enviar"
   },
   "notFound": {
     "heading": "Página no encontrada",
     "description": "La página que buscas no existe.",
     "back": "Volver al inicio"
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "mainNav": "Principal",
+    "today": "hoy",
+    "website": "Ver web",
+    "source": "Ver código",
+    "email": "Email",
+    "opensNew": "se abre en otra pestaña"
+  },
+  "serverError": {
+    "heading": "Algo se ha roto",
+    "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
   }
 }

@@ -67,6 +67,12 @@ export const system = createSystem(defaultConfig, {
         'text-muted': {
           value: '{colors.gray.300}'
         },
+        surface: {
+          value: '#101612'
+        },
+        line: {
+          value: 'rgba(214, 240, 222, 0.14)'
+        },
         'glass-bg': {
           value: 'rgba(255, 255, 255, 0.045)'
         },

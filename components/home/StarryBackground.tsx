@@ -13,13 +13,15 @@ const StarryBackground = () => {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
     const resize = () => {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
+      if (reduced) draw(0)
     }
-    resize()
-    window.addEventListener('resize', resize)
-
     // Pre-compute star data once (avoids Math.random() on every frame)
     const PALE = 'rgba(226, 240, 210, '
     const ACID = 'rgba(96, 224, 128, '
@@ -48,11 +50,8 @@ const StarryBackground = () => {
       targetX = (e.clientX / window.innerWidth - 0.5) * 2
       targetY = (e.clientY / window.innerHeight - 0.5) * 2
     }
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-
-    let raf: number
+    let raf = 0
     let start: number | null = null
-    let visible = true
 
     const draw = (ts: number) => {
       if (!start) start = ts
@@ -74,45 +73,34 @@ const StarryBackground = () => {
         ctx.fill()
       }
 
-      raf = requestAnimationFrame(draw)
+      if (!reduced) raf = requestAnimationFrame(draw)
     }
 
-    raf = requestAnimationFrame(draw)
-
-    // Pause rAF when canvas scrolls out of viewport to save GPU/CPU
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !visible) {
-          visible = true
-          start = null // reset time so stars don't jump
-          raf = requestAnimationFrame(draw)
-        } else if (!entry.isIntersecting && visible) {
-          visible = false
-          cancelAnimationFrame(raf)
-        }
-      },
-      { threshold: 0 }
-    )
-    observer.observe(canvas)
+    // Browsers already pause rAF while the tab is hidden
+    resize()
+    window.addEventListener('resize', resize)
+    if (!reduced) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true })
+      raf = requestAnimationFrame(draw)
+    }
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointerMove)
-      observer.disconnect()
     }
   }, [])
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden
       style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
+        position: 'fixed',
+        inset: 0,
         width: '100%',
         height: '100%',
-        zIndex: 1,
+        zIndex: 0,
         pointerEvents: 'none'
       }}
     />

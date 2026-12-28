@@ -1,4 +1,4 @@
-import { Box, Input, Text } from '@chakra-ui/react'
+import { Box, Flex, Input, Text } from '@chakra-ui/react'
 import { useTranslations } from 'next-intl'
 import {
   type KeyboardEvent,
@@ -228,6 +228,29 @@ export default function MiniTerminal({
         {messages.map(msg => (
           <TerminalMessage key={msg.id} msg={msg} />
         ))}
+        {messages.every(msg => msg.role === 'system') && (
+          <Flex direction="column" align="flex-start" gap={1} mt={2}>
+            {(t.raw('examples') as string[]).map(example => (
+              <Box
+                key={example}
+                as="button"
+                position="relative"
+                zIndex={2}
+                py={1}
+                textAlign="left"
+                color="phosphor.300"
+                cursor="pointer"
+                _hover={{ color: 'phosphor.100', textDecoration: 'underline' }}
+                onClick={() => sendMessage(example)}
+              >
+                <Box as="span" aria-hidden color="gray.500" mr={2}>
+                  $
+                </Box>
+                {example}
+              </Box>
+            ))}
+          </Flex>
+        )}
       </Box>
 
       {/* Input row */}
@@ -252,6 +275,7 @@ export default function MiniTerminal({
         </Text>
         <Input
           ref={inputRef}
+          aria-label={t('banner')}
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKey}
@@ -265,7 +289,7 @@ export default function MiniTerminal({
           style={{ caretColor: '#60e080' }}
           bg="transparent"
           placeholder={busy ? t('thinking') : input ? '' : typedPlaceholder}
-          _placeholder={{ color: 'gray.600' }}
+          _placeholder={{ color: 'gray.400' }}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
@@ -277,6 +301,7 @@ export default function MiniTerminal({
         />
         <Box
           as="button"
+          aria-label={t('send')}
           display={{ base: 'flex', md: 'none' }}
           alignItems="center"
           justifyContent="center"

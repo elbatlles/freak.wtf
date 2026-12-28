@@ -1,12 +1,18 @@
-import { Box, Container } from '@chakra-ui/react'
+import { Box, Container, Link } from '@chakra-ui/react'
+import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { useTranslations } from 'next-intl'
 import Footer from '../footer'
 import NavBar from '../navbar'
 import SEO from '../seo'
 
+const StarryBackground = dynamic(() => import('../home/StarryBackground'), {
+  ssr: false
+})
+
 const Main = ({ children, router }) => {
   const t = useTranslations('seo')
+  const ui = useTranslations('ui')
   const isHomepage = router.pathname === '/'
 
   // Dedicated full-screen pages skip the layout shell entirely
@@ -25,13 +31,7 @@ const Main = ({ children, router }) => {
   const pageType = SEO_OVERRIDES[segment] ?? (segment || 'home')
 
   return (
-    <Box
-      as="main"
-      pb={8}
-      minH="100vh"
-      bg="#0a0e0b"
-      position="relative"
-    >
+    <Box minH="100vh" bg="#0a0e0b" position="relative">
       <SEO
         title={t(`${pageType}.title`)}
         description={t(`${pageType}.description`)}
@@ -72,22 +72,36 @@ const Main = ({ children, router }) => {
         {/* Meta tags now handled by SEO component to avoid duplication */}
       </Head>
 
+      <Link
+        href="#content"
+        position="fixed"
+        top={2}
+        left={2}
+        zIndex={1001}
+        px={4}
+        py={2}
+        bg="phosphor.400"
+        color="#0a0e0b"
+        transform="translateY(-200%)"
+        _focusVisible={{ transform: 'none' }}
+      >
+        {ui('skip')}
+      </Link>
+      {isHomepage && <StarryBackground />}
       <NavBar path={router.asPath} />
 
       <Container
-        maxW={
-          isHomepage
-            ? '6xl'
-            : router.pathname.startsWith('/works/')
-              ? 'container.lg'
-              : 'container.md'
-        }
-        pt={{ base: 16, md: 20 }}
+        as="main"
+        id="content"
+        maxW="6xl"
+        minH="80vh"
+        position="relative"
+        zIndex={1}
+        pt={{ base: 24, md: 32 }}
       >
         {children}
-
-        <Footer />
       </Container>
+      <Footer />
     </Box>
   )
 }
