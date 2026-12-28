@@ -1,34 +1,27 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { WebGLRenderer } from 'three'
+import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { createAngelRig } from '../../lib/angel-rig'
 import { loadGLTFModel } from '../../lib/model'
-import {
-  MeContainerHomepage,
-  MeSpinnerHomepage
-} from './voxel-me-loader-homepage'
 
 // Where the head sits inside the canvas, as a fraction of its height
-const HEAD_HEIGHT = 0.18
+const HEAD_HEIGHT = 0.08
 // Cursor distance from the head that turns it all the way
 const LOOK_RANGE_PX = 450
 
-const VoxelMeHomepage = () => {
+// Air above the head, as a fraction of the model's height. The feet touch the
+// bottom edge of the canvas, like they do in the poster image.
+const HEADROOM = 0.03
+
+interface VoxelMeHomepageProps {
+  /** Called once the model is on screen, to take the poster away */
+  onReady: () => void
+}
+
+const VoxelMeHomepage = ({ onReady }: VoxelMeHomepageProps) => {
   const refContainer = useRef<HTMLDivElement | null>(null)
-  const [loading, setLoading] = useState(true)
-  const refRenderer = useRef<WebGLRenderer | null>(null)
-
-  const handleWindowResize = useCallback(() => {
-    const { current: renderer } = refRenderer
-    const { current: container } = refContainer
-    if (container && renderer) {
-      const scW = container.clientWidth
-      const scH = container.clientHeight
-
-      renderer.setSize(scW, scH)
-    }
-  }, [])
+  const refOnReady = useRef(onReady)
+  refOnReady.current = onReady
 
   /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
@@ -42,7 +35,6 @@ const VoxelMeHomepage = () => {
         testCanvas.getContext('webgl') ||
         testCanvas.getContext('experimental-webgl')
       if (!testCtx) {
-        setLoading(false)
         return
       }
 
@@ -54,31 +46,33 @@ const VoxelMeHomepage = () => {
           powerPreference: 'low-power'
         })
       } catch {
-        setLoading(false)
         return
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       renderer.setSize(scW, scH)
       renderer.outputColorSpace = THREE.SRGBColorSpace
       container.appendChild(renderer.domElement)
-      refRenderer.current = renderer
       const scene = new THREE.Scene()
 
       const target = new THREE.Vector3(0, -0.2, 0)
       const initialCameraPosition = new THREE.Vector3(0, -0.2, 3.0)
 
-      const aspect = scW / scH
-      const scaleH = scH * 0.001 + 0.9
-      const scaleW = scaleH * aspect
+      const camera = new THREE.OrthographicCamera()
+      camera.near = 0.01
+      camera.far = 50000
+      let halfHeight = 1
 
-      const camera = new THREE.OrthographicCamera(
-        -scaleW,
-        scaleW,
-        scaleH,
-        -scaleH,
-        0.01,
-        50000
-      )
+      const fit = () => {
+        const { clientWidth, clientHeight } = container
+        if (!clientWidth || !clientHeight) return
+        renderer.setSize(clientWidth, clientHeight)
+        const halfWidth = (halfHeight * clientWidth) / clientHeight
+        camera.left = -halfWidth
+        camera.right = halfWidth
+        camera.top = halfHeight
+        camera.bottom = -halfHeight
+        camera.updateProjectionMatrix()
+      }
       camera.position.copy(initialCameraPosition)
       camera.lookAt(target)
 
@@ -115,12 +109,22 @@ const VoxelMeHomepage = () => {
           if (!reducedMotion) {
             rig = createAngelRig(model, { autoplay: isTouchDevice })
           }
-          req = requestAnimationFrame(animate)
-          setLoading(false)
+
+          const box = new THREE.Box3().setFromObject(model)
+          const height = box.max.y - box.min.y
+          halfHeight = (height * (1 + HEADROOM)) / 2
+          target.y = box.min.y + halfHeight
+          camera.position.set(0, target.y, 3)
+          camera.lookAt(target)
+          fit()
+
+          req = requestAnimationFrame(now => {
+            animate(now)
+            refOnReady.current()
+          })
         })
-        .catch(() => {
-          setLoading(false)
-        })
+        // The poster stays in place if the model can't load
+        .catch(() => {})
 
       let req: number | null = null
       let last = 0
@@ -179,10 +183,14 @@ const VoxelMeHomepage = () => {
       )
       observer.observe(container)
 
+      const resizeObserver = new ResizeObserver(fit)
+      resizeObserver.observe(container)
+
       return () => {
         disposed = true
         if (req !== null) cancelAnimationFrame(req)
         observer.disconnect()
+        resizeObserver.disconnect()
         window.removeEventListener('pointermove', onPointerMove)
         document.documentElement.removeEventListener(
           'mouseleave',
@@ -198,18 +206,7 @@ const VoxelMeHomepage = () => {
     }
   }, [])
 
-  useEffect(() => {
-    window.addEventListener('resize', handleWindowResize, false)
-    return () => {
-      window.removeEventListener('resize', handleWindowResize, false)
-    }
-  }, [handleWindowResize])
-
-  return (
-    <MeContainerHomepage ref={refContainer}>
-      {loading && <MeSpinnerHomepage />}
-    </MeContainerHomepage>
-  )
+  return <div ref={refContainer} style={{ width: '100%', height: '100%' }} />
 }
 
 export default VoxelMeHomepage

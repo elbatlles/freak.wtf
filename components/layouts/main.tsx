@@ -97,7 +97,8 @@ const Main = ({ children, router }) => {
         minH="80vh"
         position="relative"
         zIndex={1}
-        pt={{ base: 24, md: 32 }}
+        // On the homepage the hero starts right under the navbar
+        pt={isHomepage ? { base: 24, md: 16 } : { base: 24, md: 32 }}
       >
         {children}
       </Container>
