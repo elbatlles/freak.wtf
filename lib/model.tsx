@@ -8,7 +8,7 @@ export function loadGLTFModel(
   options = { receiveShadow: true, castShadow: true }
 ) {
   const { receiveShadow, castShadow } = options
-  return new Promise((resolve, reject) => {
+  return new Promise<THREE.Group>((resolve, reject) => {
     const loader = new GLTFLoader()
     loader.setMeshoptDecoder(MeshoptDecoder)
 
@@ -17,6 +17,7 @@ export function loadGLTFModel(
       gltf => {
         const obj = gltf.scene
         obj.name = 'angel'
+        obj.animations = gltf.animations
         obj.position.y = 0
         obj.position.x = 0
         obj.receiveShadow = receiveShadow

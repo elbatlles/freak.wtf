@@ -103,6 +103,15 @@ const nextConfig = {
         ]
       },
       {
+        source: '/angel-animated.glb',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable'
+          }
+        ]
+      },
+      {
         source: '/images/(.*)',
         headers: [
           {
