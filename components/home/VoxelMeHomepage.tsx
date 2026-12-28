@@ -2,11 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { WebGLRenderer } from 'three'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { createAngelRig } from '../../lib/angel-rig'
 import { loadGLTFModel } from '../../lib/model'
 import {
   MeContainerHomepage,
   MeSpinnerHomepage
 } from './voxel-me-loader-homepage'
+
+// Where the head sits inside the canvas, as a fraction of its height
+const HEAD_HEIGHT = 0.18
+// Cursor distance from the head that turns it all the way
+const LOOK_RANGE_PX = 450
 
 const VoxelMeHomepage = () => {
   const refContainer = useRef<HTMLDivElement | null>(null)
@@ -83,8 +89,6 @@ const VoxelMeHomepage = () => {
         'ontouchstart' in window || navigator.maxTouchPoints > 0
 
       const controls = new OrbitControls(camera, renderer.domElement)
-      controls.autoRotate = true
-      controls.autoRotateSpeed = 2
       controls.target = target
       controls.enableZoom = false
       controls.minPolarAngle = Math.PI / 2.5
@@ -95,12 +99,23 @@ const VoxelMeHomepage = () => {
         renderer.domElement.style.pointerEvents = 'none'
       }
 
-      loadGLTFModel(scene, '/angel.glb', {
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+
+      let rig: ReturnType<typeof createAngelRig> | null = null
+      let disposed = false
+
+      loadGLTFModel(scene, '/angel-animated.glb', {
         receiveShadow: false,
         castShadow: false
       })
-        .then(() => {
-          animate()
+        .then(model => {
+          if (disposed) return
+          if (!reducedMotion) {
+            rig = createAngelRig(model, { autoplay: isTouchDevice })
+          }
+          req = requestAnimationFrame(animate)
           setLoading(false)
         })
         .catch(() => {
@@ -108,24 +123,52 @@ const VoxelMeHomepage = () => {
         })
 
       let req: number | null = null
-      let frame = 0
+      let last = 0
       let visible = true
 
-      const animate = () => {
+      const animate = (now: number) => {
         req = requestAnimationFrame(animate)
 
         if (!visible || document.hidden) return
 
-        frame = frame <= 100 ? frame + 1 : frame
+        // Clamp so the pose doesn't jump after the tab was hidden
+        const delta = Math.min((now - last) / 1000, 0.1)
+        last = now
 
-        if (frame <= 100) {
-          camera.position.copy(initialCameraPosition)
-          camera.lookAt(target)
-        } else {
-          controls.update()
-        }
-
+        controls.update()
+        rig?.update(delta, controls.getAzimuthalAngle())
         renderer.render(scene, camera)
+      }
+
+      // The head follows the cursor anywhere on the page, not just over the canvas
+      const onPointerMove = (event: PointerEvent) => {
+        const rect = renderer.domElement.getBoundingClientRect()
+        const headY = rect.top + rect.height * HEAD_HEIGHT
+        rig?.lookAt(
+          (event.clientX - (rect.left + rect.width / 2)) / LOOK_RANGE_PX,
+          (event.clientY - headY) / LOOK_RANGE_PX
+        )
+      }
+      const onPointerLeave = () => rig?.lookAt(0, 0)
+
+      // Nod on click, but not at the end of a drag
+      let downX = 0
+      let downY = 0
+      const onPointerDown = (event: PointerEvent) => {
+        downX = event.clientX
+        downY = event.clientY
+      }
+      const onClick = (event: MouseEvent) => {
+        if (Math.hypot(event.clientX - downX, event.clientY - downY) < 5) {
+          rig?.nod()
+        }
+      }
+
+      if (!isTouchDevice) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true })
+        document.documentElement.addEventListener('mouseleave', onPointerLeave)
+        renderer.domElement.addEventListener('pointerdown', onPointerDown)
+        renderer.domElement.addEventListener('click', onClick)
       }
 
       const observer = new IntersectionObserver(
@@ -136,15 +179,18 @@ const VoxelMeHomepage = () => {
       )
       observer.observe(container)
 
-      const onVisibility = () => {
-        // resume rAF when tab becomes visible again (browser pauses rAF when hidden)
-      }
-      document.addEventListener('visibilitychange', onVisibility)
-
       return () => {
+        disposed = true
         if (req !== null) cancelAnimationFrame(req)
         observer.disconnect()
-        document.removeEventListener('visibilitychange', onVisibility)
+        window.removeEventListener('pointermove', onPointerMove)
+        document.documentElement.removeEventListener(
+          'mouseleave',
+          onPointerLeave
+        )
+        renderer.domElement.removeEventListener('pointerdown', onPointerDown)
+        renderer.domElement.removeEventListener('click', onClick)
+        rig?.dispose()
         controls.dispose()
         renderer.domElement.remove()
         renderer.dispose()
