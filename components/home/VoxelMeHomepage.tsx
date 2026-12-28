@@ -13,6 +13,9 @@ import {
 const HEAD_HEIGHT = 0.18
 // Cursor distance from the head that turns it all the way
 const LOOK_RANGE_PX = 450
+// After a drag, wait this long and turn back to face the visitor
+const RETURN_DELAY_SECONDS = 1.5
+const RETURN_SPEED = 3
 
 const VoxelMeHomepage = () => {
   const refContainer = useRef<HTMLDivElement | null>(null)
@@ -113,7 +116,7 @@ const VoxelMeHomepage = () => {
         .then(model => {
           if (disposed) return
           if (!reducedMotion) {
-            rig = createAngelRig(model, { autoplay: isTouchDevice })
+            rig = createAngelRig(model)
           }
           req = requestAnimationFrame(animate)
           setLoading(false)
@@ -126,6 +129,19 @@ const VoxelMeHomepage = () => {
       let last = 0
       let visible = true
 
+      // Left turned away, the head can't reach the cursor and looks frozen
+      let dragging = false
+      let sinceDrag = 0
+      const orbit = new THREE.Spherical()
+      const offset = new THREE.Vector3()
+      controls.addEventListener('start', () => {
+        dragging = true
+      })
+      controls.addEventListener('end', () => {
+        dragging = false
+        sinceDrag = 0
+      })
+
       const animate = (now: number) => {
         req = requestAnimationFrame(animate)
 
@@ -135,6 +151,23 @@ const VoxelMeHomepage = () => {
         const delta = Math.min((now - last) / 1000, 0.1)
         last = now
 
+        sinceDrag += delta
+        if (!dragging && sinceDrag > RETURN_DELAY_SECONDS) {
+          orbit.setFromVector3(offset.subVectors(camera.position, target))
+          orbit.theta = THREE.MathUtils.damp(
+            orbit.theta,
+            0,
+            RETURN_SPEED,
+            delta
+          )
+          orbit.phi = THREE.MathUtils.damp(
+            orbit.phi,
+            Math.PI / 2,
+            RETURN_SPEED,
+            delta
+          )
+          camera.position.setFromSpherical(orbit).add(target)
+        }
         controls.update()
         rig?.update(delta, controls.getAzimuthalAngle())
         renderer.render(scene, camera)
@@ -149,7 +182,6 @@ const VoxelMeHomepage = () => {
           (event.clientY - headY) / LOOK_RANGE_PX
         )
       }
-      const onPointerLeave = () => rig?.lookAt(0, 0)
 
       // Nod on click, but not at the end of a drag
       let downX = 0
@@ -166,7 +198,6 @@ const VoxelMeHomepage = () => {
 
       if (!isTouchDevice) {
         window.addEventListener('pointermove', onPointerMove, { passive: true })
-        document.documentElement.addEventListener('mouseleave', onPointerLeave)
         renderer.domElement.addEventListener('pointerdown', onPointerDown)
         renderer.domElement.addEventListener('click', onClick)
       }
@@ -184,10 +215,6 @@ const VoxelMeHomepage = () => {
         if (req !== null) cancelAnimationFrame(req)
         observer.disconnect()
         window.removeEventListener('pointermove', onPointerMove)
-        document.documentElement.removeEventListener(
-          'mouseleave',
-          onPointerLeave
-        )
         renderer.domElement.removeEventListener('pointerdown', onPointerDown)
         renderer.domElement.removeEventListener('click', onClick)
         rig?.dispose()
