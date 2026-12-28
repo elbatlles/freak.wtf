@@ -1,110 +1,184 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
+import { useTranslations } from 'next-intl'
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  localizedUrl,
+  PROFILES,
+  SITE_NAME,
+  SITE_URL
+} from '../lib/site'
 
-interface SEOProps {
-  title?: string
-  description?: string
+export interface SEOProps {
+  title: string
+  description: string
+  /** Absolute URL or path under /public. Defaults to the site card. */
   image?: string
-  type?: string
   noindex?: boolean
+  /** Languages this page exists in */
+  locales?: readonly string[]
+  article?: { headline: string; date: string; tags: string[] }
+  project?: { name: string; stack: string[] }
+  breadcrumb?: Array<{ name: string; path: string }>
 }
 
-const SITE_URL = 'https://freak.wtf'
-const DEFAULT_LOCALE = 'es'
-
-const buildLocalizedUrl = (locale: string, asPath: string) => {
-  const path = asPath === '/' ? '' : asPath
-  return locale === DEFAULT_LOCALE
-    ? `${SITE_URL}${path || '/'}`
-    : `${SITE_URL}/${locale}${path}`
-}
+const DEFAULT_IMAGE = '/card.jpg'
+const PERSON_ID = `${SITE_URL}/#person`
+const WEBSITE_ID = `${SITE_URL}/#website`
 
 const SEO: React.FC<SEOProps> = ({
-  title = 'Angel Batlles - Full Stack Developer',
-  description = 'Full-stack developer specialized in React, Node.js, and modern web technologies. Explore my portfolio, timeline, and blog with insights about software development.',
-  image = 'https://freak.wtf/card.png',
-  type = 'website',
-  noindex = false
+  title,
+  description,
+  image = DEFAULT_IMAGE,
+  noindex = false,
+  locales = LOCALES,
+  article,
+  project,
+  breadcrumb
 }) => {
-  const router = useRouter()
-  const { locale = DEFAULT_LOCALE, locales = [DEFAULT_LOCALE], asPath } = router
-  const cleanPath = asPath.split('?')[0].split('#')[0]
-  const url = buildLocalizedUrl(locale, cleanPath)
-
-  // Ensure absolute URL for images
+  const t = useTranslations('seo')
+  const { locale = DEFAULT_LOCALE, asPath } = useRouter()
+  const path = asPath.split('?')[0].split('#')[0]
+  const url = localizedUrl(locale, path)
   const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`
 
-  // Map locale to Open Graph format
-  const ogLocale = locale === 'es' ? 'es_ES' : 'en_US'
-  const alternateLocale = locale === 'es' ? 'en_US' : 'es_ES'
-
-  // hreflang alternates (one per locale + x-default)
-  const alternateUrls = locales.map(l => ({
-    locale: l,
-    url: buildLocalizedUrl(l, cleanPath)
-  }))
-
-  // JSON-LD structured data
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: 'Angel Batlles',
-        url: SITE_URL,
-        image: `${SITE_URL}/images/angel.jpg`,
-        jobTitle: 'Full Stack Developer',
-        sameAs: ['https://github.com/elbatlles', 'https://twitter.com/abatlles']
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/images/angel.jpg`,
+      description: t('home.description'),
+      jobTitle: 'Software Development Engineer',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Travelport',
+        url: 'https://www.travelport.com'
       },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: 'Angel Batlles',
-        description,
-        inLanguage: locale,
-        publisher: { '@id': `${SITE_URL}/#person` }
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Barcelona',
+        addressCountry: 'ES'
       },
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: title,
-        description,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE_URL}/#website` }
-      }
-    ]
+      knowsAbout: [
+        'TypeScript',
+        'React',
+        'Next.js',
+        'Node.js',
+        'AI agents',
+        'Automation',
+        'DeFi'
+      ],
+      sameAs: Object.values(PROFILES)
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: 'freak.wtf',
+      description: t('home.description'),
+      inLanguage: LOCALES,
+      publisher: { '@id': PERSON_ID }
+    },
+    {
+      '@type': path === '/' ? 'ProfilePage' : 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: locale,
+      isPartOf: { '@id': WEBSITE_ID },
+      ...(path === '/' && { mainEntity: { '@id': PERSON_ID } })
+    }
+  ]
+
+  if (article) {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: article.headline,
+      description,
+      image: absoluteImage,
+      datePublished: article.date,
+      inLanguage: locale,
+      keywords: article.tags,
+      author: { '@id': PERSON_ID },
+      publisher: { '@id': PERSON_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` }
+    })
   }
+
+  if (project) {
+    graph.push({
+      '@type': 'CreativeWork',
+      '@id': `${url}#project`,
+      name: project.name,
+      description,
+      image: absoluteImage,
+      keywords: project.stack,
+      contributor: { '@id': PERSON_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` }
+    })
+  }
+
+  if (breadcrumb) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: SITE_NAME, path: '/' }, ...breadcrumb].map(
+        (item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: localizedUrl(locale, item.path)
+        })
+      )
+    })
+  }
+
+  // Escape "<" so no text can close the script tag
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': graph
+  }).replace(/</g, '\\u003c')
 
   return (
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {noindex ? (
-        <meta name="robots" content="noindex,nofollow" />
-      ) : (
-        <meta name="robots" content="index,follow,max-image-preview:large" />
-      )}
+      <meta
+        name="robots"
+        content={
+          noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'
+        }
+      />
 
       {/* Open Graph */}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:type" content={type} />
-      <meta property="og:url" content={url} />
+      <meta property="og:type" content={article ? 'article' : 'website'} />
       <meta property="og:image" content={absoluteImage} />
-      <meta property="og:image:secure_url" content={absoluteImage} />
-      <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      {image === DEFAULT_IMAGE && (
+        <meta property="og:image:width" content="1200" />
+      )}
+      {image === DEFAULT_IMAGE && (
+        <meta property="og:image:height" content="630" />
+      )}
       <meta property="og:image:alt" content={title} />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta
-        property="og:site_name"
-        content="Angel Batlles - Developer Portfolio"
+        property="og:locale"
+        content={locale === 'es' ? 'es_ES' : 'en_US'}
       />
-      <meta property="og:locale" content={ogLocale} />
-      <meta property="og:locale:alternate" content={alternateLocale} />
+      {article && (
+        <meta property="article:published_time" content={article.date} />
+      )}
+      {article && <meta property="article:author" content={SITE_URL} />}
+      {article?.tags.map(tag => (
+        <meta key={tag} property="article:tag" content={tag} />
+      ))}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -115,28 +189,49 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:image" content={absoluteImage} />
       <meta name="twitter:image:alt" content={title} />
 
-      {/* Language alternates for SEO */}
-      {alternateUrls.map(alt => (
+      {/* An error page has no address of its own */}
+      {!noindex && <meta property="og:url" content={url} />}
+      {!noindex && <link rel="canonical" href={url} />}
+      {!noindex &&
+        locales.map(l => (
+          <link
+            key={l}
+            rel="alternate"
+            hrefLang={l}
+            href={localizedUrl(l, path)}
+          />
+        ))}
+      {!noindex && (
         <link
-          key={alt.locale}
+          key="x-default"
           rel="alternate"
-          hrefLang={alt.locale}
-          href={alt.url}
+          hrefLang="x-default"
+          href={localizedUrl(
+            locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : locales[0],
+            path
+          )}
         />
-      ))}
+      )}
+
       <link
+        key="rss"
         rel="alternate"
-        hrefLang="x-default"
-        href={buildLocalizedUrl(DEFAULT_LOCALE, cleanPath)}
+        type="application/rss+xml"
+        title={`${SITE_NAME} - Blog`}
+        href={localizedUrl(locale, '/rss.xml')}
       />
+      {article && (
+        <link
+          key="markdown"
+          rel="alternate"
+          type="text/markdown"
+          href={`${url}.md`}
+        />
+      )}
 
-      {/* Canonical URL */}
-      <link rel="canonical" href={url} />
-
-      {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
     </Head>
   )

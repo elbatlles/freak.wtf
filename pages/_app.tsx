@@ -45,7 +45,7 @@ function Website({ Component, pageProps, router }: AppProps) {
       >
         <ChakraProvider value={system}>
           <Atmosphere />
-          <Layout router={router}>
+          <Layout router={router} pageProps={pageProps}>
             <Component {...pageProps} key={router.route} />
           </Layout>
           <Analytics />

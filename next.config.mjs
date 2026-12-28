@@ -43,6 +43,22 @@ const nextConfig = {
         ? { exclude: ['error', 'warn'] }
         : false
   },
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/experience', permanent: true },
+      { source: '/posts', destination: '/blog', permanent: true }
+    ]
+  },
+  async rewrites() {
+    return [
+      {
+        // Markdown version of each post, for AI assistants
+        source: '/:lang(es|en)/blog/:slug.md',
+        destination: '/api/blog/:slug?lang=:lang',
+        locale: false
+      }
+    ]
+  },
   async headers() {
     return [
       {

@@ -258,21 +258,21 @@
       "title": "Angel Batlles - Software Engineer",
       "description": "Software engineer building AI agents, weird systems and fast interfaces. Currently at Travelport. Previously shipped MVPs for startups from scratch."
     },
-    "works": {
-      "title": "Portfolio - Angel Batlles",
-      "description": "Explore my portfolio of web development projects, including React apps, Next.js websites, and full-stack solutions."
+    "experience": {
+      "title": "Experience - Angel Batlles",
+      "description": "Angel Batlles' experience as a software engineer: Travelport since 2022, previously Kumux and Grafix. React, TypeScript, Node.js, API integrations and e-commerce."
+    },
+    "lab": {
+      "title": "Lab - Angel Batlles",
+      "description": "Side projects by Angel Batlles: AI agents for development, DeFi automation, personal finance, home automation and SaaS for restaurants."
     },
     "blog": {
       "title": "Blog - Angel Batlles",
-      "description": "Articles and tutorials about web development, React, TypeScript, Next.js, and modern software engineering practices."
+      "description": "Articles by Angel Batlles on AI-assisted development, automation and software architecture."
     },
     "timeline": {
       "title": "Timeline - Angel Batlles",
-      "description": "My professional and personal journey as a software developer. Key milestones, achievements, and experiences."
-    },
-    "posts": {
-      "title": "Posts - Angel Batlles",
-      "description": "Latest articles and technical posts about web development and software engineering."
+      "description": "Angel Batlles' personal and professional journey from 1989 to today: studies, jobs, projects, sport and travel."
     },
     "404": {
       "title": "Page not found - Angel Batlles",

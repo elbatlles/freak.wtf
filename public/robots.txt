@@ -1,9 +1,7 @@
+# Search engines and AI assistants are welcome.
+# Plain-text summary of the site: https://www.freak.wtf/llms.txt
 User-agent: *
 Allow: /
-
-# Block low-value pages
-Disallow: /404
 Disallow: /api/
 
-Sitemap: https://freak.wtf/sitemap.xml
-Host: https://freak.wtf
+Sitemap: https://www.freak.wtf/sitemap.xml

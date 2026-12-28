@@ -1,12 +1,12 @@
 import { Box, Container } from '@chakra-ui/react'
 import Head from 'next/head'
-import { useTranslations } from 'next-intl'
+import { usePageSeo } from '../../lib/use-page-seo'
 import Footer from '../footer'
 import NavBar from '../navbar'
 import SEO from '../seo'
 
-const Main = ({ children, router }) => {
-  const t = useTranslations('seo')
+const Main = ({ children, router, pageProps }) => {
+  const seo = usePageSeo(pageProps)
   const isHomepage = router.pathname === '/'
 
   // Dedicated full-screen pages skip the layout shell entirely
@@ -14,28 +14,9 @@ const Main = ({ children, router }) => {
     return <>{children}</>
   }
 
-  // Only routes that don't match their own SEO key need an entry here.
-  // blog, timeline, posts → use segment directly.
-  const SEO_OVERRIDES: Record<string, string> = {
-    experience: 'works',
-    projects: 'works',
-    lab: 'works'
-  }
-  const segment = router.pathname.split('/')[1]
-  const pageType = SEO_OVERRIDES[segment] ?? (segment || 'home')
-
   return (
-    <Box
-      as="main"
-      pb={8}
-      minH="100vh"
-      bg="#0a0e0b"
-      position="relative"
-    >
-      <SEO
-        title={t(`${pageType}.title`)}
-        description={t(`${pageType}.description`)}
-      />
+    <Box as="main" pb={8} minH="100vh" bg="#0a0e0b" position="relative">
+      <SEO {...seo} />
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Angel Batlles" />
@@ -69,7 +50,6 @@ const Main = ({ children, router }) => {
           sizes="512x512"
           href="/android-chrome-512x512.png"
         />
-        {/* Meta tags now handled by SEO component to avoid duplication */}
       </Head>
 
       <NavBar path={router.asPath} />

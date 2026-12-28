@@ -253,21 +253,21 @@
       "title": "Angel Batlles - Ingeniero de Software",
       "description": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos. Actualmente en Travelport. Antes lanzando MVPs para startups de cero."
     },
-    "works": {
-      "title": "Portafolio - Angel Batlles",
-      "description": "Explora mi portafolio de proyectos de desarrollo web, incluyendo aplicaciones React, sitios Next.js y soluciones full-stack."
+    "experience": {
+      "title": "Experiencia - Angel Batlles",
+      "description": "Experiencia de Angel Batlles como ingeniero de software: Travelport desde 2022, y antes Kumux y Grafix. React, TypeScript, Node.js, integraciones de API y e-commerce."
+    },
+    "lab": {
+      "title": "Lab - Angel Batlles",
+      "description": "Proyectos personales de Angel Batlles: agentes de IA para desarrollo, automatización DeFi, finanzas personales, domótica y SaaS para restaurantes."
     },
     "blog": {
       "title": "Blog - Angel Batlles",
-      "description": "Artículos y tutoriales sobre desarrollo web, React, TypeScript, Next.js y prácticas modernas de ingeniería de software."
+      "description": "Artículos de Angel Batlles sobre IA aplicada al desarrollo, automatización y arquitectura de software."
     },
     "timeline": {
-      "title": "Línea de Tiempo - Angel Batlles",
-      "description": "Mi trayectoria profesional y personal como desarrollador de software. Hitos clave, logros y experiencias."
-    },
-    "posts": {
-      "title": "Publicaciones - Angel Batlles",
-      "description": "Últimos artículos y posts técnicos sobre desarrollo web e ingeniería de software."
+      "title": "Timeline - Angel Batlles",
+      "description": "Trayectoria personal y profesional de Angel Batlles, de 1989 a hoy: estudios, trabajos, proyectos, deporte y viajes."
     },
     "404": {
       "title": "Página no encontrada - Angel Batlles",

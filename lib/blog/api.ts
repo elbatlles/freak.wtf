@@ -6,6 +6,7 @@ import rehypeSanitize from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
 import { remark } from 'remark'
 import remarkRehype from 'remark-rehype'
+import { LOCALES, type Locale } from '../site'
 
 const postsDirectory = join(process.cwd(), 'content/blog')
 
@@ -60,7 +61,8 @@ export function getPostBySlug(
     title: data.title || '',
     date: data.date || '',
     excerpt: data.excerpt || '',
-    content,
+    // The page already shows the title as its only h1
+    content: content.replace(/^\s*# .*\n/, ''),
     readingTime: stats.text,
     tags: data.tags || [],
     category: data.category || 'development',
@@ -68,6 +70,13 @@ export function getPostBySlug(
     author: data.author || 'Angel Batlles',
     image: data.image || null
   }
+}
+
+/** Languages a post is written in. */
+export function getPostLocales(slug: string): Locale[] {
+  return LOCALES.filter(lang =>
+    fs.existsSync(join(postsDirectory, `${slug}.${lang}.md`))
+  )
 }
 
 export async function markdownToHtml(markdown: string): Promise<string> {

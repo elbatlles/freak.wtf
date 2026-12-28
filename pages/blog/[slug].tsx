@@ -17,6 +17,7 @@ import {
   type BlogPost,
   getAllPosts,
   getPostBySlug,
+  getPostLocales,
   markdownToHtml
 } from '../../lib/blog/api'
 import { getI18nProps } from '../../lib/i18n'
@@ -201,7 +202,7 @@ export const getStaticPaths: GetStaticPaths = async ({ locales }) => {
 
   return {
     paths,
-    fallback: true
+    fallback: 'blocking'
   }
 }
 
@@ -226,6 +227,7 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
         messages,
         post: {
           ...post,
+          locales: getPostLocales(slug),
           htmlContent
         }
       },

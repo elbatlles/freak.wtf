@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import Head from 'next/head'
 import { GridItemStyle } from '../GridItem/grid-item'
 
 export const variants = {
@@ -11,10 +10,11 @@ export const variants = {
 const MotionArticle = motion.article
 
 type Props = {
+  /** Unused: page metadata comes from lib/use-page-seo */
   title?: string
   children: React.ReactNode
 }
-const Layout: React.FC<Props> = ({ children, title }) => (
+const Layout: React.FC<Props> = ({ children }) => (
   <MotionArticle
     initial="hidden"
     animate="enter"
@@ -23,13 +23,6 @@ const Layout: React.FC<Props> = ({ children, title }) => (
     transition={{ duration: 0.4, ease: 'easeInOut' }}
     style={{ position: 'relative', minHeight: 'calc(100vh - 140px)' }}
   >
-    {title && (
-      <Head>
-        <title>{`${title} - Angel Batlles`}</title>
-        <meta name="twitter:title" content={title} />
-        <meta property="og:title" content={title} />
-      </Head>
-    )}
     {children}
 
     <GridItemStyle />
