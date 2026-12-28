@@ -5,7 +5,7 @@ import { createAngelRig } from '../../lib/angel-rig'
 import { loadGLTFModel } from '../../lib/model'
 
 // Where the head sits inside the canvas, as a fraction of its height
-const HEAD_HEIGHT = 0.08
+const HEAD_HEIGHT = 0.31
 // Cursor distance from the head that turns it all the way
 const LOOK_RANGE_PX = 450
 // After a drag, wait this long and turn back to face the visitor
@@ -14,7 +14,7 @@ const RETURN_SPEED = 3
 
 // Air above the head, as a fraction of the model's height. The feet touch the
 // bottom edge of the canvas, like they do in the poster image.
-const HEADROOM = 0.03
+const HEADROOM = 0.35
 
 interface VoxelMeHomepageProps {
   /** Called once the model is on screen, to take the poster away */

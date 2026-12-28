@@ -170,6 +170,10 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
         // Fixed, so the model doesn't rescale when the terminal opens up
         h={{ base: '400px', md: `calc(${HERO_HEIGHT} - 32px)` }}
         alignSelf="end"
+        // On mobile the air above the head overlaps the toggle, which has to
+        // stay clickable
+        mt={{ base: '-72px', md: 0 }}
+        pointerEvents={{ base: 'none', md: 'auto' }}
       >
         <Box
           aria-hidden
