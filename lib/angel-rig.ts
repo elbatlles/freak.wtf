@@ -18,7 +18,7 @@ const IDLE_SECONDS = 3
 const IDLE_NOD_SECONDS = 9
 
 /**
- * Drives the skeleton of angel-animated.glb: a looping idle, a nod on demand
+ * Drives the skeleton of angel-rigged.glb: a looping idle, a nod on demand
  * and a head that turns towards a target.
  */
 export function createAngelRig(model: THREE.Group) {

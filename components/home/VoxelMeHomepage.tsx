@@ -60,7 +60,8 @@ const VoxelMeHomepage = () => {
         setLoading(false)
         return
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+      // At least 2x, or the silhouette looks jagged on standard screens
+      renderer.setPixelRatio(2)
       renderer.setSize(scW, scH)
       renderer.outputColorSpace = THREE.SRGBColorSpace
       container.appendChild(renderer.domElement)
@@ -109,7 +110,7 @@ const VoxelMeHomepage = () => {
       let rig: ReturnType<typeof createAngelRig> | null = null
       let disposed = false
 
-      loadGLTFModel(scene, '/angel-animated.glb', {
+      loadGLTFModel(scene, '/angel-rigged.glb', {
         receiveShadow: false,
         castShadow: false
       })

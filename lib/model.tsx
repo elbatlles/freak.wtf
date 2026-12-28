@@ -1,4 +1,4 @@
-import type * as THREE from 'three'
+import * as THREE from 'three'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
@@ -28,6 +28,17 @@ export function loadGLTFModel(
           if ((child as THREE.Mesh).isMesh) {
             child.castShadow = castShadow
             child.receiveShadow = receiveShadow
+
+            // The file asks for no mipmaps, which makes a detailed texture
+            // shimmer when it's drawn smaller than its size
+            const { map } = (child as THREE.Mesh)
+              .material as THREE.MeshBasicMaterial
+            if (map) {
+              map.minFilter = THREE.LinearMipmapLinearFilter
+              map.generateMipmaps = true
+              map.anisotropy = 8
+              map.needsUpdate = true
+            }
           }
         })
         resolve(obj)

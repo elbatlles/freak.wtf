@@ -103,7 +103,7 @@ const nextConfig = {
         ]
       },
       {
-        source: '/angel-animated.glb',
+        source: '/angel-rigged.glb',
         headers: [
           {
             key: 'Cache-Control',
