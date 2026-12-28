@@ -18,6 +18,8 @@ const STATIC_PATHS: Array<{
 ]
 
 const WORK_SLUGS = [
+  'beefy-guardian',
+  'norepdetect',
   'pideme',
   'media',
   'personalweb',

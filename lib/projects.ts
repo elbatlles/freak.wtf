@@ -1,4 +1,4 @@
-export type ProjectGroup = 'work' | 'freelance' | 'learning'
+export type ProjectGroup = 'work' | 'building' | 'freelance' | 'learning'
 
 export interface ProjectLink {
   kind: 'website' | 'source'
@@ -18,6 +18,8 @@ export interface Project {
   links: ProjectLink[]
   images: { src: string; width: number; height: number }[]
   video?: string
+  /** Key inside `works.cases`: the problem, my role and the outcome */
+  caseKey?: string
 }
 
 const image = (file: string, width: number, height: number) => ({
@@ -81,6 +83,28 @@ export const PROJECTS: Project[] = [
     images: [image('littlebox_1', 1600, 820), image('littlebox_2', 1500, 895)]
   },
   {
+    id: 'beefy-guardian',
+    name: 'beefy-guardian',
+    period: '2025 –',
+    group: 'building',
+    textKey: 'textBeefyGuardian',
+    stack: 'TypeScript, Node.js, SQLite, ethers, Next.js',
+    links: [],
+    images: [],
+    caseKey: 'beefyGuardian'
+  },
+  {
+    id: 'norepdetect',
+    name: 'NoRepDetect',
+    period: '2026 –',
+    group: 'building',
+    textKey: 'textNoRepDetect',
+    stack: 'Python, FastAPI, MediaPipe, YOLO, React',
+    links: [],
+    images: [image('norepdetect_1', 1440, 900)],
+    caseKey: 'noRepDetect'
+  },
+  {
     id: 'pideme',
     name: 'Pídeme',
     period: '2021 – 2022',
@@ -88,7 +112,8 @@ export const PROJECTS: Project[] = [
     textKey: 'textPideme',
     stack: 'PHP, Laravel',
     links: [{ kind: 'website', href: 'https://www.pideme.es/' }],
-    images: [image('pideme_1', 1400, 891), image('pideme_2', 1600, 704)]
+    images: [image('pideme_1', 1400, 891), image('pideme_2', 1600, 704)],
+    caseKey: 'pideme'
   },
   {
     id: 'media',

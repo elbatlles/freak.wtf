@@ -25,6 +25,8 @@ interface ExperimentProps {
   field: string
   description: string
   link?: { href: string; label: string }
+  /** Id of the project page, when it has one */
+  projectId?: string
   active?: boolean
 }
 
@@ -34,6 +36,7 @@ const Experiment = ({
   field,
   description,
   link,
+  projectId,
   active
 }: ExperimentProps) => {
   const t = useTranslations('experiments')
@@ -81,6 +84,13 @@ const Experiment = ({
           <Text fontSize="xs" fontFamily="mono" color="gray.400">
             {field}
           </Text>
+          {projectId && (
+            <Link asChild fontSize="sm" color="phosphor.300" className="group">
+              <NextLink href={`/projects/${projectId}`}>
+                {t('viewProject')} <ArrowIcon />
+              </NextLink>
+            </Link>
+          )}
           {link && (
             <Link
               href={link.href}
@@ -135,6 +145,15 @@ const Lab = () => {
             period={`2025 – ${ui('today')}`}
             field="DeFi / Node.js"
             description={t('beefyGuardian')}
+            projectId="beefy-guardian"
+          />
+          <Experiment
+            active
+            name="NoRepDetect"
+            period={`2026 – ${ui('today')}`}
+            field="Computer vision / Python"
+            description={t('noRepDetect')}
+            projectId="norepdetect"
           />
           <Experiment
             active
