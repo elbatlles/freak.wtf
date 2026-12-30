@@ -8,9 +8,6 @@ export type LabLanguage = 'es' | 'en'
 const GREEN = '#54e082'
 const INSIDE = '#0c1a14'
 const SCANLINE = '#0e1f18'
-const POST = '#12221c'
-const FLOOR_EDGE = '#1e4a34'
-const FLOOR_GRID = '#10201a'
 const CLUE_FPS = 10
 
 const drawFrame = (
@@ -39,7 +36,8 @@ const drawFrame = (
 export const SCREEN_W = 62
 export const SCREEN_H = 64
 
-const FRAME = { x: 2, y: 26, w: 58, h: 38 }
+/** The screen itself: its mascot looks over it */
+export const FRAME = { x: 2, y: 26, w: 58, h: 38 }
 
 interface ClueCard {
   /** Position inside the frame while the padlock is next to it */
@@ -177,134 +175,8 @@ export class ScreenScene implements PixelScene {
   }
 }
 
-/** Height of the road under the screens, in its own pixels */
-export const ROAD_H = 64
-/** Room between two screens' columns, in the same pixels */
-export const ROAD_GAP = 8
-
-const GROUND = 57
-const WALK_SPEED = 30
-const STAY_S = 4
-// Pam goes ahead of him
-const LEASH = 38
-
-/** Angel and Pam going from one screen to the next one. */
-export class RoadScene implements PixelScene {
-  private last = 0
-  private angel = -30
-  private pam = -30 + LEASH
-  private isFacingLeft = false
-  private stop = 0
-  private step = 1
-  private arrivedAt: number | null = null
-
-  /** @param still no movement at all: they wait under the screen in the middle */
-  constructor(
-    private readonly sheet: CanvasImageSource,
-    private readonly still = false
-  ) {
-    if (still) this.stop = 1
-  }
-
-  react(event: AvatarEvent) {
-    if (event.type !== 'visit' || this.still || event.screen === this.stop)
-      return
-    this.stop = event.screen
-    this.arrivedAt = null
-  }
-
-  poke() {}
-
-  draw(ctx: CanvasRenderingContext2D, now: number) {
-    const width = ctx.canvas.width
-    const elapsed = Math.min(now - this.last, 0.25)
-    this.last = now
-    ctx.clearRect(0, 0, width, ROAD_H)
-    this.drawFloor(ctx, width)
-
-    const target = clamp(this.centre(width) - LEASH / 2, 17, width - 17)
-    if (this.still) {
-      this.angel = target
-      this.pam = target + LEASH
-    }
-    const isWalking = this.walk(target, now, elapsed)
-    // On the right edge there is no room ahead: she waits next to him
-    const ahead = this.isFacingLeft ? -LEASH : LEASH
-    const pamTarget = clamp(this.angel + ahead, 22, width - 22)
-    const pamGap = pamTarget - this.pam
-    const pamStep = Math.sign(pamGap) * elapsed * WALK_SPEED * 2.4
-    const isPamWalking = Math.abs(pamGap) > 1
-    this.pam += Math.abs(pamStep) < Math.abs(pamGap) ? pamStep : pamGap
-    const isPamFacingLeft =
-      isPamWalking && !isWalking ? pamGap < 0 : this.isFacingLeft
-
-    const frame = (isMoving: boolean, fps: number) =>
-      isMoving && !this.still ? Math.floor(now * fps) % 4 : 1
-    this.drawWalker(
-      ctx,
-      LAB_ATLAS.angelWalk,
-      frame(isWalking, 6.5),
-      this.angel,
-      this.isFacingLeft
-    )
-    this.drawWalker(
-      ctx,
-      LAB_ATLAS.pamWalk,
-      frame(isPamWalking || isWalking, 8),
-      this.pam,
-      isPamFacingLeft
-    )
-  }
-
-  private centre(width: number, screen = this.stop) {
-    const column = (width - 2 * ROAD_GAP) / 3
-    return column / 2 + screen * (column + ROAD_GAP)
-  }
-
-  /** Moves him towards the screen, or on to the next one after a while */
-  private walk(target: number, now: number, elapsed: number) {
-    if (this.still) return false
-    const gap = target - this.angel
-    if (Math.abs(gap) > 0.5) {
-      const step = Math.sign(gap) * elapsed * WALK_SPEED
-      this.angel += Math.abs(step) < Math.abs(gap) ? step : gap
-      this.isFacingLeft = gap < 0
-      return true
-    }
-    this.arrivedAt ??= now
-    if (now - this.arrivedAt > STAY_S) {
-      if (this.stop + this.step > 2 || this.stop + this.step < 0)
-        this.step = -this.step
-      this.stop += this.step
-      this.arrivedAt = null
-    }
-    return false
-  }
-
-  private drawFloor(ctx: CanvasRenderingContext2D, width: number) {
-    ctx.fillStyle = POST
-    for (const screen of [0, 1, 2])
-      ctx.fillRect(Math.round(this.centre(width, screen)) - 3, 0, 6, GROUND)
-    ctx.fillStyle = GREEN
-    ctx.fillRect(0, GROUND, width, 1)
-    ctx.fillStyle = FLOOR_EDGE
-    ctx.fillRect(0, GROUND + 1, width, 1)
-    ctx.fillStyle = FLOOR_GRID
-    for (let x = 6; x < width; x += 12)
-      ctx.fillRect(x, GROUND + 2, 1, ROAD_H - GROUND - 2)
-  }
-
-  private drawWalker(
-    ctx: CanvasRenderingContext2D,
-    strip: Strip,
-    frame: number,
-    centre: number,
-    isFacingLeft: boolean
-  ) {
-    ctx.save()
-    ctx.translate(Math.round(centre), GROUND - strip.h + 1)
-    if (isFacingLeft) ctx.scale(-1, 1)
-    drawFrame(ctx, this.sheet, strip, frame, -Math.floor(strip.w / 2), 0)
-    ctx.restore()
-  }
-}
+/** The floor under the screens, in the same pixels: where its line is, and its height */
+export const FLOOR_LINE = 38
+export const FLOOR_H = 45
+/** Room between two screens' columns */
+export const FLOOR_GAP = 8

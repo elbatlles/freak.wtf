@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 import type { Action } from './actions'
 import { Body, type Frame, type World } from './body'
+import type { Ledge } from './feet'
 
 const GROUND = 800
 let body: Body
 let now: number
 let spots: Record<string, { left: number; top: number; width: number }>
 let world: World
+let line: Ledge
 
 const run = (seconds: number): Frame => {
   let frame = body.update(now, world)
@@ -25,11 +27,14 @@ beforeEach(() => {
   body = new Body()
   now = 0
   spots = { card: { left: 200, top: 300, width: 300 } }
+  line = { id: '0', left: 100, right: 700, top: 500 }
   world = {
     width: 1200,
     ground: GROUND,
+    ceiling: 64,
     scale: 2,
-    findSpot: id => spots[id] ?? null
+    findSpot: id => spots[id] ?? null,
+    ledges: () => [line]
   }
   body.show(true)
   run(1)
@@ -98,9 +103,9 @@ test('leaves the screen and comes back', () => {
 })
 
 test('Angel goes where he is dragged, and falls when let go', () => {
-  body.carry('angel', 400, 300)
+  body.carry('angel', 900, 300)
   const up = run(0.2)
-  assert.deepEqual([up.angel.x, up.angel.y, up.angel.pose], [400, 300, 'walk'])
+  assert.deepEqual([up.angel.x, up.angel.y, up.angel.pose], [900, 300, 'walk'])
   assert.equal(body.isInPlace, false)
 
   body.perform({ type: 'rest' })
@@ -110,7 +115,7 @@ test('Angel goes where he is dragged, and falls when let go', () => {
   assert.equal(body.isInPlace, false)
 
   const landed = run(4)
-  assert.deepEqual([landed.angel.x, landed.angel.y], [400, GROUND])
+  assert.deepEqual([landed.angel.x, landed.angel.y], [900, GROUND])
   assert.equal(body.isInPlace, true)
 })
 
@@ -132,4 +137,61 @@ test('nobody can be dragged out of the screen or under the ground', () => {
   const { angel } = run(0.2)
   assert.equal(angel.y, GROUND)
   assert.ok(angel.x >= 48)
+})
+
+/** Lifts one of them and lets them go there */
+const drop = (who: 'angel' | 'pam', x: number, y: number) => {
+  body.perform({ type: 'rest' })
+  body.carry(who, x, y)
+  run(0.2)
+  body.letGo()
+  return run(3)
+}
+
+test('stays on the line where he is left, and moves with the page', () => {
+  body.carry('angel', 400, 300)
+  run(0.1)
+  assert.equal(body.landing?.id, '0')
+  const { angel } = drop('angel', 400, 300)
+  assert.deepEqual([angel.x, angel.y], [400, 500])
+  assert.equal(body.standingOn('angel'), '0')
+  assert.equal(body.standingOn('pam'), null)
+
+  line.top = 450
+  assert.equal(run(0.1).angel.y, 450)
+})
+
+test('does not walk off the end of his line', () => {
+  drop('angel', 400, 300)
+  const { angel } = perform({ type: 'walk', to: 'right' }, 12)
+  assert.ok(angel.x > 600 && angel.x <= 700, `${angel.x}`)
+  assert.equal(angel.y, 500)
+})
+
+test('sticks to a line when dropped a little below it, not far below', () => {
+  assert.equal(drop('angel', 400, 515).angel.y, 500)
+  assert.equal(drop('angel', 400, 600).angel.y, GROUND)
+})
+
+test('is always on the screen, and goes back to his line with it', () => {
+  drop('angel', 400, 300)
+  line.top = 20
+  assert.equal(run(3).angel.y, GROUND)
+  line.top = 1_400
+  assert.equal(run(1).angel.y, GROUND)
+  line.top = 480
+  assert.equal(run(1).angel.y, 480)
+})
+
+test('goes on from the same place after a while at home', () => {
+  drop('angel', 400, 300)
+  drop('pam', 1000, 300)
+  const { places } = body
+  assert.ok(places)
+  body = new Body()
+  body.place(places, world)
+  body.show(true)
+  const { angel, pam } = run(0.5)
+  assert.deepEqual([angel.x, angel.y], [400, 500])
+  assert.equal(pam.y, GROUND)
 })

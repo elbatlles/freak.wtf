@@ -1,15 +1,27 @@
 import { type Action, DURATION_S, type Side } from './actions'
-import type { AngelPose, PamPose } from './poses'
+import { Feet, type Floor, type Ledge } from './feet'
+import type { Place, Places } from './places'
+import { ANGEL_CELL, type AngelPose, PAM_CELL, type PamPose } from './poses'
+
+export interface Box {
+  left: number
+  top: number
+  width: number
+}
 
 /** The screen as they feel it, in CSS pixels from its top left corner */
 export interface World {
   width: number
-  /** What they walk on: the bottom of the screen or the edge of the footer */
+  /** The bottom of the screen or the edge of the footer */
   ground: number
+  /** Nobody goes above this: it is where the navigation ends */
+  ceiling: number
   /** CSS pixels for each pixel of the drawings */
   scale: number
-  /** Where something on the page is right now, or null if it is out of reach */
-  findSpot: (id: string) => { left: number; top: number; width: number } | null
+  /** Where something on the page is right now, or null if it is gone */
+  findSpot: (id: string) => Box | null
+  /** The lines of the page where they can stand, on the screen or not */
+  ledges: () => Ledge[]
 }
 
 interface Figure<Pose> {
@@ -17,6 +29,8 @@ interface Figure<Pose> {
   y: number
   pose: Pose
   isFacingLeft: boolean
+  /** How much of them is hidden behind what they stand on, in CSS pixels */
+  sunk: number
 }
 
 export interface Frame {
@@ -37,11 +51,8 @@ const REACH = 13
 const NEAR = 90
 const HEIGHT = 62
 
-/** Fall after being let go, in pixels of the drawings */
-const GRAVITY = 420
-/** Slower landings do not bounce */
-const BOUNCE_FROM = 60
-const BOUNCE = 0.3
+/** They stick to a line even when dropped a little below it */
+const SNAP = 10
 
 const HOP_S = 0.45
 const RISE_S = 0.4
@@ -56,31 +67,6 @@ const approach = (from: number, to: number, step: number) =>
 
 export type Who = 'angel' | 'pam'
 
-/** One of them off the ground because somebody lifted them, in CSS pixels */
-class Air {
-  height = 0
-  private speed = 0
-
-  get isUp() {
-    return this.height > 0
-  }
-
-  lift(height: number) {
-    this.height = Math.max(0, height)
-    this.speed = 0
-  }
-
-  fall(elapsed: number, scale: number) {
-    if (!this.isUp) return
-    this.speed -= GRAVITY * scale * elapsed
-    this.height += this.speed * elapsed
-    if (this.height > 0) return
-    const isHard = this.speed < -BOUNCE_FROM * scale
-    this.speed = isHard ? -this.speed * BOUNCE : 0
-    this.height = isHard ? this.speed * elapsed : 0
-  }
-}
-
 const SIDE_AT: Record<Side, number> = { left: 0.12, centre: 0.5, right: 0.88 }
 
 /**
@@ -90,7 +76,7 @@ const SIDE_AT: Record<Side, number> = { left: 0.12, centre: 0.5, right: 0.88 }
 export class Body {
   private now = 0
   private angelX: number | null = null
-  private pamX = 0
+  private pamX: number | null = null
   private isAngelFacingLeft = false
   private isPamFacingLeft = false
   private action: Action = { type: 'rest' }
@@ -106,7 +92,10 @@ export class Body {
   private isWanted = false
   /** Who is being dragged, and where their feet should be */
   private held: { who: Who; x: number; y: number } | null = null
-  private air = { angel: new Air(), pam: new Air() }
+  private feet = { angel: new Feet(), pam: new Feet() }
+  private world: World | null = null
+  /** The line where the one being dragged would land */
+  landing: Ledge | null = null
 
   perform(action: Action) {
     this.action = action
@@ -125,7 +114,90 @@ export class Body {
   }
 
   letGo() {
+    if (this.held) this.feet[this.held.who].letGo(this.landing?.id ?? null)
     this.held = null
+    this.landing = null
+  }
+
+  /** Go on from where they were, or from the start of a page */
+  place({ angel, pam }: Places, { width }: World) {
+    this.held = null
+    this.landing = null
+    this.angelX = angel.across * width
+    this.pamX = pam.across * width
+    this.feet.angel.ledge = angel.ledge
+    this.feet.pam.ledge = pam.ledge
+  }
+
+  get places(): Places | null {
+    if (!this.world || this.angelX === null) return null
+    const { width } = this.world
+    const at = (x: number, { ledge }: Feet): Place => ({
+      across: x / width,
+      ledge
+    })
+    return {
+      angel: at(this.angelX, this.feet.angel),
+      pam: at(this.pamX, this.feet.pam)
+    }
+  }
+
+  /** The line one of them is standing on, if it is not the ground */
+  standingOn(who: Who) {
+    return this.feet[who].standingOn
+  }
+
+  /** Whether they can go to something without leaving what they stand on */
+  canReach({ left, top, width }: Box, world: World) {
+    const { ceiling, scale } = world
+    const x = left + Math.min(width / 2, NEAR * scale)
+    return (['angel', 'pam'] as const).every(who => {
+      const { floor } = this.floorOf(who, world)
+      return (
+        x >= floor.left &&
+        x <= floor.right &&
+        top > ceiling + PAM_CELL.h * scale &&
+        top < floor.top - ANGEL_CELL.h * scale * 0.6
+      )
+    })
+  }
+
+  /**
+   * What is under their feet. A line below the screen waits for them at the
+   * ground; one above it lets them fall until it is back.
+   */
+  private floorOf(who: Who, world: World): { floor: Floor; on: string | null } {
+    const { width, ground, ceiling, scale } = world
+    const { ledge } = this.feet[who]
+    const line = ledge && world.ledges().find(({ id }) => id === ledge)
+    const { h } = who === 'angel' ? ANGEL_CELL : PAM_CELL
+    if (!line || line.top < ceiling + h * scale) {
+      return { floor: { left: 0, right: width, top: ground }, on: null }
+    }
+    return {
+      floor: {
+        left: Math.max(0, line.left),
+        right: Math.min(width, line.right),
+        top: Math.min(line.top, ground)
+      },
+      on: line.id
+    }
+  }
+
+  /** The first line below the feet of the one in the visitor's hand */
+  private findLanding(world: World): Ledge | null {
+    if (!this.held) return null
+    const { who, x, y } = this.held
+    const { ground, ceiling, scale } = world
+    const { h } = who === 'angel' ? ANGEL_CELL : PAM_CELL
+    let landing: Ledge | null = null
+    for (const ledge of world.ledges()) {
+      const { left, right, top } = ledge
+      if (x < left || x > right || top > ground) continue
+      if (top < y - SNAP * scale || top < ceiling + h * scale) continue
+      if (!landing || top < landing.top) landing = ledge
+    }
+    return landing
   }
 
   petPam() {
@@ -148,10 +220,10 @@ export class Body {
   update(now: number, world: World): Frame {
     const elapsed = clamp(now - this.now, 0, 0.25)
     this.now = now
-    const { width, ground, scale } = world
+    this.world = world
+    const { width, scale } = world
     const margin = MARGIN * scale
     this.angelX ??= width * 0.75
-    this.angelX = clamp(this.angelX, margin, width - margin)
     this.presence = approach(
       this.presence,
       this.isWanted ? 1 : 0,
@@ -159,22 +231,33 @@ export class Body {
     )
 
     const held = this.held
-    if (held) this.air[held.who].lift(ground - held.y)
-    if (held?.who !== 'angel') this.air.angel.fall(elapsed, scale)
-    if (held?.who !== 'pam') this.air.pam.fall(elapsed, scale)
+    this.landing = this.findLanding(world)
+    if (held) this.feet[held.who].hold(Math.min(held.y, world.ground))
+    const { floor, on } = this.floorOf('angel', world)
+    const pamFloor = this.floorOf('pam', world)
+    this.feet.angel.update(floor, on, elapsed, scale)
+    this.feet.pam.update(pamFloor.floor, pamFloor.on, elapsed, scale)
+    if (held?.who !== 'angel') {
+      this.angelX = clamp(this.angelX, floor.left, floor.right)
+    }
+    this.angelX = clamp(this.angelX, margin, width - margin)
     const isInHands = held?.who === 'angel'
-    const isBusy = held !== null || this.air.angel.isUp || this.air.pam.isUp
+    const isBusy = held !== null || this.feet.angel.isUp || this.feet.pam.isUp
 
     // Nothing begins until everybody is back on the ground
     if (isBusy) this.inPlaceAt = null
 
-    const goal = isBusy ? this.angelX : this.goal(world)
+    const goal = isBusy ? this.angelX : this.goal(world, floor)
     if (goal === null || (!isBusy && now - this.startedAt > PATIENCE_S)) {
       // What he was going to is no longer there
       if (this.action.type !== 'sleep') this.finish()
     }
-    const target = clamp(goal ?? this.angelX, margin, width - margin)
-    const isWalking = Math.abs(target - this.angelX) > 1
+    const target = clamp(
+      goal ?? this.angelX,
+      floor.left + margin,
+      floor.right - margin
+    )
+    const isWalking = !isBusy && Math.abs(target - this.angelX) > 1
     if (isInHands) {
       const x = clamp(held.x, margin, width - margin)
       if (Math.abs(x - this.angelX) > 1) {
@@ -189,20 +272,18 @@ export class Body {
       if (this.action.type === 'point') this.isAngelFacingLeft = false
     }
 
-    const pam = this.movePam(world, isWalking, elapsed)
+    const pam = this.movePam(world, pamFloor.floor, isWalking, elapsed)
     const sunk = (1 - this.presence) ** 2 * HEIGHT * scale
     return {
       angel: {
         x: this.angelX,
-        y: ground + sunk - this.hop(scale) - this.air.angel.height,
+        y: this.feet.angel.y + sunk - this.hop(scale),
         // In the air he kicks his legs
-        pose:
-          isWalking || isInHands || this.air.angel.isUp
-            ? 'walk'
-            : this.angelPose(),
-        isFacingLeft: this.isAngelFacingLeft
+        pose: isWalking || this.feet.angel.isUp ? 'walk' : this.angelPose(),
+        isFacingLeft: this.isAngelFacingLeft,
+        sunk
       },
-      pam: { ...pam, y: pam.y + sunk },
+      pam: { ...pam, y: pam.y + sunk, sunk },
       isAway: this.presence === 0
     }
   }
@@ -215,13 +296,16 @@ export class Body {
   }
 
   /** Where he has to be, or null if it is not possible any more */
-  private goal({ width, scale, findSpot }: World) {
+  private goal(world: World, { left, right }: Floor) {
+    const { scale, findSpot } = world
     const { action } = this
     const here = this.angelX ?? 0
-    if (action.type === 'walk') return width * SIDE_AT[action.to]
+    if (action.type === 'walk') {
+      return left + (right - left) * SIDE_AT[action.to]
+    }
     if (action.type !== 'point' && action.type !== 'sniff') return here
     const spot = findSpot(action.spot)
-    if (!spot) return null
+    if (!spot || !this.canReach(spot, world)) return null
     const middle = spot.left + Math.min(spot.width / 2, NEAR * scale)
     return action.type === 'point'
       ? middle - REACH * scale
@@ -251,42 +335,49 @@ export class Body {
   }
 
   private movePam(
-    { width, ground, scale, findSpot }: World,
+    world: World,
+    floor: Floor,
     isAngelWalking: boolean,
     elapsed: number
-  ): Figure<PamPose> {
+  ): Omit<Figure<PamPose>, 'sunk'> {
+    const { width, scale, findSpot } = world
     const { action } = this
+    const { y: ground } = this.feet.pam
     const angelX = this.angelX ?? 0
     const margin = MARGIN * scale
-    const spot =
+    const [start, end] = [floor.left + margin, floor.right - margin]
+    const wanted =
       action.type === 'sniff' && !this.isDone ? findSpot(action.spot) : null
+    const spot = wanted && this.canReach(wanted, world) ? wanted : null
 
     let target = angelX + (this.isAngelFacingLeft ? -LEASH : LEASH) * scale
     // Without room ahead she waits on his other side
-    if (target < margin || target > width - margin) {
+    if (target < start || target > end) {
       target = 2 * angelX - target
     }
     if (spot) {
-      target = clamp(
-        spot.left + Math.min(spot.width / 2, NEAR * scale),
+      target = spot.left + Math.min(spot.width / 2, NEAR * scale)
+    }
+    target = clamp(target, start, end)
+    if (this.pamX === null) this.pamX = target
+    const held = this.held
+    if (held?.who === 'pam' || this.feet.pam.isUp) {
+      const x = clamp(
+        held?.who === 'pam' ? held.x : this.pamX,
         margin,
         width - margin
       )
-    }
-    if (this.presence === 0) this.pamX = target
-    const held = this.held
-    if (held?.who === 'pam' || this.air.pam.isUp) {
-      const x = clamp(held?.x ?? this.pamX, margin, width - margin)
       if (Math.abs(x - this.pamX) > 1) this.isPamFacingLeft = x < this.pamX
       this.pamX = x
       this.climb = 0
       return {
         x,
-        y: ground - this.air.pam.height,
+        y: ground,
         pose: 'walk',
         isFacingLeft: this.isPamFacingLeft
       }
     }
+    this.pamX = clamp(this.pamX, floor.left, floor.right)
     this.pamX = clamp(this.pamX, margin, width - margin)
     const isTrotting = Math.abs(target - this.pamX) > 2
     if (isTrotting) {

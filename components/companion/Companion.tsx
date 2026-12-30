@@ -11,6 +11,7 @@ import {
 } from 'react'
 import type { Action } from '../../lib/companion/actions'
 import { Body, type Who, type World } from '../../lib/companion/body'
+import type { Ledge } from '../../lib/companion/feet'
 import {
   decide,
   type Lines,
@@ -18,6 +19,7 @@ import {
   SLEEP_AFTER_S
 } from '../../lib/companion/instincts'
 import { lookAround } from '../../lib/companion/look'
+import { recallPlaces, rememberPlaces } from '../../lib/companion/places'
 import {
   ANGEL_CELL,
   ANGEL_POSES,
@@ -57,10 +59,28 @@ const PAGES: Record<string, Page> = {
 const findSpotElement = (id: string) =>
   document.querySelector(`[data-spot="${CSS.escape(id)}"]`)
 
-/** The spots with room for Pam above them, between the navbar and the ground */
-const isWithinReach = ({ top }: DOMRect, world: World) =>
-  top > NAVBAR_PX + PAM_CELL.h * world.scale &&
-  top < world.ground - ANGEL_CELL.h * world.scale * 0.6
+/** Where Pam would sniff it: `data-perch` when it is not at its very top */
+const measureSpot = (id: string) => {
+  const spot = findSpotElement(id)
+  const perch = spot?.querySelector('[data-perch]') ?? spot
+  return perch?.getBoundingClientRect() ?? null
+}
+
+/** The horizontal lines of the page, always in the same order */
+const findLines = () => [
+  ...document.querySelectorAll<HTMLElement>('main [data-ledge], main hr')
+]
+
+const measureLedges = () => {
+  const ledges: Ledge[] = []
+  for (const [i, line] of findLines().entries()) {
+    const { left, right, top, bottom } = line.getBoundingClientRect()
+    if (left === right) continue
+    const isBottom = line.dataset.ledge === 'bottom'
+    ledges.push({ id: String(i), left, right, top: isBottom ? bottom : top })
+  }
+  return ledges
+}
 
 const readWorld = (footer: Element | null): World => {
   const width = document.documentElement.clientWidth
@@ -72,16 +92,19 @@ const readWorld = (footer: Element | null): World => {
   // Smaller on phones, but always whole pixels of the screen
   const dpr = window.devicePixelRatio || 1
   const scale = Math.max(1, Math.round((width < 768 ? 1.4 : 2) * dpr)) / dpr
-  const world: World = {
+  let ledges: Ledge[] | null = null
+  return {
     width,
     ground: Math.min(visible, bottom),
+    ceiling: NAVBAR_PX,
     scale,
-    findSpot: id => {
-      const box = findSpotElement(id)?.getBoundingClientRect()
-      return box && isWithinReach(box, world) ? box : null
+    findSpot: measureSpot,
+    // Measured once in each frame, and only if somebody asks
+    ledges: () => {
+      ledges ??= measureLedges()
+      return ledges
     }
   }
-  return world
 }
 
 const loadSheet = async () => {
@@ -111,10 +134,13 @@ const createPainter = (
     x: number,
     y: number,
     isFacingLeft: boolean,
-    scale: number
+    scale: number,
+    sunk: number
   ) => {
     const left = Math.round(x - (w / 2) * scale)
     box.style.transform = `translate(${left}px, ${Math.round(y - h * scale)}px)`
+    // They come and go from behind the line they stand on
+    canvas.style.clipPath = sunk ? `inset(0 0 ${Math.ceil(sunk)}px)` : ''
     const wanted = `${column} ${isFacingLeft} ${scale}`
     if (wanted === painted || !ctx) return
     painted = wanted
@@ -129,7 +155,8 @@ const createPainter = (
 /**
  * Angel and Pam walking around the whole site. They stay out of the way while
  * the page already shows them somewhere else (`data-angel`), and they go to
- * whatever is marked with `data-spot`.
+ * whatever is marked with `data-spot`. The visitor can leave them on any line
+ * marked with `data-ledge`, where they stay until they are moved again.
  */
 export const Companion = () => {
   const isOut = useIsCompanionOut()
@@ -172,6 +199,7 @@ const Walkers = () => {
   const angelRef = useRef<HTMLCanvasElement>(null)
   const pamRef = useRef<HTMLCanvasElement>(null)
   const bubbleRef = useRef<HTMLDivElement>(null)
+  const landingRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<Body>(null)
   bodyRef.current ??= new Body()
 
@@ -245,7 +273,8 @@ const Walkers = () => {
         to: { x: number; y: number }
         isDragging: boolean
       } | null = null
-      let hasJustDragged = false
+      /** The click that comes next was for them, not for what is behind */
+      let isTheirClick = false
 
       const perform = (next: Action) => {
         action = next
@@ -258,13 +287,39 @@ const Walkers = () => {
         setSpeech(text)
       }
 
+      const leave = () => {
+        const { places } = body
+        if (path !== null && places) rememberPlaces(path, places)
+      }
+      /** They go back to where they were on this page */
+      const settle = (world: World) => {
+        const known = recallPlaces(path)
+        if (known) {
+          body.place(known, world)
+          return
+        }
+        // Some pages have a place made for them
+        const start = findLines().findIndex(
+          ({ dataset }) => dataset.ledge === 'start'
+        )
+        const ledge = start < 0 ? null : String(start)
+        const { angel, pam } = body.places ?? {
+          angel: { across: 0.75 },
+          pam: { across: 0.8 }
+        }
+        body.place(
+          { angel: { ...angel, ledge }, pam: { ...pam, ledge } },
+          world
+        )
+      }
+
       const look = (world: World) => {
         const spots: string[] = []
         let central: string | null = null
         for (const element of document.querySelectorAll('[data-spot]')) {
-          const box = element.getBoundingClientRect()
-          if (!isWithinReach(box, world)) continue
           const id = element.getAttribute('data-spot')
+          const box = element.getBoundingClientRect()
+          if (!body.canReach(measureSpot(id), world)) continue
           spots.push(id)
           const middle = window.innerHeight / 2
           if (box.top < middle && box.bottom > middle) central ??= id
@@ -298,15 +353,18 @@ const Walkers = () => {
         clock += Math.min((time - last) / 1000, 0.25)
         last = time
 
+        const world = readWorld(document.getElementById('footer'))
         if (path !== pageRef.current.path) {
+          if (grip) release()
+          leave()
           path = pageRef.current.path
+          settle(world)
           visited = new Set()
           pointed = null
           body.perform({ type: 'rest' })
           say(null)
           nextAt = clock + 0.8
         }
-        const world = readWorld(document.getElementById('footer'))
         const isElsewhere = [...document.querySelectorAll('[data-angel]')].some(
           element => {
             const { top, bottom, height } = element.getBoundingClientRect()
@@ -351,15 +409,26 @@ const Walkers = () => {
           angel.isFacingLeft &&
             angel.pose !== 'front' &&
             angel.pose !== 'blink',
-          world.scale
+          world.scale,
+          angel.sunk
         )
         paintPam(
           frameAt(PAM_POSES[pam.pose], clock),
           pam.x,
           pam.y,
           pam.isFacingLeft,
-          world.scale
+          world.scale,
+          pam.sunk
         )
+        const landing = landingRef.current
+        if (landing) {
+          const line = body.landing
+          landing.style.opacity = line ? '1' : '0'
+          if (line) {
+            landing.style.width = `${line.right - line.left}px`
+            landing.style.transform = `translate(${line.left}px, ${Math.round(line.top) - 1}px)`
+          }
+        }
         if (buttonRef.current) buttonRef.current.disabled = isAway
         const bubble = bubbleRef.current
         if (bubble) {
@@ -401,9 +470,11 @@ const Walkers = () => {
         }
         const world = readWorld(document.getElementById('footer'))
         const { lookingAt } = look(world)
-        // What he is showing goes before what they are looking at
+        // What he stands on, what he is showing or what they are looking at
+        const line = body.standingOn('angel')
+        const under = line && findLines()[Number(line)]?.closest('[data-spot]')
         const spot = 'spot' in action ? action.spot : lookingAt
-        setSeen(lookAround(spot ? findSpotElement(spot) : null))
+        setSeen(lookAround(under || (spot ? findSpotElement(spot) : null)))
         say(null)
         perform({ type: 'wave' })
       }
@@ -415,9 +486,19 @@ const Walkers = () => {
       }
       const isIn = ({ target }: Event, selector: string) =>
         Boolean((target as Element).closest?.(selector))
+      /**
+       * They never get in the way: whatever can be used behind them goes first,
+       * unless they are on a line because the visitor wanted them there
+       */
+      const whoAnswers = (event: PointerEvent) => {
+        if (isIn(event, FIELD)) return null
+        const who = whoIsAt(event)
+        const isFree = !isIn(event, USABLE) || (who && body.standingOn(who))
+        return isFree ? who : null
+      }
 
       const hold = (event: PointerEvent) => {
-        hasJustDragged = false
+        isTheirClick = false
         const { button, pointerId, clientX: x, clientY: y } = event
         if (grip || button !== 0 || !feet || isIn(event, FIELD)) return
         if (bubbleRef.current?.contains(event.target as Node)) return
@@ -429,7 +510,7 @@ const Walkers = () => {
       const drag = (event: PointerEvent) => {
         const { style } = document.documentElement
         if (!grip) {
-          style.cursor = !isIn(event, USABLE) && whoIsAt(event) ? 'grab' : ''
+          style.cursor = whoAnswers(event) ? 'grab' : ''
           return
         }
         if (event.pointerId !== grip.id) return
@@ -467,24 +548,24 @@ const Walkers = () => {
       const onlyDrag = (event: Event) => {
         if (grip && event.cancelable) event.preventDefault()
       }
-      // What was behind them does not get the click at the end of a drag
       const swallow = (event: MouseEvent) => {
-        if (!hasJustDragged) return
-        hasJustDragged = false
+        if (!isTheirClick) return
+        isTheirClick = false
         event.preventDefault()
         event.stopPropagation()
       }
       const press = (event: PointerEvent) => {
         if (grip && event.pointerId === grip.id && release()) {
-          hasJustDragged = true
+          isTheirClick = true
           return
         }
-        // They never get in the way: whatever can be used behind goes first
-        const who = isIn(event, USABLE) ? null : whoIsAt(event)
+        if (bubbleRef.current?.contains(event.target as Node)) return
+        const who = whoAnswers(event)
+        isTheirClick = who !== null
         if (who === 'pam') body.petPam()
         if (who !== 'angel') {
           // Pressing anywhere else is the end of the conversation
-          if (!bubbleRef.current?.contains(event.target as Node)) setSeen(null)
+          setSeen(null)
           return
         }
         greet()
@@ -504,6 +585,7 @@ const Walkers = () => {
       window.addEventListener('pointerup', press)
       window.addEventListener('pointercancel', cancel)
       window.addEventListener('blur', cancel)
+      window.addEventListener('pagehide', leave)
       window.addEventListener('click', swallow, true)
       window.addEventListener('touchmove', onlyDrag, { passive: false })
       window.addEventListener('selectstart', onlyDrag)
@@ -512,6 +594,7 @@ const Walkers = () => {
 
       stop = () => {
         cancelAnimationFrame(raf)
+        leave()
         for (const type of inputs) window.removeEventListener(type, notice)
         window.removeEventListener('pointerover', follow)
         window.removeEventListener('pointerdown', hold)
@@ -519,6 +602,7 @@ const Walkers = () => {
         window.removeEventListener('pointerup', press)
         window.removeEventListener('pointercancel', cancel)
         window.removeEventListener('blur', cancel)
+        window.removeEventListener('pagehide', leave)
         window.removeEventListener('click', swallow, true)
         window.removeEventListener('touchmove', onlyDrag)
         window.removeEventListener('selectstart', onlyDrag)
@@ -565,6 +649,17 @@ const Walkers = () => {
       zIndex={10}
       pointerEvents="none"
     >
+      {/* Where the one being dragged will land */}
+      <Box
+        ref={landingRef}
+        position="absolute"
+        top={0}
+        left={0}
+        h="3px"
+        bg="phosphor.400"
+        boxShadow="0 0 12px rgba(96, 224, 128, 0.6)"
+        opacity={0}
+      />
       <Drawing canvasRef={pamRef} cell={PAM_CELL} />
       <Drawing canvasRef={angelRef} cell={ANGEL_CELL}>
         {/* For the keyboard: the pointer goes through, so he never covers a link */}

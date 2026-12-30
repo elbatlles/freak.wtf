@@ -44,6 +44,7 @@ const Experiment = ({
       as="li"
       className="reveal"
       data-spot={name}
+      data-ledge
       templateColumns={{ base: '1fr', md: '220px 1fr' }}
       columnGap={12}
       rowGap={3}
@@ -171,6 +172,7 @@ const Lab = ({ screens }: LabProps) => {
             <Box
               as="li"
               key={project.id}
+              data-ledge
               borderTop="1px solid"
               borderColor="line"
             >

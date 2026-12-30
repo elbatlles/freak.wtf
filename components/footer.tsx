@@ -79,14 +79,16 @@ const Footer = () => {
           <Text>
             &copy; {new Date().getFullYear()} Angel Batlles. {t('rights')}
           </Text>
-          <chakra.button
-            type="button"
-            cursor="pointer"
-            _hover={{ color: 'phosphor.300' }}
-            onClick={() => setCompanionOut(!isCompanionOut)}
-          >
-            {t(isCompanionOut ? 'sendHome' : 'takeOut')}
-          </chakra.button>
+          {isCompanionOut && (
+            <chakra.button
+              type="button"
+              cursor="pointer"
+              _hover={{ color: 'phosphor.300' }}
+              onClick={() => setCompanionOut(false)}
+            >
+              {t('sendHome')}
+            </chakra.button>
+          )}
         </Flex>
       </Container>
     </Box>

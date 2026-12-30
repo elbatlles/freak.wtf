@@ -170,6 +170,7 @@ const ProjectPage = ({ id }: { id: string }) => {
         display="block"
         mt={{ base: 14, md: 20 }}
         pt={8}
+        data-ledge
         borderTop="1px solid"
         borderColor="line"
         className="group"

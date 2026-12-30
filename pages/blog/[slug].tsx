@@ -150,6 +150,7 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
           wrap="wrap"
           columnGap={5}
           rowGap={1}
+          data-ledge="bottom"
           borderBottom="1px solid"
           borderColor="line"
         >

@@ -20,6 +20,7 @@ const Company = ({ name, period, role, children }: CompanyProps) => (
   <Grid
     as="section"
     data-spot={name}
+    data-ledge
     templateColumns={{ base: '1fr', md: '220px 1fr' }}
     gap={{ base: 6, md: 12 }}
     py={{ base: 10, md: 14 }}

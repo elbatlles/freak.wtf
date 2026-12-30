@@ -2,18 +2,19 @@ import { useSyncExternalStore } from 'react'
 
 const KEY = 'companion'
 const listeners = new Set<() => void>()
-// Remembers the choice of this visit when the browser does not let us store it
 let chosen: boolean | null = null
 
 const read = () => {
   if (chosen !== null) return chosen
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return true
+  }
   try {
-    const stored = localStorage.getItem(KEY)
-    if (stored) return stored === 'out'
+    return localStorage.getItem(KEY) === 'out'
   } catch {
     // Storage is blocked
+    return false
   }
-  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 const subscribe = (listener: () => void) => {
@@ -34,8 +35,9 @@ export const setCompanionOut = (isOut: boolean) => {
 }
 
 /**
- * Whether the visitor wants Angel and Pam around. They stay at home, unless
- * asked, for those who prefer less movement.
+ * Whether Angel and Pam are around. They come out on every visit and stay at
+ * home only until the page is loaded again. For those who prefer less movement
+ * it is the other way round: they wait to be called, and that is remembered.
  */
 export const useIsCompanionOut = () =>
   useSyncExternalStore(subscribe, read, () => true)
