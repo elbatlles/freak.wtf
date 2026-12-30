@@ -61,6 +61,31 @@ const TravelportDetails = () => {
   )
 }
 
+const ProjectCase = ({ project }: { project: Project }) => {
+  const t = useTranslations('works')
+  const parts = [
+    { key: 'problem', title: t('caseProblem') },
+    { key: 'role', title: t('caseRole') },
+    { key: 'outcome', title: t('caseResult') }
+  ]
+  return (
+    <Grid
+      templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }}
+      gap={{ base: 10, md: 8 }}
+      mb={{ base: 10, md: 14 }}
+    >
+      {parts.map(({ key, title }) => (
+        <Box as="section" key={key}>
+          <SectionHeading>{title}</SectionHeading>
+          <Text maxW="65ch" lineHeight="tall" color="text-muted">
+            {t(`cases.${project.caseKey}.${key}`)}
+          </Text>
+        </Box>
+      ))}
+    </Grid>
+  )
+}
+
 const ProjectPage = ({ id }: { id: string }) => {
   const t = useTranslations('works')
   const ui = useTranslations('ui')
@@ -138,6 +163,8 @@ const ProjectPage = ({ id }: { id: string }) => {
           <Fact label={t('stack')}>{project.stack}</Fact>
         </Grid>
       </Grid>
+
+      {project.caseKey && <ProjectCase project={project} />}
 
       {project.images.length > 0 && (
         <ProjectGallery name={name} images={project.images} />

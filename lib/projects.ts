@@ -18,6 +18,8 @@ export interface Project {
   links: ProjectLink[]
   images: { src: string; width: number; height: number }[]
   video?: string
+  /** Key inside `works.cases`: the problem, my role and the outcome */
+  caseKey?: string
 }
 
 const image = (file: string, width: number, height: number) => ({
@@ -88,7 +90,8 @@ export const PROJECTS: Project[] = [
     textKey: 'textPideme',
     stack: 'PHP, Laravel',
     links: [{ kind: 'website', href: 'https://www.pideme.es/' }],
-    images: [image('pideme_1', 1400, 891), image('pideme_2', 1600, 704)]
+    images: [image('pideme_1', 1400, 891), image('pideme_2', 1600, 704)],
+    caseKey: 'pideme'
   },
   {
     id: 'media',

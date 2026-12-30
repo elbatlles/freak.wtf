@@ -63,7 +63,7 @@
     "textPersonal": "Personal portfolio and services website built with Next.js and TypeScript. Showcases my experience, projects, and technical skills. Optimised for performance, accessibility and SEO.",
     "textAppKumux": "Internal web platform for lighting designers at Kumux, built in pure React. Allows teams to create, configure and visualise custom lighting products in real time before production.",
     "textKumux": "Corporate website for Kumux, a lighting innovation company based in Barcelona. Developed with Gatsby and JavaScript, focused on performance and visual storytelling to communicate the brand values.",
-    "textPideme": "SaaS platform that lets restaurant customers scan a QR code, browse the menu, place orders and pay directly from their table — no app download required. Built with PHP and Laravel, integrated with kitchen display systems.",
+    "textPideme": "Digital menu and QR ordering for restaurants: customers scan the code on their table, browse the menu, order and pay from their phone, with no app to download.",
     "textIA": "Telemedicine platform built for the Chilean health system, leveraging AI to assist doctors in early diagnostics. Developed with React, Gatsby and Strapi as a headless CMS.",
     "titleHelp": "Fundraising landing for hospitalised children",
     "textMedia": "Telemedicine platform with AI-assisted diagnostics. Doctors can review patient data, run AI-powered analysis and issue remote consultations. Built with React, Gatsby and a Strapi backend.",
@@ -89,7 +89,17 @@
     "screenshot": "Screenshot {n} of {name}",
     "video": "{name} video",
     "travelportRoleName": "Software Development Engineer",
-    "travelportPlace": "Barcelona, Spain (hybrid)"
+    "travelportPlace": "Barcelona, Spain (hybrid)",
+    "caseProblem": "The problem",
+    "caseRole": "My role",
+    "caseResult": "How it turned out",
+    "cases": {
+      "pideme": {
+        "problem": "In the middle of the pandemic, restaurants needed to serve their terraces again with less contact: no paper menus passed from hand to hand and fewer trips to each table.",
+        "role": "My part was product and sales more than code: spotting the need, getting the service running under the Pídeme brand and offering it to restaurants.",
+        "outcome": "I ran it as a freelancer between 2021 and 2022. It taught me something you don't learn by coding: how to talk to non-technical clients and sell a product."
+      }
+    }
   },
   "navbar": {
     "experience": "Experience",
@@ -123,7 +133,7 @@
     "freakwtf": "This site. Next.js, Chakra UI v3, chat with AI memory (RAG), pixel art avatar, i18n. An ongoing playground for ideas.",
     "aiDevFlow": "Multi-agent AI system for software dev workflows. An orchestrator coordinates specialised agents (reviewer, critic, vision-capable) to automate code review and iteration.",
     "homeAssistant": "Home automation setup using Home Assistant. Devices, automations and dashboards for the house. More hobby than project.",
-    "textPideme": "SaaS platform for restaurants: QR menu, table ordering and integrated payment. A freelance project that taught me a lot about product and clients.",
+    "textPideme": "Digital menu and QR ordering for restaurants, launched during the pandemic. A freelance project that taught me a lot about product and clients.",
     "textMedia": "Telemedicine platform with AI-assisted diagnostics built for the Chilean health system. Developed with React, Gatsby and Strapi.",
     "textPersonal": "Previous personal portfolio and services website built with Next.js and TypeScript.",
     "lead": "What I build on my own: agents, automation and the odd obsession.",
