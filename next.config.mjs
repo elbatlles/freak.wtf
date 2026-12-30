@@ -54,6 +54,16 @@ const nextConfig = {
       }
     ]
   },
+  async rewrites() {
+    return [
+      {
+        // Every post as Markdown, for AI assistants
+        source: '/:lang(es|en)/blog/:slug.md',
+        destination: '/api/blog/:slug?lang=:lang',
+        locale: false
+      }
+    ]
+  },
   async headers() {
     return [
       {

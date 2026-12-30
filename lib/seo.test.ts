@@ -8,10 +8,10 @@ import {
 } from './seo'
 
 test('Spanish has no prefix and English lives under /en', () => {
-  assert.equal(localizedUrl('es', '/'), 'https://freak.wtf/')
-  assert.equal(localizedUrl('en', '/'), 'https://freak.wtf/en')
-  assert.equal(localizedUrl('es', '/lab'), 'https://freak.wtf/lab')
-  assert.equal(localizedUrl('en', '/lab'), 'https://freak.wtf/en/lab')
+  assert.equal(localizedUrl('es', '/'), 'https://www.freak.wtf/')
+  assert.equal(localizedUrl('en', '/'), 'https://www.freak.wtf/en')
+  assert.equal(localizedUrl('es', '/lab'), 'https://www.freak.wtf/lab')
+  assert.equal(localizedUrl('en', '/lab'), 'https://www.freak.wtf/en/lab')
 })
 
 test('a short description is left alone', () => {
@@ -46,18 +46,18 @@ test('the sitemap lists every language of a page and links them', () => {
     { path: '/blog/a&b', lastModified: '2026-05-17' }
   ])
   assert.equal(xml.match(/<url>/g)?.length, 4)
-  assert.ok(xml.includes('<loc>https://freak.wtf/en</loc>'))
-  assert.ok(xml.includes('<loc>https://freak.wtf/blog/a&amp;b</loc>'))
+  assert.ok(xml.includes('<loc>https://www.freak.wtf/en</loc>'))
+  assert.ok(xml.includes('<loc>https://www.freak.wtf/blog/a&amp;b</loc>'))
   assert.equal(xml.match(/<lastmod>2026-05-17<\/lastmod>/g)?.length, 2)
   assert.equal(xml.match(/hreflang="x-default"/g)?.length, 4)
 })
 
 const page = {
-  url: 'https://freak.wtf/',
+  url: 'https://www.freak.wtf/',
   locale: 'es',
   title: 'A title',
   description: 'A description',
-  image: 'https://freak.wtf/card.png'
+  image: 'https://www.freak.wtf/card.png'
 }
 const typesOf = (data: ReturnType<typeof structuredData>) =>
   data['@graph'].map(node => node['@type'])
@@ -66,7 +66,7 @@ test('the homepage is the profile of a person', () => {
   const data = structuredData({ ...page, kind: 'profile' })
   assert.deepEqual(typesOf(data), ['Person', 'WebSite', 'ProfilePage'])
   assert.deepEqual(data['@graph'][2].mainEntity, {
-    '@id': 'https://freak.wtf/#person'
+    '@id': 'https://www.freak.wtf/#person'
   })
 })
 
@@ -80,7 +80,7 @@ test('a post says who wrote it and when', () => {
   assert.equal(data['@graph'][2].headline, 'A title')
   assert.equal(data['@graph'][2].datePublished, '2026-05-17')
   assert.deepEqual(data['@graph'][2].author, {
-    '@id': 'https://freak.wtf/#person'
+    '@id': 'https://www.freak.wtf/#person'
   })
 })
 

@@ -98,6 +98,23 @@ const SEO: React.FC<SEOProps> = ({
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
 
+      {/* The blog as a feed, and each post as plain Markdown */}
+      <link
+        key="rss"
+        rel="alternate"
+        type="application/rss+xml"
+        title="Angel Batlles - Blog"
+        href={localizedUrl(locale, '/rss.xml')}
+      />
+      {publishedAt && (
+        <link
+          key="markdown"
+          rel="alternate"
+          type="text/markdown"
+          href={`${url}.md`}
+        />
+      )}
+
       {/* JSON-LD */}
       <script
         type="application/ld+json"

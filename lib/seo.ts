@@ -1,6 +1,7 @@
 import { LINKEDIN_URL } from './contact'
 
-export const SITE_URL = 'https://freak.wtf'
+/** With www: the bare domain redirects here */
+export const SITE_URL = 'https://www.freak.wtf'
 export const DEFAULT_LOCALE = 'es'
 export const LOCALES = ['es', 'en'] as const
 
@@ -53,7 +54,7 @@ export const metaDescription = (text: string) => {
   return `${words}…`
 }
 
-const escapeXml = (text: string) =>
+export const escapeXml = (text: string) =>
   text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
