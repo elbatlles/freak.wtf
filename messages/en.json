@@ -7,7 +7,7 @@
     "connectCopy": "Copy",
     "connectCopied": "Copied!",
     "experimentsBtn": "See what's in the Lab",
-    "aboutDescription": "I'm a software engineer in Barcelona. At Travelport I build SDKs and plugins for travel products used by airlines, hotels and agencies.",
+    "aboutDescription": "I'm a software engineer in Barcelona. I work at Cognizant, on search and hotels for Travelport, a platform used by travel companies all over the world.",
     "aboutContext": "I've been at it since 2011: online shops, custom apps and startup products from scratch. At night I build agents and automations of my own. Some are useful. Others got a bit out of hand.",
     "latestPosts": "Latest posts",
     "allPosts": "Go to the blog",
@@ -53,12 +53,12 @@
   },
   "works": {
     "backToWorks": "Past projects",
-    "textTravelport": "Software Development Engineer at Travelport since 2022. Building plugin workflows for a global travel commerce platform operating in 165+ countries, with a focus on the frontend of the Search form.",
+    "textTravelport": "Travelport is a platform for travel companies: it connects airlines, hotels and agencies in more than 165 countries. I have worked on it since 2022: first at Travelport and, since October 2026, from Cognizant.",
     "travelportWhatIWorkOn": "What I work on",
-    "travelportItem1": "Plugin workflows and integrations for travel commerce platforms used by airlines, hotels and agencies worldwide.",
-    "travelportItem2": "Frontend focus on the Search form — the core booking experience for travellers.",
-    "travelportItem3": "Component architecture, UI performance and cross-browser compatibility across the product.",
-    "travelportGdsNote": "Travelport is a global distribution system (GDS) and travel commerce platform operating in 165+ countries.",
+    "travelportItem1": "Now, search and hotels: I improve the part where trips are looked up before they are booked, and add new features to it, some requested by clients and some from our own roadmap.",
+    "travelportItem2": "Before that, trains, cars and bookings: plugins and services with new features, and a lot of old code rewritten and moved to TypeScript.",
+    "travelportItem3": "At the start, Marketplace: a service that automatically checked the plugins clients built and published them if everything was fine.",
+    "travelportGdsNote": "Travelport works with companies, not with the end traveller. The industry calls it a GDS: a system that brings together what airlines, hotels and other suppliers offer, so that agencies can search and book it.",
     "travelportAbout": "About Travelport",
     "textPersonal": "Personal portfolio and services website built with Next.js and TypeScript. Showcases my experience, projects, and technical skills. Optimised for performance, accessibility and SEO.",
     "textAppKumux": "Internal web platform for lighting designers at Kumux, built in pure React. Allows teams to create, configure and visualise custom lighting products in real time before production.",
@@ -104,7 +104,10 @@
     "currentRole": "Current role",
     "travelportBadge": "Current",
     "travelportRole": "Software Development Engineer · Barcelona",
-    "travelportDescription": "Building plugin workflows and platform SDKs for a global travel commerce company. Working on developer tooling, API integrations and frontend performance for products used by airlines, hotels and travel agencies worldwide.",
+    "cognizantStart": "Oct 2026",
+    "cognizantRole": "Barcelona",
+    "cognizantDescription": "I work for Travelport, a platform for businesses that connects airlines, hotels and travel agencies all over the world. I am on search, where trips are looked up before they are booked, and on hotels.",
+    "travelportDescription": "The Travelport platform is made of plugins: independent pieces that fit together. From 2022 I was on several teams and built plugins and services for trains, cars and bookings.",
     "travelportCta": "View details",
     "kumux": "At Kumux",
     "grafix": "At Grafix",
@@ -112,7 +115,7 @@
     "textAppkumux": "Internal app for lighting designers, built in pure React.",
     "textAQD": "B2B e-commerce for an industrial safety products distributor, built with PHP and PrestaShop.",
     "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts.",
-    "lead": "Working in software since 2011: from PHP online shops to SDKs for a global travel platform.",
+    "lead": "Working in software since 2011: from PHP online shops to a global platform for travel companies.",
     "kumuxTitle": "Kumux website",
     "appKumuxTitle": "App for designers"
   },
@@ -233,6 +236,10 @@
       "2025": {
         "title": "🐩 Pam arrives & 💻 New AI computer",
         "description": "Pam arrives, a mini toy poodle that has us in love. I finally buy a new computer designed to work with AI - I had been using my old computer for almost 20 years, it was really ready to retire."
+      },
+      "2026": {
+        "title": "💼 Cognizant & 👾 New website",
+        "description": "In October I change companies: I now work at Cognizant, on the same Travelport platform. And I rebuild this website: Pam and I move in, in pixel form."
       }
     }
   },
@@ -258,7 +265,7 @@
     },
     "home": {
       "title": "Angel Batlles, software engineer in Barcelona",
-      "description": "Software engineer at Travelport, in Barcelona. At night I build AI agents and automations. Come in and ask my pixel self anything you like."
+      "description": "Software engineer at Cognizant, in Barcelona. At night I build AI agents and automations. Come in and ask my pixel self anything you like."
     },
     "blog": {
       "title": "Blog on software, AI and automation - Angel Batlles",
@@ -266,11 +273,11 @@
     },
     "timeline": {
       "title": "Timeline: my story - Angel Batlles",
-      "description": "From my first Mega Drive to Travelport: the first computer, the first job in 2011, CrossFit, Pam and everything in between."
+      "description": "From my first Mega Drive to Cognizant: the first computer, the first job in 2011, CrossFit, Pam and everything in between."
     },
     "experience": {
       "title": "Experience - Angel Batlles",
-      "description": "In software since 2011: from PHP online shops to SDKs for Travelport, a global travel platform, by way of Grafix and Kumux."
+      "description": "In software since 2011: from PHP online shops to Travelport, a global platform for travel companies, by way of Grafix and Kumux. Now at Cognizant."
     },
     "lab": {
       "title": "Lab: AI agents and experiments - Angel Batlles",
