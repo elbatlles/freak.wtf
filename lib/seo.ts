@@ -13,6 +13,8 @@ export interface SeoImage {
 /** What a page says about itself to search engines and link previews */
 export interface PageSeo {
   title: string
+  /** The title without the site's name, for link previews and articles */
+  headline?: string
   description: string
   image?: SeoImage
   /** Only for blog posts: when it was published, as YYYY-MM-DD */

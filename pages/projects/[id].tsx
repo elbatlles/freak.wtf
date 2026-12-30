@@ -214,8 +214,10 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
     params?.id as string
   )
   const texts: Record<string, string> = messages.works
+  const headline = nameKey ? texts[nameKey] : name
   const seo: PageSeo = {
-    title: `${nameKey ? texts[nameKey] : name} - Angel Batlles`,
+    title: `${headline} - Angel Batlles`,
+    headline,
     description: metaDescription(texts[textKey]),
     ...(images[0] && { image: images[0] })
   }

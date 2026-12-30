@@ -16,6 +16,7 @@ interface SEOProps extends PageSeo {
 
 const SEO: React.FC<SEOProps> = ({
   title,
+  headline = title,
   description,
   image = DEFAULT_IMAGE,
   publishedAt,
@@ -34,7 +35,7 @@ const SEO: React.FC<SEOProps> = ({
     kind: publishedAt ? 'post' : cleanPath === '/' ? 'profile' : 'page',
     url,
     locale,
-    title,
+    title: headline,
     description,
     image: imageUrl,
     publishedAt
@@ -51,7 +52,7 @@ const SEO: React.FC<SEOProps> = ({
       )}
 
       {/* Open Graph */}
-      <meta property="og:title" content={title} />
+      <meta property="og:title" content={headline} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={publishedAt ? 'article' : 'website'} />
       {publishedAt && (
@@ -74,7 +75,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@abatlles" />
       <meta name="twitter:creator" content="@abatlles" />
-      <meta name="twitter:title" content={title} />
+      <meta name="twitter:title" content={headline} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={title} />

@@ -35,8 +35,9 @@ test('a sentence that is too long is cut between words', () => {
 })
 
 test('a dot inside a name does not end the sentence', () => {
-  const text = `Built with Next.js and ${'a '.repeat(80)}`.trim()
-  assert.notEqual(metaDescription(text), 'Built with Next.')
+  const start = `${'a'.repeat(99)} built with Next`
+  const cut = metaDescription(`${start}.js and ${'b '.repeat(60)}`)
+  assert.ok(cut.startsWith(`${start}.js and b`))
 })
 
 test('the sitemap lists every language of a page and links them', () => {

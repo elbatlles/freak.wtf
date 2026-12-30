@@ -36,6 +36,7 @@ const Main = ({ children, router, seo }: MainProps) => {
     return <>{children}</>
   }
 
+  // Also the page's key in the `seo` messages, unless it brings its own texts
   const page = router.pathname.split('/')[1] || 'home'
   const isError = page === '404' || page === '500'
 

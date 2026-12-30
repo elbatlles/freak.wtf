@@ -233,6 +233,7 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
     const { messages } = await getI18nProps(locale)
     const seo: PageSeo = {
       title: `${post.title} - Angel Batlles`,
+      headline: post.title,
       description: metaDescription(post.excerpt),
       publishedAt: post.date,
       ...(post.image && { image: { src: post.image } })

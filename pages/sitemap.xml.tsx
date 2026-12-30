@@ -4,6 +4,7 @@ import { PROJECTS } from '../lib/projects'
 import { type SitemapPage, sitemapXml } from '../lib/seo'
 
 const getPages = (): SitemapPage[] => {
+  // Every post is written in both languages: lib/blog/posts.test.ts checks it
   const posts = getAllPosts('es')
   const newest = posts[0]?.date
   return [
