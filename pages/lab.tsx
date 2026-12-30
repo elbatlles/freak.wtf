@@ -105,7 +105,7 @@ const Lab = () => {
 
   return (
     <Layout title={t('title')}>
-      <PageHeader path="lab" title={t('title')} lead={t('lead')} />
+      <PageHeader title={t('title')} lead={t('lead')} />
 
       <Box as="section" mb={{ base: 16, md: 24 }}>
         <SectionHeading>{t('buildingNow')}</SectionHeading>

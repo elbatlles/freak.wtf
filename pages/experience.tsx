@@ -57,7 +57,7 @@ const Experience = () => {
 
   return (
     <Layout title={t('title')}>
-      <PageHeader path="experience" title={t('title')} lead={t('lead')} />
+      <PageHeader title={t('title')} lead={t('lead')} />
 
       <Company
         name="Travelport"

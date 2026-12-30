@@ -13,7 +13,7 @@ const Blog = ({ posts }: { posts: PostSummary[] }) => {
 
   return (
     <Layout title={t('title')}>
-      <PageHeader path="blog" title={t('title')} lead={t('subtitle')} />
+      <PageHeader title={t('title')} lead={t('subtitle')} />
       {posts.length === 0 ? (
         <Box>
           <Heading as="h2" size="lg" mb={3}>

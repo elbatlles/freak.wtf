@@ -1,12 +1,11 @@
 import { Box, Heading, Text } from '@chakra-ui/react'
 
 interface PageHeaderProps {
-  /** Shown as the terminal path above the title, e.g. "experience" */
-  path: string
   title: string
   lead?: string
 }
 
+/** Terminal path with a blinking cursor, e.g. ~/500 */
 export const Prompt = ({ path }: { path: string }) => (
   <Text fontFamily="mono" fontSize="sm" color="gray.400" mb={3}>
     ~/
@@ -25,9 +24,8 @@ export const Prompt = ({ path }: { path: string }) => (
   </Text>
 )
 
-export const PageHeader = ({ path, title, lead }: PageHeaderProps) => (
+export const PageHeader = ({ title, lead }: PageHeaderProps) => (
   <Box as="header" mb={{ base: 10, md: 16 }}>
-    <Prompt path={path} />
     <Heading
       as="h1"
       fontSize={{ base: '4xl', md: '6xl' }}

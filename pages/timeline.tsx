@@ -25,7 +25,7 @@ const Timeline = () => {
 
   return (
     <Layout title="Timeline">
-      <PageHeader path="timeline" title={t('title')} lead={t('subtitle')} />
+      <PageHeader title={t('title')} lead={t('subtitle')} />
 
       <Box ref={listRef} position="relative" maxW="4xl">
         <Box
