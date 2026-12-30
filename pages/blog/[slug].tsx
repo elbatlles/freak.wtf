@@ -17,6 +17,7 @@ import {
 } from '../../lib/blog/api'
 import { type PostSummary, toSummary } from '../../lib/blog/summary'
 import { getI18nProps } from '../../lib/i18n'
+import { metaDescription, type PageSeo } from '../../lib/seo'
 
 interface BlogPostPageProps {
   post: BlogPost & { htmlContent: string }
@@ -101,7 +102,7 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
   })
 
   return (
-    <Layout title={post.title}>
+    <Layout>
       <motion.div
         aria-hidden
         style={{
@@ -230,10 +231,17 @@ export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
     )
     const others = getAllPosts(lang).filter(other => other.slug !== slug)
     const { messages } = await getI18nProps(locale)
+    const seo: PageSeo = {
+      title: `${post.title} - Angel Batlles`,
+      description: metaDescription(post.excerpt),
+      publishedAt: post.date,
+      ...(post.image && { image: { src: post.image } })
+    }
 
     return {
       props: {
         messages,
+        seo,
         post: {
           ...post,
           htmlContent

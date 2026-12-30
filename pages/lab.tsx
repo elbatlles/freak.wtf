@@ -112,7 +112,7 @@ const Lab = ({ screens }: LabProps) => {
   const work = useTranslations('works')
 
   return (
-    <Layout title={t('title')}>
+    <Layout>
       <PageHeader title={t('title')} lead={t('lead')} />
 
       <Box as="section" mb={{ base: 16, md: 24 }}>

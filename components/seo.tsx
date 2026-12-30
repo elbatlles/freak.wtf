@@ -1,82 +1,44 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
+import {
+  absoluteUrl,
+  DEFAULT_IMAGE,
+  DEFAULT_LOCALE,
+  LOCALES,
+  localizedUrl,
+  type PageSeo,
+  structuredData
+} from '../lib/seo'
 
-interface SEOProps {
-  title?: string
-  description?: string
-  image?: string
-  type?: string
+interface SEOProps extends PageSeo {
   noindex?: boolean
 }
 
-const SITE_URL = 'https://freak.wtf'
-const DEFAULT_LOCALE = 'es'
-
-const buildLocalizedUrl = (locale: string, asPath: string) => {
-  const path = asPath === '/' ? '' : asPath
-  return locale === DEFAULT_LOCALE
-    ? `${SITE_URL}${path || '/'}`
-    : `${SITE_URL}/${locale}${path}`
-}
-
 const SEO: React.FC<SEOProps> = ({
-  title = 'Angel Batlles - Full Stack Developer',
-  description = 'Full-stack developer specialized in React, Node.js, and modern web technologies. Explore my portfolio, timeline, and blog with insights about software development.',
-  image = 'https://freak.wtf/card.png',
-  type = 'website',
+  title,
+  description,
+  image = DEFAULT_IMAGE,
+  publishedAt,
   noindex = false
 }) => {
-  const router = useRouter()
-  const { locale = DEFAULT_LOCALE, locales = [DEFAULT_LOCALE], asPath } = router
+  const { locale = DEFAULT_LOCALE, asPath } = useRouter()
   const cleanPath = asPath.split('?')[0].split('#')[0]
-  const url = buildLocalizedUrl(locale, cleanPath)
-
-  // Ensure absolute URL for images
-  const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`
+  const url = localizedUrl(locale, cleanPath)
+  const imageUrl = absoluteUrl(image.src)
 
   // Map locale to Open Graph format
   const ogLocale = locale === 'es' ? 'es_ES' : 'en_US'
   const alternateLocale = locale === 'es' ? 'en_US' : 'es_ES'
 
-  // hreflang alternates (one per locale + x-default)
-  const alternateUrls = locales.map(l => ({
-    locale: l,
-    url: buildLocalizedUrl(l, cleanPath)
-  }))
-
-  // JSON-LD structured data
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: 'Angel Batlles',
-        url: SITE_URL,
-        image: `${SITE_URL}/images/angel.jpg`,
-        jobTitle: 'Full Stack Developer',
-        sameAs: ['https://github.com/elbatlles', 'https://twitter.com/abatlles']
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: 'Angel Batlles',
-        description,
-        inLanguage: locale,
-        publisher: { '@id': `${SITE_URL}/#person` }
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: title,
-        description,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE_URL}/#website` }
-      }
-    ]
-  }
+  const jsonLd = structuredData({
+    kind: publishedAt ? 'post' : cleanPath === '/' ? 'profile' : 'page',
+    url,
+    locale,
+    title,
+    description,
+    image: imageUrl,
+    publishedAt
+  })
 
   return (
     <Head>
@@ -91,18 +53,20 @@ const SEO: React.FC<SEOProps> = ({
       {/* Open Graph */}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:type" content={type} />
+      <meta property="og:type" content={publishedAt ? 'article' : 'website'} />
+      {publishedAt && (
+        <meta property="article:published_time" content={publishedAt} />
+      )}
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={absoluteImage} />
-      <meta property="og:image:secure_url" content={absoluteImage} />
-      <meta property="og:image:type" content="image/png" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image" content={imageUrl} />
+      {image.width && (
+        <meta property="og:image:width" content={String(image.width)} />
+      )}
+      {image.height && (
+        <meta property="og:image:height" content={String(image.height)} />
+      )}
       <meta property="og:image:alt" content={title} />
-      <meta
-        property="og:site_name"
-        content="Angel Batlles - Developer Portfolio"
-      />
+      <meta property="og:site_name" content="Angel Batlles" />
       <meta property="og:locale" content={ogLocale} />
       <meta property="og:locale:alternate" content={alternateLocale} />
 
@@ -112,22 +76,22 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:creator" content="@abatlles" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={absoluteImage} />
+      <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={title} />
 
       {/* Language alternates for SEO */}
-      {alternateUrls.map(alt => (
+      {LOCALES.map(language => (
         <link
-          key={alt.locale}
+          key={language}
           rel="alternate"
-          hrefLang={alt.locale}
-          href={alt.url}
+          hrefLang={language}
+          href={localizedUrl(language, cleanPath)}
         />
       ))}
       <link
         rel="alternate"
         hrefLang="x-default"
-        href={buildLocalizedUrl(DEFAULT_LOCALE, cleanPath)}
+        href={localizedUrl(DEFAULT_LOCALE, cleanPath)}
       />
 
       {/* Canonical URL */}
@@ -136,7 +100,9 @@ const SEO: React.FC<SEOProps> = ({
       {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')
+        }}
       />
     </Head>
   )

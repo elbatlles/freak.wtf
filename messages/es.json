@@ -1,69 +1,17 @@
 {
   "home": {
-    "title": "Hola, soy un desarrollador Full-Stack especializado en desarrollo Frontend con conocimientos en Marketing Digital.",
-    "subName": "Ingeniero de software / IA & CrossFit / Siempre en beta",
-    "work": "Trabajos",
-    "workText": "Actualmente trabajo para TravelPort. Me gusta crear nuevos productos y ayudar a la gente a desarrollar sus ideas. Y cuando no estoy conectado, me gusta hacer deporte.",
-    "bottomPortfolio": "Mi Experiencia",
-    "born": "Nací in Granollers, Barcelona.",
-    "dai": "Acabé CFGS de DAI (Desarrollo de aplicacionés informaticas)",
-    "grafix": "Trabajé en Grafix Gestio Informatica! Barcelona",
-    "kumux": "Trabajé at Kumux! Barcelona",
-    "freelance": "Trabajo como freelance",
-    "travelport": "Trabajo en Travelport! Barcelona",
-    "learning": "Aprendiendo",
-    "like": "Música, Deporte, Criptomonedas",
-    "ssnn": "Redes Sociales",
-    "bottonPost": "posts",
-    "present": "hasta ahora",
-    "techStack": "Stack Tecnológico",
-    "techStackSubtitle": "Tecnologías que uso en mi día a día",
+    "subName": "Soy Angel Batlles. / De día, software. / De noche, IA.",
+    "bottomPortfolio": "Ver mi experiencia",
     "aboutMe": "Sobre mí",
-    "connectTitle": "Conectemos",
-    "connectSubtitle": "Hablemos de proyectos",
-    "connectCommand": "contact angel",
+    "connectTitle": "Hablemos",
     "connectCopy": "Copiar",
     "connectCopied": "¡Copiado!",
-    "connectInvoke": "o chatea con mi IA →",
-    "blogTech": "Blog Tech",
-    "blogSubtitle": "Tutoriales y experiencias",
-    "readMore": "Leer →",
-    "alwaysOpen": "Siempre abierto a nuevas ideas",
-    "experimentsBtn": "Ir al Lab",
-    "nowTitle": "Ahora",
-    "nowStatus": "Construyendo en Travelport",
-    "nowDetail": "Experiencias de producto con IA. Interfaces con memoria.",
-    "nowLink": "Ver timeline →",
-    "latestPostTitle": "Último post",
-    "aboutDescription": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos.",
-    "aboutContext": "Actualmente en Travelport. Antes lanzando MVPs para startups de cero.",
-    "locationBadge": "Barcelona, España",
-    "jobBadge": "Senior Developer @ Travelport",
-    "selectedWork": "Proyectos destacados",
-    "allWork": "Ver toda la experiencia",
+    "experimentsBtn": "Ver qué hay en el Lab",
+    "aboutDescription": "Soy ingeniero de software en Barcelona. En Travelport construyo SDKs y plugins para productos de viajes que usan aerolíneas, hoteles y agencias.",
+    "aboutContext": "Llevo en esto desde 2011: tiendas online, apps a medida y productos para startups desde cero. Por las noches construyo agentes y automatizaciones por mi cuenta. Algunos son útiles. Otros se me han ido un poco de las manos.",
     "latestPosts": "Últimos posts",
-    "allPosts": "Ver el blog"
-  },
-  "work": {
-    "textLittlebox": "E-commerce para una marca de cajas de suscripción para el sector camping",
-    "textPersonal": "Portfolio web y servicios profesionales como desarrollador",
-    "grafix": "Como Trabajador de Grafix",
-    "textAQD": "E-commerce B2B para distribución de productos de seguridad industrial",
-    "kumux": "Como Trabajador de Kumux",
-    "kumuxText": "Desarrollo de la web corporativa",
-    "textAppkumux": "WebApp para diseñar y configurar productos de iluminación",
-    "work": "Trabajos",
-    "textPideme": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado.",
-    "textMedia": "Plataforma de telemedicina con diagnósticos asistidos por IA.",
-    "collaborations": "Colaboraciones",
-    "landing": "Landing solidaria para niños hospitalizados",
-    "landingText": "Landing para recaudar fondos para niños hospitalizados",
-    "titleLearning": "Proyectos de aprendizaje",
-    "textAvocado": "Tienda e-commerce creada para aprender Next.js, desplegada en Vercel",
-    "textWeatherApp": "App del tiempo con React, Redux y Jest para practicar gestión de estado moderna",
-    "textCryptoTracker": "App React Native con precios en tiempo real de criptomonedas desde API pública",
-    "textScrapper": "Script JavaScript + Selenium para reservar automáticamente clases de CrossFit cuando hay hueco",
-    "pidemeText": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado."
+    "allPosts": "Ver el blog",
+    "bottomBlog": "Leer el blog"
   },
   "blog": {
     "title": "Blog",
@@ -77,8 +25,6 @@
     "recentPosts": "Posts Recientes",
     "relatedPosts": "Posts Relacionados",
     "sharePost": "Compartir este post",
-    "commingSoon": "Próximamente...",
-    "comingSoonText": "Estoy preparando contenido increíble sobre desarrollo, tecnología y programación. ¡Vuelve pronto!",
     "filters": {
       "all": "Todos",
       "development": "Desarrollo",
@@ -297,24 +243,24 @@
       "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
     },
     "home": {
-      "title": "Angel Batlles - Ingeniero de Software",
-      "description": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos. Actualmente en Travelport. Antes lanzando MVPs para startups de cero."
-    },
-    "works": {
-      "title": "Portafolio - Angel Batlles",
-      "description": "Explora mi portafolio de proyectos de desarrollo web, incluyendo aplicaciones React, sitios Next.js y soluciones full-stack."
+      "title": "Angel Batlles, ingeniero de software en Barcelona",
+      "description": "Ingeniero de software en Travelport, en Barcelona. De noche construyo agentes de IA y automatizaciones. Entra y pregúntale lo que quieras a mi versión en píxel."
     },
     "blog": {
-      "title": "Blog - Angel Batlles",
-      "description": "Artículos y tutoriales sobre desarrollo web, React, TypeScript, Next.js y prácticas modernas de ingeniería de software."
+      "title": "Blog sobre software, IA y automatización - Angel Batlles",
+      "description": "Lo que pienso en voz alta sobre software e IA: qué cuesta delegar en ella y cómo poner límites a una automatización que funciona sola."
     },
     "timeline": {
-      "title": "Línea de Tiempo - Angel Batlles",
-      "description": "Mi trayectoria profesional y personal como desarrollador de software. Hitos clave, logros y experiencias."
+      "title": "Timeline: mi historia - Angel Batlles",
+      "description": "De la primera Mega Drive a Travelport: el primer ordenador, el primer trabajo en 2011, el CrossFit, la Pam y todo lo que hay en medio."
     },
-    "posts": {
-      "title": "Publicaciones - Angel Batlles",
-      "description": "Últimos artículos y posts técnicos sobre desarrollo web e ingeniería de software."
+    "experience": {
+      "title": "Experiencia - Angel Batlles",
+      "description": "En software desde 2011: de tiendas online en PHP a SDKs para Travelport, una plataforma global de viajes, pasando por Grafix y Kumux."
+    },
+    "lab": {
+      "title": "Lab: agentes de IA y experimentos - Angel Batlles",
+      "description": "Lo que construyo por mi cuenta: agentes, automatización y alguna que otra manía. También proyectos como freelance y otros hechos para aprender."
     }
   },
   "chat": {

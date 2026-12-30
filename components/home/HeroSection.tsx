@@ -20,7 +20,7 @@ interface HeroSectionProps {
 
 export const HeroSection = ({ locale }: HeroSectionProps) => {
   const t = useTranslations('home')
-  // "Software engineer / AI & CrossFit / Always in beta": one line each
+  // The slashes in the text split it in lines
   const segments = (t('subName') as string).split('/')
   const avatarRef = useRef<PixelSceneHandle>(null)
   const crewRef = useRef<PixelSceneHandle>(null)
@@ -124,7 +124,7 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
             </NextLink>
           </Button>
           <Button asChild size="lg" variant="outline" {...outlineButton}>
-            <NextLink href="/blog">Blog</NextLink>
+            <NextLink href="/blog">{t('bottomBlog')}</NextLink>
           </Button>
         </HStack>
       </Grid>

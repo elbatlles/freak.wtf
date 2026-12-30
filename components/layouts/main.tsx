@@ -1,7 +1,9 @@
 import { Box, Container, Link } from '@chakra-ui/react'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
+import type { NextRouter } from 'next/router'
 import { useTranslations } from 'next-intl'
+import type { PageSeo } from '../../lib/seo'
 import { CallButton } from '../companion/CallButton'
 import Footer from '../footer'
 import NavBar from '../navbar'
@@ -17,7 +19,14 @@ const Companion = dynamic(
   { ssr: false }
 )
 
-const Main = ({ children, router }) => {
+interface MainProps {
+  children: React.ReactNode
+  router: NextRouter
+  /** For pages whose texts depend on their content, like a post */
+  seo?: PageSeo
+}
+
+const Main = ({ children, router, seo }: MainProps) => {
   const t = useTranslations('seo')
   const ui = useTranslations('ui')
   const isHomepage = router.pathname === '/'
@@ -27,21 +36,17 @@ const Main = ({ children, router }) => {
     return <>{children}</>
   }
 
-  // Only routes that don't match their own SEO key need an entry here.
-  // blog, timeline, posts → use segment directly.
-  const SEO_OVERRIDES: Record<string, string> = {
-    experience: 'works',
-    projects: 'works',
-    lab: 'works'
-  }
-  const segment = router.pathname.split('/')[1]
-  const pageType = SEO_OVERRIDES[segment] ?? (segment || 'home')
+  const page = router.pathname.split('/')[1] || 'home'
+  const isError = page === '404' || page === '500'
 
   return (
     <Box minH="100vh" bg="#0a0e0b" position="relative">
       <SEO
-        title={t(`${pageType}.title`)}
-        description={t(`${pageType}.description`)}
+        {...(seo ?? {
+          title: t(`${page}.title`),
+          description: t(`${page}.description`)
+        })}
+        noindex={isError}
       />
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />

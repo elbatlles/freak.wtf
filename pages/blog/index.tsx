@@ -12,7 +12,7 @@ const Blog = ({ posts }: { posts: PostSummary[] }) => {
   const t = useTranslations('blog')
 
   return (
-    <Layout title={t('title')}>
+    <Layout>
       <PageHeader title={t('title')} lead={t('subtitle')} />
       {posts.length === 0 ? (
         <Box>

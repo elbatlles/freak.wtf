@@ -1,4 +1,4 @@
-import { Box, SimpleGrid, Stack } from '@chakra-ui/react'
+import { Box, Stack } from '@chakra-ui/react'
 import type { GetStaticProps } from 'next'
 import { useRouter } from 'next/router'
 import { useTranslations } from 'next-intl'
@@ -6,7 +6,6 @@ import { PostRow } from '../components/blog/PostRow'
 import { AboutSection } from '../components/home/AboutSection'
 import { HeroSection } from '../components/home/HeroSection'
 import Layout from '../components/layouts/article'
-import { ProjectCard } from '../components/project/ProjectCard'
 import { SectionHeading } from '../components/SectionHeading'
 import { getAllPosts } from '../lib/blog/api'
 import { type PostSummary, toSummary } from '../lib/blog/summary'
@@ -17,30 +16,12 @@ const HOME_POSTS = 2
 const Home = ({ posts }: { posts: PostSummary[] }) => {
   const { locale } = useRouter()
   const t = useTranslations('home')
-  const work = useTranslations('work')
 
   return (
     <Layout>
       <HeroSection locale={locale} />
       <Stack gap={{ base: 20, md: 28 }} mt={14}>
         <AboutSection />
-
-        <Box as="section">
-          <SectionHeading link={{ href: '/experience', label: t('allWork') }}>
-            {t('selectedWork')}
-          </SectionHeading>
-          <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 10, md: 8 }}>
-            <ProjectCard id="pideme" title="Pídeme">
-              {work('textPideme')}
-            </ProjectCard>
-            <ProjectCard id="appKumux" title="Kumux App">
-              {work('textAppkumux')}
-            </ProjectCard>
-            <ProjectCard id="media" title="IA-Prevent">
-              {work('textMedia')}
-            </ProjectCard>
-          </SimpleGrid>
-        </Box>
 
         {posts.length > 0 && (
           <Box as="section">

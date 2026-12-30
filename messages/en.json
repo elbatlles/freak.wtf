@@ -1,69 +1,17 @@
 {
   "home": {
-    "title": "Hello, I am a Full-Stack developer specialised in Frontend development with high knowledge in Digital Marketing.",
-    "subName": "Software engineer / AI & CrossFit / Always in beta",
-    "work": "Work",
-    "workText": "I am currently a full stack in TravelPort. I like to create new products and help people to develop their ideas. And when I am not online, I like to play sports.",
-    "bottomPortfolio": "My Experience",
-    "born": "Born in Granollers, Barcelona.",
-    "dai": "Completed CFGS for DAI(Development of Computer Applications)",
-    "grafix": "Worked at Grafix Gestio Informatica! Barcelona",
-    "kumux": "Worked at Kumux! Barcelona",
-    "freelance": "Works as a freelance",
-    "travelport": "Works at Travelport! Barcelona",
-    "learning": "Learning",
-    "like": "Music, Sport, CryptoCurrency",
-    "ssnn": "On the web",
-    "bottonPost": "Popular posts",
-    "present": "to present",
-    "techStack": "Tech Stack",
-    "techStackSubtitle": "Technologies I use day by day",
+    "subName": "I'm Angel Batlles. / By day, software. / By night, AI.",
+    "bottomPortfolio": "See my experience",
     "aboutMe": "About me",
-    "connectTitle": "Let's Connect",
-    "connectSubtitle": "Let's talk about projects",
-    "connectCommand": "contact angel",
+    "connectTitle": "Let's talk",
     "connectCopy": "Copy",
     "connectCopied": "Copied!",
-    "connectInvoke": "or chat with my AI →",
-    "blogTech": "Tech Blog",
-    "blogSubtitle": "Tutorials and experiences",
-    "readMore": "Read →",
-    "alwaysOpen": "Always open to new ideas",
-    "experimentsBtn": "Go to the Lab",
-    "nowTitle": "Now",
-    "nowStatus": "Building at Travelport",
-    "nowDetail": "AI-assisted product experiences. Memory-driven interfaces.",
-    "nowLink": "Full timeline →",
-    "latestPostTitle": "Latest post",
-    "aboutDescription": "Software engineer building weird systems, AI agents and fast interfaces.",
-    "aboutContext": "Currently at Travelport. Previously shipped MVPs for startups from scratch.",
-    "locationBadge": "Barcelona, Spain",
-    "jobBadge": "Senior Developer @ Travelport",
-    "selectedWork": "Selected projects",
-    "allWork": "See all experience",
+    "experimentsBtn": "See what's in the Lab",
+    "aboutDescription": "I'm a software engineer in Barcelona. At Travelport I build SDKs and plugins for travel products used by airlines, hotels and agencies.",
+    "aboutContext": "I've been at it since 2011: online shops, custom apps and startup products from scratch. At night I build agents and automations of my own. Some are useful. Others got a bit out of hand.",
     "latestPosts": "Latest posts",
-    "allPosts": "Go to the blog"
-  },
-  "work": {
-    "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts",
-    "textPersonal": "Portfolio and professional services website as a developer",
-    "textPideme": "SaaS platform for restaurants: QR menu, table ordering and integrated payment.",
-    "textAQD": "B2B e-commerce for industrial safety products distribution",
-    "kumuxText": "Development of the corporate website",
-    "grafix": "As a Grafix Worker",
-    "kumux": "As a Kumux Worker",
-    "work": "Works",
-    "pidemeText": "SaaS platform for restaurants: QR menu, table ordering and integrated payment.",
-    "textMedia": "Telemedicine platform with AI-assisted diagnostics",
-    "collaborations": "Collaborations",
-    "landing": "Fundraising landing for hospitalised children",
-    "landingText": "Landing to help raise money for children in hospital",
-    "titleLearning": "Learning projects",
-    "textAvocado": "E-commerce store built to learn Next.js, deployed on Vercel",
-    "textWeatherApp": "Weather app built with React, Redux and Jest to practice modern state management",
-    "textCryptoTracker": "React Native app listing live cryptocurrency prices from a public API",
-    "textScrapper": "JavaScript + Selenium script to auto-book CrossFit classes when a slot opens",
-    "textAppkumux": "Internal web platform for lighting designers at Kumux"
+    "allPosts": "Go to the blog",
+    "bottomBlog": "Read the blog"
   },
   "blog": {
     "title": "Blog",
@@ -77,8 +25,6 @@
     "recentPosts": "Recent Posts",
     "relatedPosts": "Related Posts",
     "sharePost": "Share this post",
-    "commingSoon": "Coming Soon...",
-    "comingSoonText": "I''m preparing amazing content about development, technology and programming. Come back soon!",
     "filters": {
       "all": "All",
       "development": "Development",
@@ -302,24 +248,24 @@
       "description": "The server hit an error. Try again in a moment."
     },
     "home": {
-      "title": "Angel Batlles - Software Engineer",
-      "description": "Software engineer building AI agents, weird systems and fast interfaces. Currently at Travelport. Previously shipped MVPs for startups from scratch."
-    },
-    "works": {
-      "title": "Portfolio - Angel Batlles",
-      "description": "Explore my portfolio of web development projects, including React apps, Next.js websites, and full-stack solutions."
+      "title": "Angel Batlles, software engineer in Barcelona",
+      "description": "Software engineer at Travelport, in Barcelona. At night I build AI agents and automations. Come in and ask my pixel self anything you like."
     },
     "blog": {
-      "title": "Blog - Angel Batlles",
-      "description": "Articles and tutorials about web development, React, TypeScript, Next.js, and modern software engineering practices."
+      "title": "Blog on software, AI and automation - Angel Batlles",
+      "description": "Thinking out loud about software and AI: what it costs to delegate to it, and how to set limits on automation that runs by itself."
     },
     "timeline": {
-      "title": "Timeline - Angel Batlles",
-      "description": "My professional and personal journey as a software developer. Key milestones, achievements, and experiences."
+      "title": "Timeline: my story - Angel Batlles",
+      "description": "From my first Mega Drive to Travelport: the first computer, the first job in 2011, CrossFit, Pam and everything in between."
     },
-    "posts": {
-      "title": "Posts - Angel Batlles",
-      "description": "Latest articles and technical posts about web development and software engineering."
+    "experience": {
+      "title": "Experience - Angel Batlles",
+      "description": "In software since 2011: from PHP online shops to SDKs for Travelport, a global travel platform, by way of Grafix and Kumux."
+    },
+    "lab": {
+      "title": "Lab: AI agents and experiments - Angel Batlles",
+      "description": "What I build on my own: agents, automation and the odd obsession. Also freelance projects and others I made to learn."
     }
   },
   "chat": {

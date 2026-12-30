@@ -24,7 +24,7 @@ const Timeline = () => {
   const markerTop = useTransform(progress, p => `${p * 100}%`)
 
   return (
-    <Layout title="Timeline">
+    <Layout>
       <PageHeader title={t('title')} lead={t('subtitle')} />
 
       <Box ref={listRef} position="relative" maxW="4xl">

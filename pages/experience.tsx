@@ -58,7 +58,7 @@ const Experience = () => {
   const ui = useTranslations('ui')
 
   return (
-    <Layout title={t('title')}>
+    <Layout>
       <PageHeader title={t('title')} lead={t('lead')} />
 
       <Company

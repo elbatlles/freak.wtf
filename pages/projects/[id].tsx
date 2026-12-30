@@ -18,6 +18,7 @@ import { ArrowIcon, SectionHeading } from '../../components/SectionHeading'
 import { outlineButton, primaryButton } from '../../lib/brand'
 import { getI18nProps } from '../../lib/i18n'
 import { getProject, PROJECTS, type Project } from '../../lib/projects'
+import { metaDescription, type PageSeo } from '../../lib/seo'
 
 const Fact = ({
   label,
@@ -74,7 +75,7 @@ const ProjectPage = ({ id }: { id: string }) => {
       : { href: '/lab', label: t('backLab') }
 
   return (
-    <Layout title={name}>
+    <Layout>
       <Link asChild color="phosphor.300" fontSize="sm" mb={6}>
         <NextLink href={back.href}>
           <LuArrowLeft aria-hidden /> {back.label}
@@ -209,7 +210,16 @@ export const getStaticPaths: GetStaticPaths = ({ locales = ['es'] }) => ({
 
 export const getStaticProps: GetStaticProps = async ({ params, locale }) => {
   const { messages } = await getI18nProps(locale)
-  return { props: { messages, id: params?.id } }
+  const { id, name, nameKey, textKey, images } = getProject(
+    params?.id as string
+  )
+  const texts: Record<string, string> = messages.works
+  const seo: PageSeo = {
+    title: `${nameKey ? texts[nameKey] : name} - Angel Batlles`,
+    description: metaDescription(texts[textKey]),
+    ...(images[0] && { image: images[0] })
+  }
+  return { props: { messages, id, seo } }
 }
 
 export default ProjectPage
