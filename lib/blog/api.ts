@@ -6,6 +6,7 @@ import rehypeSanitize from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
 import { remark } from 'remark'
 import remarkRehype from 'remark-rehype'
+import { parseRecap, type RecapPanel } from './recap'
 
 const postsDirectory = join(process.cwd(), 'content/blog')
 
@@ -21,6 +22,8 @@ export interface BlogPost {
   lang: 'en' | 'es'
   author: string
   image: string | null
+  /** The post in a few panels, if it has them */
+  recap: RecapPanel[]
 }
 
 export function getPostSlugs(): string[] {
@@ -66,7 +69,8 @@ export function getPostBySlug(
     category: data.category || 'development',
     lang,
     author: data.author || 'Angel Batlles',
-    image: data.image || null
+    image: data.image || null,
+    recap: parseRecap(data.recap, `${realSlug}.${lang}`)
   }
 }
 

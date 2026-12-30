@@ -7,6 +7,7 @@ import { useRef } from 'react'
 import { LuArrowLeft } from 'react-icons/lu'
 import { PostMeta } from '../../components/blog/PostMeta'
 import { PostRow } from '../../components/blog/PostRow'
+import { Recap } from '../../components/blog/Recap'
 import Layout from '../../components/layouts/article'
 import { SectionHeading } from '../../components/SectionHeading'
 import {
@@ -96,10 +97,18 @@ const proseStyles = {
 const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
   const t = useTranslations('blog')
   const bodyRef = useRef<HTMLDivElement>(null)
+  const hasRecap = post.recap.length > 0
   const { scrollYProgress } = useScroll({
     target: bodyRef,
     offset: ['start center', 'end end']
   })
+
+  const goToText = () => {
+    const isStill = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    bodyRef.current?.scrollIntoView({ behavior: isStill ? 'auto' : 'smooth' })
+  }
 
   return (
     <Layout>
@@ -118,8 +127,8 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
         }}
       />
 
-      <Box maxW="44rem" mx="auto">
-        <Link asChild color="phosphor.300" fontSize="sm" mb={6}>
+      <Box maxW="44rem" mx="auto" mt={hasRecap ? { md: -8 } : undefined}>
+        <Link asChild color="phosphor.300" fontSize="sm" mb={hasRecap ? 4 : 6}>
           <NextLink href="/blog">
             <LuArrowLeft aria-hidden /> {t('backToBlog')}
           </NextLink>
@@ -127,7 +136,9 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
 
         <Heading
           as="h1"
-          fontSize={{ base: '3xl', md: '5xl' }}
+          fontSize={
+            hasRecap ? { base: '2xl', md: '4xl' } : { base: '3xl', md: '5xl' }
+          }
           fontWeight="bold"
           lineHeight={1.1}
           letterSpacing="-0.03em"
@@ -136,18 +147,21 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
         >
           {post.title}
         </Heading>
-        <Text
-          mt={5}
-          fontSize={{ base: 'lg', md: 'xl' }}
-          lineHeight="tall"
-          color="text-muted"
-        >
-          {post.excerpt}
-        </Text>
+        {/* The recap says the same, and it has to be seen on arrival */}
+        {!hasRecap && (
+          <Text
+            mt={5}
+            fontSize={{ base: 'lg', md: 'xl' }}
+            lineHeight="tall"
+            color="text-muted"
+          >
+            {post.excerpt}
+          </Text>
+        )}
         <Flex
-          mt={6}
-          pb={8}
-          mb={10}
+          mt={hasRecap ? 3 : 6}
+          pb={hasRecap ? 4 : 8}
+          mb={hasRecap ? 5 : 10}
           wrap="wrap"
           columnGap={5}
           rowGap={1}
@@ -161,9 +175,12 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
           <PostMeta post={post} />
         </Flex>
 
+        {hasRecap && <Recap panels={post.recap} onRead={goToText} />}
+
         {/* HTML sanitised at build time from our own markdown */}
         <Box
           ref={bodyRef}
+          scrollMarginTop="100px"
           fontSize={{ base: 'md', md: 'lg' }}
           lineHeight={1.75}
           color="text-muted"

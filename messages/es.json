@@ -40,7 +40,16 @@
       "architecture": "Arquitectura"
     },
     "minRead": "{min} min de lectura",
-    "nextPost": "Sigue leyendo"
+    "nextPost": "Sigue leyendo",
+    "recap": {
+      "title": "Te lo cuento en cuatro viñetas",
+      "skip": "Ir al texto",
+      "next": "Siguiente",
+      "previous": "Viñeta anterior",
+      "goTo": "Ir a la viñeta {number}",
+      "read": "Leer el post entero",
+      "ask": "Preguntar a Angel"
+    }
   },
   "works": {
     "backToWorks": "Proyectos pasados",

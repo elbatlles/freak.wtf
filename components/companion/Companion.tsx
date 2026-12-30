@@ -11,6 +11,7 @@ import {
 } from 'react'
 import type { Action } from '../../lib/companion/actions'
 import { Body, type Who, type World } from '../../lib/companion/body'
+import { answerCall } from '../../lib/companion/call'
 import type { Ledge } from '../../lib/companion/feet'
 import {
   decide,
@@ -385,6 +386,8 @@ const Walkers = () => {
           nextAt = clock + 0.6
           if (saying) say(null)
           if (isAskingRef.current) setSeen(null)
+        } else if (!isAskingRef.current && answerCall()) {
+          greet()
         } else if (!isAskingRef.current) {
           if (action.say && body.isInPlace) {
             say(action.say)

@@ -40,7 +40,16 @@
       "architecture": "Architecture"
     },
     "minRead": "{min} min read",
-    "nextPost": "Keep reading"
+    "nextPost": "Keep reading",
+    "recap": {
+      "title": "The short version, in four panels",
+      "skip": "Skip to the text",
+      "next": "Next",
+      "previous": "Previous panel",
+      "goTo": "Go to panel {number}",
+      "read": "Read the whole post",
+      "ask": "Ask Angel"
+    }
   },
   "works": {
     "backToWorks": "Past projects",
