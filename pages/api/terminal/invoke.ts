@@ -1,6 +1,7 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { streamText } from 'ai'
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { getChatModel, MAX_ANSWER_TOKENS } from '../../../lib/chat-model'
 import {
   BUBBLE_DIRECTIONS,
   readSeen,
@@ -17,7 +18,6 @@ import {
 import { rejectIfTooMany } from '../../../lib/rate-limit'
 
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY })
-const chatModel = (id: string) => openai(id)
 
 interface ChatMessage {
   role: 'user' | 'assistant'
@@ -97,7 +97,7 @@ export default async function handler(
 
   try {
     // Without credit this is the first thing to fail
-    const { docs } = await selectMemoryContext(
+    const docs = await selectMemoryContext(
       seen ? searchFor(question, seen) : question,
       4
     )
@@ -113,11 +113,13 @@ export default async function handler(
       .filter(Boolean)
       .join('\n\n')
 
+    const { id, providerOptions } = getChatModel()
     const result = streamText({
-      model: chatModel(process.env.OPENAI_MODEL || 'gpt-4o-mini'),
+      model: openai(id),
+      providerOptions,
       system,
       messages,
-      temperature: 0.65,
+      maxOutputTokens: MAX_ANSWER_TOKENS,
       maxRetries: 1,
       abortSignal: AbortSignal.timeout(30000),
       // They get to the loop below, which is the one that reports them

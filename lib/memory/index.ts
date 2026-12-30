@@ -27,15 +27,6 @@ export interface MemoryDocument {
 const MEMORY_ROOT = path.join(process.cwd(), 'content', 'memory')
 const normalize = (value: string) => value.toLowerCase().trim()
 
-const stripMarkdown = (value: string) =>
-  value
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/[>#*_~-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-
 const asArray = (value: unknown): string[] => {
   if (Array.isArray(value)) return value.map(String)
   if (typeof value === 'string' && value.trim()) return [value]
@@ -93,7 +84,7 @@ export const loadMemoryDocuments = (): MemoryDocument[] => {
           .filter(Boolean) as IntentSignal[],
         priority: Number(data.priority || 3),
         confidence: (data.confidence as 'high' | 'medium' | 'low') || 'medium',
-        body: stripMarkdown(content),
+        body: content.trim(),
         sourcePath: filePath.replace(`${process.cwd()}/`, '')
       }
     })
@@ -101,16 +92,10 @@ export const loadMemoryDocuments = (): MemoryDocument[] => {
   return documentCache
 }
 
-const pickConfidence = (score: number): 'high' | 'medium' | 'low' =>
-  score >= 0.2 ? 'high' : score >= 0.12 ? 'medium' : 'low'
-
 export const selectMemoryContext = async (
   query: string,
   count = 4
-): Promise<{
-  docs: MemoryDocument[]
-  confidence: 'high' | 'medium' | 'low'
-}> => {
+): Promise<MemoryDocument[]> => {
   const docs = loadMemoryDocuments()
   const store = loadEmbeddingStore()
 
@@ -120,7 +105,7 @@ export const selectMemoryContext = async (
     maxRetries: 1
   })
 
-  const sorted = docs
+  return docs
     .map(doc => {
       const entry = store.find(e => e.id === doc.id)
       return {
@@ -129,10 +114,6 @@ export const selectMemoryContext = async (
       }
     })
     .sort((a, b) => b.score - a.score)
-
-  const selected = sorted.slice(0, count)
-  return {
-    docs: selected.map(s => s.doc),
-    confidence: pickConfidence(selected[0]?.score ?? 0)
-  }
+    .slice(0, count)
+    .map(({ doc }) => doc)
 }
