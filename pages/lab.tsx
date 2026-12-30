@@ -11,12 +11,14 @@ import type { GetStaticProps } from 'next'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
 import { LuExternalLink } from 'react-icons/lu'
+import { LabScreens } from '../components/lab/LabScreens'
 import Layout from '../components/layouts/article'
 import { PageHeader } from '../components/PageHeader'
 import { ProjectCard } from '../components/project/ProjectCard'
 import { ArrowIcon, SectionHeading } from '../components/SectionHeading'
 import { GITHUB_URL } from '../lib/contact'
 import { getI18nProps } from '../lib/i18n'
+import { getLabScreens, type LabScreen } from '../lib/lab-projects'
 import { PROJECTS } from '../lib/projects'
 
 interface ExperimentProps {
@@ -25,8 +27,6 @@ interface ExperimentProps {
   field: string
   description: string
   link?: { href: string; label: string }
-  /** Id of the project page, when it has one */
-  projectId?: string
   active?: boolean
 }
 
@@ -36,7 +36,6 @@ const Experiment = ({
   field,
   description,
   link,
-  projectId,
   active
 }: ExperimentProps) => {
   const t = useTranslations('experiments')
@@ -44,6 +43,8 @@ const Experiment = ({
     <Grid
       as="li"
       className="reveal"
+      data-spot={name}
+      data-ledge
       templateColumns={{ base: '1fr', md: '220px 1fr' }}
       columnGap={12}
       rowGap={3}
@@ -84,13 +85,6 @@ const Experiment = ({
           <Text fontSize="xs" fontFamily="mono" color="gray.400">
             {field}
           </Text>
-          {projectId && (
-            <Link asChild fontSize="sm" color="phosphor.300" className="group">
-              <NextLink href={`/projects/${projectId}`}>
-                {t('viewProject')} <ArrowIcon />
-              </NextLink>
-            </Link>
-          )}
           {link && (
             <Link
               href={link.href}
@@ -108,14 +102,26 @@ const Experiment = ({
   )
 }
 
-const Lab = () => {
+interface LabProps {
+  screens: LabScreen[]
+}
+
+const Lab = ({ screens }: LabProps) => {
   const t = useTranslations('experiments')
   const ui = useTranslations('ui')
   const work = useTranslations('works')
 
   return (
-    <Layout title={t('title')}>
-      <PageHeader path="lab" title={t('title')} lead={t('lead')} />
+    <Layout>
+      <PageHeader title={t('title')} lead={t('lead')} />
+
+      <Box as="section" mb={{ base: 16, md: 24 }}>
+        <SectionHeading>{t('screens')}</SectionHeading>
+        <Text mb={8} maxW="65ch" lineHeight="tall" color="text-muted">
+          {t('screensLead')}
+        </Text>
+        <LabScreens screens={screens} />
+      </Box>
 
       <Box as="section" mb={{ base: 16, md: 24 }}>
         <SectionHeading>{t('buildingNow')}</SectionHeading>
@@ -124,36 +130,9 @@ const Lab = () => {
             active
             name="freak.wtf"
             period={`2024 – ${ui('today')}`}
-            field="Next.js / Three.js / RAG"
+            field="Next.js / Canvas / RAG"
             description={t('freakwtf')}
             link={{ href: GITHUB_URL, label: ui('source') }}
-          />
-          <Experiment
-            active
-            name="auren"
-            period={`2025 – ${ui('today')}`}
-            field="FinTech"
-            description={t('auren')}
-            link={{
-              href: 'https://finance-landing-three.vercel.app/',
-              label: ui('website')
-            }}
-          />
-          <Experiment
-            active
-            name="beefy-guardian"
-            period={`2025 – ${ui('today')}`}
-            field="DeFi / Node.js"
-            description={t('beefyGuardian')}
-            projectId="beefy-guardian"
-          />
-          <Experiment
-            active
-            name="NoRepDetect"
-            period={`2026 – ${ui('today')}`}
-            field="Computer vision / Python"
-            description={t('noRepDetect')}
-            projectId="norepdetect"
           />
           <Experiment
             active
@@ -193,6 +172,7 @@ const Lab = () => {
             <Box
               as="li"
               key={project.id}
+              data-ledge
               borderTop="1px solid"
               borderColor="line"
             >
@@ -238,7 +218,7 @@ const Lab = () => {
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   const { messages } = await getI18nProps(locale)
-  return { props: { messages } }
+  return { props: { messages, screens: getLabScreens(locale) } }
 }
 
 export default Lab

@@ -29,11 +29,6 @@ export default class Document extends NextDocument<MyDocumentProps> {
       >
         <Head>
           {/* Performance hints */}
-          <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-            crossOrigin=""
-          />
           <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
           {/* PWA / Theme color — matches body bg (#0a0e0b) */}

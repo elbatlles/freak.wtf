@@ -9,6 +9,7 @@
     "analyze": "ANALYZE=true next build --webpack",
     "start": "next start",
     "embed": "tsx scripts/embed.ts",
+    "test": "tsx --test lib/*.test.ts lib/*/*.test.ts",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write ."
@@ -29,7 +30,7 @@
     "glob": "^13.0.6",
     "gray-matter": "^4.0.3",
     "langfuse": "^3.38.20",
-    "next": "16.2.4",
+    "next": "16.5.3",
     "next-intl": "^4.11.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
@@ -39,16 +40,14 @@
     "rehype-stringify": "^10.0.1",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "remark-rehype": "^11.1.2",
-    "three": "^0.184.0"
+    "remark-rehype": "^11.1.2"
   },
   "devDependencies": {
     "@biomejs/biome": "^2",
-    "@next/bundle-analyzer": "^16.2.6",
+    "@next/bundle-analyzer": "^16.5.3",
     "@types/gtag.js": "^0.0.20",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
-    "@types/three": "^0.184.0",
     "sharp": "^0.34.5",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"

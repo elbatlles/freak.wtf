@@ -39,9 +39,6 @@ export const AboutSection = () => {
         <Text mt={4} lineHeight="tall" color="text-muted">
           {t('aboutContext')}
         </Text>
-        <Text mt={1} color="gray.400" fontSize="sm">
-          {t('jobBadge')}, {t('locationBadge')}
-        </Text>
         <Button asChild mt={6} variant="outline" {...outlineButton}>
           <NextLink href="/lab" className="group">
             {t('experimentsBtn')} <ArrowIcon />

@@ -6,6 +6,15 @@ category: 'development'
 tags: ['ia', 'productividad', 'enterprise', 'criterio']
 author: 'Angel Batlles'
 image: '/images/contents/ia-this-is-fine.png'
+recap:
+  - scene: clash
+    text: 'Mi equipo publicó un cambio que funcionaba. Otro equipo publicó el suyo… y apareció un bug.'
+  - scene: answers
+    text: 'La IA me dio cuatro soluciones. Todas válidas. Ninguna cuadraba.'
+  - scene: together
+    text: 'Nos sentamos con el otro equipo. En veinte minutos salió: faltaba una decisión que nadie había escrito.'
+  - scene: judge
+    text: 'La IA acelera, y mucho. Pero el criterio lo pones tú.'
 ---
 
 Hace unos meses mi equipo publicó un cambio que funcionaba perfectamente. Todo iba bien hasta que otro equipo publicó algo por su lado y apareció un bug — nada obvio, del tipo que tarda en manifestarse y no apunta a su origen.

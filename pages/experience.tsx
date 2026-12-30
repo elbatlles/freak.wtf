@@ -19,6 +19,8 @@ interface CompanyProps {
 const Company = ({ name, period, role, children }: CompanyProps) => (
   <Grid
     as="section"
+    data-spot={name}
+    data-ledge
     templateColumns={{ base: '1fr', md: '220px 1fr' }}
     gap={{ base: 6, md: 12 }}
     py={{ base: 10, md: 14 }}
@@ -56,8 +58,8 @@ const Experience = () => {
   const ui = useTranslations('ui')
 
   return (
-    <Layout title={t('title')}>
-      <PageHeader path="experience" title={t('title')} lead={t('lead')} />
+    <Layout>
+      <PageHeader title={t('title')} lead={t('lead')} />
 
       <Company
         name="Travelport"

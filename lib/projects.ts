@@ -1,4 +1,4 @@
-export type ProjectGroup = 'work' | 'building' | 'freelance' | 'learning'
+export type ProjectGroup = 'work' | 'freelance' | 'learning'
 
 export interface ProjectLink {
   kind: 'website' | 'source'
@@ -81,28 +81,6 @@ export const PROJECTS: Project[] = [
     stack: 'PHP, PrestaShop',
     links: [{ kind: 'website', href: 'https://www.littlebox-shop.com/' }],
     images: [image('littlebox_1', 1600, 820), image('littlebox_2', 1500, 895)]
-  },
-  {
-    id: 'beefy-guardian',
-    name: 'beefy-guardian',
-    period: '2025 –',
-    group: 'building',
-    textKey: 'textBeefyGuardian',
-    stack: 'TypeScript, Node.js, SQLite, ethers, Next.js',
-    links: [],
-    images: [],
-    caseKey: 'beefyGuardian'
-  },
-  {
-    id: 'norepdetect',
-    name: 'NoRepDetect',
-    period: '2026 –',
-    group: 'building',
-    textKey: 'textNoRepDetect',
-    stack: 'Python, FastAPI, MediaPipe, YOLO, React',
-    links: [],
-    images: [image('norepdetect_1', 1440, 900)],
-    caseKey: 'noRepDetect'
   },
   {
     id: 'pideme',

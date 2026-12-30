@@ -52,7 +52,7 @@ function Website({ Component, pageProps, router }: AppProps) {
         <ChakraProvider value={system}>
           <Atmosphere />
           <MotionConfig reducedMotion="user">
-            <Layout router={router}>
+            <Layout router={router} seo={pageProps.seo}>
               <Component {...pageProps} key={router.asPath.split(/[?#]/)[0]} />
             </Layout>
           </MotionConfig>
