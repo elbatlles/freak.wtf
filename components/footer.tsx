@@ -1,14 +1,17 @@
-import { Box, Container, Flex, Link, Text } from '@chakra-ui/react'
+import { Box, Container, chakra, Flex, Link, Text } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
+import { setCompanionOut, useIsCompanionOut } from '../lib/companion/preference'
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../lib/contact'
 
 const Footer = () => {
   const t = useTranslations('footer')
   const nav = useTranslations('navbar')
+  const isCompanionOut = useIsCompanionOut()
   return (
     <Box
       as="footer"
+      id="footer"
       position="relative"
       zIndex={1}
       mt={{ base: 16, md: 24 }}
@@ -64,9 +67,27 @@ const Footer = () => {
             ))}
           </Flex>
         </Flex>
-        <Text mt={10} fontSize="xs" color="gray.400">
-          &copy; {new Date().getFullYear()} Angel Batlles. {t('rights')}
-        </Text>
+        <Flex
+          mt={10}
+          wrap="wrap"
+          justify="space-between"
+          columnGap={6}
+          rowGap={3}
+          fontSize="xs"
+          color="gray.400"
+        >
+          <Text>
+            &copy; {new Date().getFullYear()} Angel Batlles. {t('rights')}
+          </Text>
+          <chakra.button
+            type="button"
+            cursor="pointer"
+            _hover={{ color: 'phosphor.300' }}
+            onClick={() => setCompanionOut(!isCompanionOut)}
+          >
+            {t(isCompanionOut ? 'sendHome' : 'takeOut')}
+          </chakra.button>
+        </Flex>
       </Container>
     </Box>
   )

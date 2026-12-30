@@ -284,7 +284,9 @@
   "footer": {
     "timeline": "Timeline",
     "rights": "Todos los derechos reservados.",
-    "lead": "¿Tienes algo entre manos? Escríbeme."
+    "lead": "¿Tienes algo entre manos? Escríbeme.",
+    "sendHome": "Mandar a Angel y Pam a casa",
+    "takeOut": "Sacar a pasear a Angel y Pam"
   },
   "seo": {
     "404": {
@@ -364,5 +366,53 @@
   "serverError": {
     "heading": "Algo se ha roto",
     "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
+  },
+  "companion": {
+    "sendHome": "Mandarlos a casa",
+    "arrive": {
+      "home": "¡Te acompaño!",
+      "experience": "Aquí es donde trabajo de día.",
+      "lab": "Esto es lo que hago de noche.",
+      "blog": "Yo también vengo a leer un rato.",
+      "timeline": "Uf, cuántos años… ¿los recorremos?",
+      "project": "Este te lo enseño yo.",
+      "other": "¡Hola! ¿Damos una vuelta?"
+    },
+    "point": ["Mira este.", "De este me acuerdo bien.", "Buen ojo."],
+    "sniff": [
+      "Pam dice que aquí hay algo.",
+      "¿Qué hueles, Pam?",
+      "Pam, ¡baja de ahí!"
+    ],
+    "ask": {
+      "open": "Preguntar a Angel por lo que hay en pantalla",
+      "about": "Sobre: {subject}",
+      "hello": "¿Qué te cuento de esto?",
+      "placeholder": "Pregúntame",
+      "close": "Cerrar",
+      "note": "Responde una IA con mis notas",
+      "questions": {
+        "home": ["Cuéntame más de esto", "¿Por dónde empiezo?"],
+        "experience": ["¿Qué hiciste aquí?", "¿Qué aprendiste?"],
+        "lab": ["¿Por qué lo hiciste?", "¿Cómo funciona?"],
+        "blog": ["¿Me lo resumes?", "¿Por qué lo escribiste?"],
+        "timeline": ["¿Cómo fue ese año?", "¿Qué aprendiste?"],
+        "project": ["¿Qué hiciste aquí?", "¿Qué fue lo más difícil?"],
+        "other": ["Cuéntame más de esto", "¿Por dónde empiezo?"]
+      }
+    },
+    "call": "Llamar a Angel y Pam",
+    "drop": {
+      "angel": [
+        "¡Con cuidado, que llevo el portátil!",
+        "Qué buenas vistas desde ahí arriba.",
+        "¡Otra vez!"
+      ],
+      "pam": [
+        "Pam dice que otra vez.",
+        "¡Cuidado, que tiene vértigo!",
+        "¿Has visto, Pam? ¡Volabas!"
+      ]
+    }
   }
 }

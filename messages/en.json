@@ -284,7 +284,9 @@
   "footer": {
     "timeline": "Timeline",
     "rights": "All Rights Reserved.",
-    "lead": "Got something in mind? Write to me."
+    "lead": "Got something in mind? Write to me.",
+    "sendHome": "Send Angel and Pam home",
+    "takeOut": "Take Angel and Pam for a walk"
   },
   "notFound": {
     "heading": "Not found",
@@ -364,5 +366,53 @@
   "serverError": {
     "heading": "Something broke",
     "description": "The server hit an error. Try again in a moment."
+  },
+  "companion": {
+    "sendHome": "Send them home",
+    "arrive": {
+      "home": "I'll come with you!",
+      "experience": "This is where I work by day.",
+      "lab": "This is what I do at night.",
+      "blog": "I came to read for a while too.",
+      "timeline": "So many years… shall we walk through them?",
+      "project": "Let me show you this one.",
+      "other": "Hi! Shall we take a walk?"
+    },
+    "point": ["Look at this one.", "I remember this one well.", "Good eye."],
+    "sniff": [
+      "Pam says there is something here.",
+      "What do you smell, Pam?",
+      "Pam, get down from there!"
+    ],
+    "ask": {
+      "open": "Ask Angel about what is on the screen",
+      "about": "About: {subject}",
+      "hello": "What shall I tell you about this?",
+      "placeholder": "Ask me",
+      "close": "Close",
+      "note": "An AI answers, using my notes",
+      "questions": {
+        "home": ["Tell me more about this", "Where do I start?"],
+        "experience": ["What did you do here?", "What did you learn?"],
+        "lab": ["Why did you make it?", "How does it work?"],
+        "blog": ["Can you sum it up?", "Why did you write it?"],
+        "timeline": ["What was that year like?", "What did you learn?"],
+        "project": ["What did you do here?", "What was the hardest part?"],
+        "other": ["Tell me more about this", "Where do I start?"]
+      }
+    },
+    "call": "Call Angel and Pam",
+    "drop": {
+      "angel": [
+        "Careful, I am carrying a laptop!",
+        "What a view from up there.",
+        "Again!"
+      ],
+      "pam": [
+        "Pam says: again!",
+        "Careful, she is afraid of heights!",
+        "See that, Pam? You were flying!"
+      ]
+    }
   }
 }

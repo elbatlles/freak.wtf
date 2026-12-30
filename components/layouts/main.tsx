@@ -2,6 +2,7 @@ import { Box, Container, Link } from '@chakra-ui/react'
 import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import { useTranslations } from 'next-intl'
+import { CallButton } from '../companion/CallButton'
 import Footer from '../footer'
 import NavBar from '../navbar'
 import SEO from '../seo'
@@ -9,6 +10,12 @@ import SEO from '../seo'
 const StarryBackground = dynamic(() => import('../home/StarryBackground'), {
   ssr: false
 })
+
+// Decoration: it can wait until the page is up and running
+const Companion = dynamic(
+  () => import('../companion/Companion').then(module => module.Companion),
+  { ssr: false }
+)
 
 const Main = ({ children, router }) => {
   const t = useTranslations('seo')
@@ -102,7 +109,9 @@ const Main = ({ children, router }) => {
       >
         {children}
       </Container>
+      <CallButton />
       <Footer />
+      <Companion />
     </Box>
   )
 }

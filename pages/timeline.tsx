@@ -75,6 +75,7 @@ const Timeline = () => {
               as="li"
               key={year}
               className="reveal"
+              data-spot={year}
               templateColumns={{ base: '1fr', md: '100px 1fr' }}
               columnGap={16}
               pl={{ base: 10, md: 0 }}

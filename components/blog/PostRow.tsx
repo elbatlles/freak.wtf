@@ -21,6 +21,7 @@ export const PostRow = ({ post, headingLevel }: PostRowProps) => {
       borderTop="1px solid"
       borderColor="line"
       className="group reveal"
+      data-spot={post.slug}
     >
       <NextLink href={`/blog/${post.slug}`}>
         <Grid

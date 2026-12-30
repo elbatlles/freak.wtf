@@ -1,6 +1,7 @@
 import { Box } from '@chakra-ui/react'
 import Image from 'next/image'
 import type { Ref } from 'react'
+import { pixelBubble } from '../../lib/brand'
 import { ATLAS_SRC } from '../../lib/pixel-avatar/atlas'
 import stillPicture from '../../lib/pixel-avatar/images/angel-pixel.webp'
 import {
@@ -37,17 +38,10 @@ const Speech = ({ children }: { children: string }) => (
     maxW={{ base: '34%', md: '78%' }}
     px={{ base: 2, md: 3 }}
     py={{ base: 1.5, md: 2 }}
-    fontFamily="mono"
     fontSize={{ base: 'xs', lg: 'sm' }}
-    lineHeight={1.35}
     textAlign={{ md: 'center' }}
-    color="phosphor.200"
-    bg="#0a0e0e"
-    // Square and thick, like the rest of the drawing
-    border="3px solid"
-    borderColor="phosphor.400"
     pointerEvents="none"
-    animation="fade-in 0.2s ease-out"
+    {...pixelBubble}
     _after={{
       content: '""',
       position: 'absolute',
@@ -97,6 +91,7 @@ export const PixelAvatar = ({ ref, says }: PixelAvatarProps) => {
       // The edge is a shadow: a border would take room from the drawing
       boxShadow="0 0 0 1px rgba(96, 224, 128, 0.28), 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 48px rgba(96, 224, 128, 0.08)"
       onPointerDown={onPointerDown}
+      data-angel
     >
       <Box
         position="absolute"

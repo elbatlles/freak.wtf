@@ -13,7 +13,7 @@ interface ProjectCardProps {
 export const ProjectCard = ({ id, title, children }: ProjectCardProps) => {
   const { images, stack } = getProject(id)
   return (
-    <Box asChild display="block" className="group reveal">
+    <Box asChild display="block" className="group reveal" data-spot={id}>
       <NextLink href={`/projects/${id}`}>
         <PixelReveal
           aspectRatio="2 / 1"
