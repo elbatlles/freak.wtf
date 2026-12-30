@@ -51,72 +51,83 @@ export const HeroSection = ({ locale }: HeroSectionProps) => {
   )
 
   return (
-    <Grid
+    <Box
       as="section"
       ref={sectionRef}
-      templateAreas={{
-        base: '"intro" "avatar" "panel" "actions"',
-        md: '"intro avatar" "panel avatar" "actions avatar"'
-      }}
-      templateColumns={{ base: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) auto' }}
-      templateRows={{ md: 'auto auto 1fr' }}
-      columnGap={{ md: 8, lg: 12 }}
-      rowGap={{ base: 4, md: 6 }}
       // Leaves the top of the next section in view, so there is a reason to
       // scroll
       minH={{ md: `calc(${HERO_HEIGHT})` }}
       borderBottom={{ md: '1px solid' }}
       borderColor={{ md: 'line' }}
     >
-      <Box gridArea="intro" alignSelf="end" pt={{ md: 6 }}>
-        <Heading
-          as="h1"
-          fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }}
-          fontWeight="bold"
-          lineHeight={1.12}
-          letterSpacing="-0.02em"
-        >
-          {segments.map((segment, i) => (
-            <Box
-              as="span"
-              display="block"
-              key={segment}
-              color={i === segments.length - 1 ? 'phosphor.300' : 'gray.50'}
-            >
-              {segment.trim()}
-            </Box>
-          ))}
-        </Heading>
-      </Box>
-
-      <Box gridArea="avatar" alignSelf="start" py={{ md: 6 }}>
-        <PixelAvatar ref={avatarRef} says={saying && tNudge(saying)} />
-      </Box>
-
-      <Box
-        gridArea="panel"
-        position="relative"
-        // The crew stands on the chat: next to the title when there is room
-        mt={{ base: `${CREW_HEIGHT - 16}px`, lg: 0 }}
+      {/* The office sets the height and the chat takes what is left of it, so
+          both columns always end on the same line */}
+      <Grid
+        templateAreas={{
+          base: '"intro" "avatar" "panel" "actions"',
+          md: '"intro intro" "panel avatar" "actions actions"',
+          lg: '"intro avatar" "panel avatar" "actions avatar"'
+        }}
+        templateColumns={{ base: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) auto' }}
+        templateRows={{ md: 'auto 1fr auto' }}
+        columnGap={{ md: 8, lg: 12 }}
+        rowGap={{ base: 4, md: 6 }}
+        py={{ md: 6 }}
       >
-        <ChatCrew ref={crewRef} />
-        <HeroChat
-          locale={locale}
-          isInviting={isInviting}
-          onEvent={handleChatEvent}
-        />
-      </Box>
+        {/* The crew stands on the chat: next to the title when there is room */}
+        <Box gridArea="intro" pb={{ md: 10, lg: 0 }}>
+          <Heading
+            as="h1"
+            fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }}
+            fontWeight="bold"
+            lineHeight={1.12}
+            letterSpacing="-0.02em"
+          >
+            {segments.map((segment, i) => (
+              <Box
+                as="span"
+                display="block"
+                key={segment}
+                color={i === segments.length - 1 ? 'phosphor.300' : 'gray.50'}
+              >
+                {segment.trim()}
+              </Box>
+            ))}
+          </Heading>
+        </Box>
 
-      <HStack gridArea="actions" alignSelf="start" gap={3} flexWrap="wrap">
-        <Button asChild size="lg" {...primaryButton}>
-          <NextLink href="/experience" className="group">
-            {t('bottomPortfolio')} <ArrowIcon />
-          </NextLink>
-        </Button>
-        <Button asChild size="lg" variant="outline" {...outlineButton}>
-          <NextLink href="/blog">Blog</NextLink>
-        </Button>
-      </HStack>
-    </Grid>
+        <Box gridArea="avatar" alignSelf="start">
+          <PixelAvatar ref={avatarRef} says={saying && tNudge(saying)} />
+        </Box>
+
+        <Box
+          gridArea="panel"
+          position="relative"
+          mt={{ base: `${CREW_HEIGHT - 16}px`, md: 0 }}
+          minH={{ md: '280px' }}
+        >
+          <ChatCrew ref={crewRef} />
+          {/* Out of the flow: a long conversation scrolls instead of growing */}
+          <Box position={{ md: 'absolute' }} inset={{ md: 0 }}>
+            <HeroChat
+              locale={locale}
+              isInviting={isInviting}
+              onEvent={handleChatEvent}
+            />
+          </Box>
+        </Box>
+
+        <HStack gridArea="actions" gap={3} flexWrap="wrap">
+          <Button asChild size="lg" {...primaryButton}>
+            <NextLink href="/experience" className="group">
+              {t('bottomPortfolio')} <ArrowIcon />
+            </NextLink>
+          </Button>
+          <Button asChild size="lg" variant="outline" {...outlineButton}>
+            <NextLink href="/blog">Blog</NextLink>
+          </Button>
+        </HStack>
+      </Grid>
+    </Box>
   )
 }

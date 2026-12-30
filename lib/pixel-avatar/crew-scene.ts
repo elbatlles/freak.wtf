@@ -140,21 +140,18 @@ export class CrewScene implements PixelScene {
       return { x: 47 + shake, y: y - this.hop(name, 1) }
     }
 
-    if (still) return { x: 88, y: broken >= 0 ? floor : 6 }
+    if (still) return { x: 88, y: floor }
     if (broken >= 0) {
-      // Out of energy: drops onto the chat and bounces once
-      const fall = clamp(broken / 0.3, 0, 1) ** 2
-      const bounce =
-        broken > 0.3 && broken < 0.6
-          ? Math.sin(((broken - 0.3) / 0.3) * Math.PI) * 4
-          : 0
-      return { x: 88, y: 6 + (floor - 6) * fall - bounce }
+      // Out of energy: one last jolt and he drops back onto the chat
+      const jolt = broken < 0.4 ? Math.sin((broken / 0.4) * Math.PI) * 8 : 0
+      return { x: 88, y: floor - jolt }
     }
-    const float = Math.sin(now * (thinking ? 5 : 1.8)) * 2.5
+    // Stands on the edge like the other two, rocking from side to side
     const sway = Math.sin(now * (thinking ? 2.5 : 0.7)) * 3
+    const step = thinking ? Math.floor(now * 6) % 2 : 0
     return {
       x: 88 + sway + missing * 40,
-      y: 6 + float - this.hop(name, 2)
+      y: floor - step - this.hop(name, 2)
     }
   }
 

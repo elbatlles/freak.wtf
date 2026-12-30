@@ -138,13 +138,7 @@ export const HeroChat = ({
       direction="column"
       w="full"
       // Phones have little room: there it opens up once there is a conversation
-      h={{ base: isFresh ? '320px' : '400px', md: '320px' }}
-      css={{
-        // Next to the largest version of the office
-        '@media (min-width: 1280px) and (min-height: 860px)': {
-          height: '430px'
-        }
-      }}
+      h={{ base: isFresh ? '320px' : '400px', md: 'full' }}
       transition="height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)"
       bg="rgba(12, 18, 14, 0.92)"
       border="1px solid"
