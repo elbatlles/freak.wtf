@@ -1,4 +1,4 @@
-import { Box, Input, Text } from '@chakra-ui/react'
+import { Box, Flex, Input, Text } from '@chakra-ui/react'
 import { useTranslations } from 'next-intl'
 import {
   type KeyboardEvent,
@@ -12,10 +12,9 @@ import { useCommandHistory, useTypewriter } from './hooks'
 import { TerminalMessage } from './TerminalMessage'
 import type { Message, MiniTerminalProps } from './types'
 
-export default function MiniTerminal({
-  h = { base: '360px', md: '300px' },
-  locale = 'en'
-}: MiniTerminalProps) {
+const SUGGESTIONS = 3
+
+export default function MiniTerminal({ locale = 'en' }: MiniTerminalProps) {
   const t = useTranslations('terminal')
 
   const buildWelcome = useCallback(
@@ -38,6 +37,7 @@ export default function MiniTerminal({
     { role: 'user' | 'assistant'; content: string }[]
   >([])
 
+  const isFresh = messages.every(msg => msg.role === 'system')
   const typedPlaceholder = useTypewriter(t.raw('examples') as string[])
   const { push: pushHistory, navigate: navigateHistory } = useCommandHistory()
 
@@ -162,8 +162,13 @@ export default function MiniTerminal({
       boxShadow="0 16px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(96, 224, 128, 0.05)"
       cursor="text"
       onClick={() => inputRef.current?.focus()}
-      h={h}
-      minH={{ base: '220px', md: '260px' }}
+      // Opens up once there is a conversation to read
+      h={
+        isFresh
+          ? { base: '270px', md: '236px' }
+          : { base: '360px', md: '300px' }
+      }
+      transition="height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)"
       display="flex"
       flexDirection="column"
       fontFamily="var(--font-mono), monospace"
@@ -228,6 +233,34 @@ export default function MiniTerminal({
         {messages.map(msg => (
           <TerminalMessage key={msg.id} msg={msg} />
         ))}
+        {isFresh && (
+          <Flex direction="column" align="flex-start" gap={1} mt={1}>
+            {(t.raw('examples') as string[])
+              .slice(0, SUGGESTIONS)
+              .map(example => (
+                <Box
+                  key={example}
+                  as="button"
+                  position="relative"
+                  zIndex={2}
+                  py={1}
+                  textAlign="left"
+                  color="phosphor.300"
+                  cursor="pointer"
+                  _hover={{
+                    color: 'phosphor.100',
+                    textDecoration: 'underline'
+                  }}
+                  onClick={() => sendMessage(example)}
+                >
+                  <Box as="span" aria-hidden color="gray.500" mr={2}>
+                    $
+                  </Box>
+                  {example}
+                </Box>
+              ))}
+          </Flex>
+        )}
       </Box>
 
       {/* Input row */}
@@ -252,6 +285,7 @@ export default function MiniTerminal({
         </Text>
         <Input
           ref={inputRef}
+          aria-label={t('banner')}
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={handleKey}
@@ -265,7 +299,7 @@ export default function MiniTerminal({
           style={{ caretColor: '#60e080' }}
           bg="transparent"
           placeholder={busy ? t('thinking') : input ? '' : typedPlaceholder}
-          _placeholder={{ color: 'gray.600' }}
+          _placeholder={{ color: 'gray.400' }}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
@@ -277,6 +311,7 @@ export default function MiniTerminal({
         />
         <Box
           as="button"
+          aria-label={t('send')}
           display={{ base: 'flex', md: 'none' }}
           alignItems="center"
           justifyContent="center"

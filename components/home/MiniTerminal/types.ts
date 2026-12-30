@@ -6,7 +6,6 @@ export interface Message {
 }
 
 export interface MiniTerminalProps {
-  h?: string | object
   locale?: string
 }
 

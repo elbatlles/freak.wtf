@@ -287,7 +287,7 @@ export default function TerminalPage() {
             _hover={{
               bg: 'rgba(96,224,128,0.12)',
               borderColor: 'rgba(96,224,128,0.6)',
-              color: '#c084fc'
+              color: '#a9f2c0'
             }}
             _active={{ bg: 'rgba(96,224,128,0.2)' }}
             onClick={e => {
