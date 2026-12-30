@@ -135,7 +135,8 @@ export const selectMemoryContext = async (
 
   const { embedding: queryEmbedding } = await embed({
     model: embeddingModel(),
-    value: query
+    value: query,
+    maxRetries: 1
   })
 
   const sorted = docs

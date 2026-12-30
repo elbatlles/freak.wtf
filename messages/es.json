@@ -340,7 +340,9 @@
       "¿Cuáles son tus proyectos?",
       "¿Qué opinas de la IA?",
       "¿Cómo abordas los problemas?"
-    ]
+    ],
+    "errorResting": "Me he quedado sin batería y ahora mismo no puedo contestar. Escríbeme un correo y te respondo yo.",
+    "writeEmail": "Escribir a Angel"
   },
   "notFound": {
     "heading": "Página no encontrada",

@@ -345,7 +345,9 @@
       "Tell me about your projects",
       "What do you think about AI?",
       "How do you approach problem-solving?"
-    ]
+    ],
+    "errorResting": "I've run out of battery and can't answer right now. Send me an email and I'll reply myself.",
+    "writeEmail": "Email Angel"
   },
   "ui": {
     "skip": "Skip to content",

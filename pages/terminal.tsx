@@ -3,8 +3,6 @@ import type { GetStaticProps } from 'next'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { useTranslations } from 'next-intl'
-import { hoursToWait } from '../lib/chat-wait'
-import { getI18nProps } from '../lib/i18n'
 import {
   type KeyboardEvent,
   useCallback,
@@ -12,7 +10,10 @@ import {
   useRef,
   useState
 } from 'react'
+import { askAngel, explain } from '../lib/chat-client'
+import { EMAIL } from '../lib/contact'
 import { fontVariables } from '../lib/fonts'
+import { getI18nProps } from '../lib/i18n'
 
 interface Message {
   id: string
@@ -156,63 +157,24 @@ export default function TerminalPage() {
       })
 
       setBusy(true)
-      let fullResponse = ''
 
       try {
-        const res = await fetch('/api/terminal/invoke', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: turnHistory, locale })
+        const answer = await askAngel({
+          messages: turnHistory,
+          locale,
+          onText: content => updateMessage(assistantId, { content })
         })
-
-        if (res.status === 429) {
-          const hours = hoursToWait(res.headers)
-          updateMessage(assistantId, {
-            content: `  ${
-              hours > 0
-                ? tChat('errorDailyLimit', { hours })
-                : tChat('errorTooMany')
-            }`,
-            streaming: false
-          })
-          return
-        }
-
-        if (!res.ok || !res.body) {
-          updateMessage(assistantId, {
-            content:
-              locale === 'es'
-                ? '  Error al conectar. Inténtalo de nuevo.'
-                : '  Connection error. Please try again.',
-            streaming: false
-          })
-          return
-        }
-
-        const reader = res.body.getReader()
-        const decoder = new TextDecoder()
-
-        while (true) {
-          const { done, value } = await reader.read()
-          if (done) break
-          fullResponse += decoder.decode(value, { stream: true })
-          updateMessage(assistantId, { content: fullResponse, streaming: true })
-        }
-        fullResponse += decoder.decode()
-        updateMessage(assistantId, { content: fullResponse, streaming: false })
+        updateMessage(assistantId, { content: answer, streaming: false })
 
         // Store in local chat history for multi-turn context
         chatHistoryRef.current = [
-          ...chatHistoryRef.current,
-          { role: 'user' as const, content: userContent },
-          { role: 'assistant' as const, content: fullResponse }
+          ...turnHistory,
+          { role: 'assistant' as const, content: answer }
         ].slice(-30)
-      } catch {
+      } catch (error) {
+        const contact = error.problem === 'resting' ? ` ${EMAIL}` : ''
         updateMessage(assistantId, {
-          content:
-            locale === 'es'
-              ? '  No se pudo conectar. Inténtalo de nuevo.'
-              : '  Could not connect. Please try again.',
+          content: `  ${explain(error, tChat)}${contact}`,
           streaming: false
         })
       } finally {

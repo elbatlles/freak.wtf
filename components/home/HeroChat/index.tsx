@@ -1,4 +1,4 @@
-import { Box, chakra, Flex, Input, Text } from '@chakra-ui/react'
+import { Box, chakra, Flex, Input, Link, Text } from '@chakra-ui/react'
 import { useTranslations } from 'next-intl'
 import {
   type FormEvent,
@@ -8,7 +8,8 @@ import {
   useRef,
   useState
 } from 'react'
-import { hoursToWait } from '../../../lib/chat-wait'
+import { askAngel, explain, type Turn } from '../../../lib/chat-client'
+import { EMAIL } from '../../../lib/contact'
 import { ChatBubble, Face, TypingDots } from './ChatBubble'
 import { renderWithLinks } from './RichText'
 import type { HeroChatProps, Message } from './types'
@@ -33,7 +34,7 @@ export const HeroChat = ({
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
-  const historyRef = useRef<Pick<Message, 'role' | 'content'>[]>([])
+  const historyRef = useRef<Turn[]>([])
 
   const isFresh = messages.length === 0
   const ghost = useGhostTyping(isInviting && isFresh, examples)
@@ -64,10 +65,6 @@ export const HeroChat = ({
         setMessages(prev =>
           prev.map(m => (m.id === answerId ? { ...m, ...patch } : m))
         )
-      const fail = (reason: string) => {
-        onEvent?.({ type: 'failed' })
-        updateAnswer({ content: reason, streaming: false })
-      }
 
       setInput('')
       setMessages(prev => [
@@ -80,46 +77,26 @@ export const HeroChat = ({
 
       const turn = [...historyRef.current, { role: 'user' as const, content }]
       try {
-        const res = await fetch('/api/terminal/invoke', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: turn, locale })
+        const answer = await askAngel({
+          messages: turn,
+          locale,
+          onStart: notes =>
+            onEvent?.({ type: 'answering', hasNotes: notes > 0 }),
+          onText: text => updateAnswer({ content: text })
         })
-
-        if (!res.ok || !res.body) {
-          const hours = hoursToWait(res.headers)
-          if (res.status !== 429) fail(t('errorConnect'))
-          else if (hours > 0) fail(t('errorDailyLimit', { hours }))
-          else fail(t('errorTooMany'))
-          return
-        }
-
-        const hasNotes = Number(res.headers.get('X-Memory-Notes')) > 0
-        const reader = res.body.getReader()
-        const decoder = new TextDecoder()
-        let answer = ''
-        while (true) {
-          const { done, value } = await reader.read()
-          if (done) break
-          if (!answer) onEvent?.({ type: 'answering', hasNotes })
-          answer += decoder.decode(value, { stream: true })
-          updateAnswer({ content: answer })
-        }
-        answer += decoder.decode()
-
-        // The connection can close before a single word gets here
-        if (!answer.trim()) {
-          fail(t('errorConnect'))
-          return
-        }
         updateAnswer({ content: answer, streaming: false })
         onEvent?.({ type: 'answered', length: answer.length })
         historyRef.current = [
           ...turn,
           { role: 'assistant' as const, content: answer }
         ].slice(-HISTORY_LIMIT)
-      } catch {
-        fail(t('errorDisconnect'))
+      } catch (error) {
+        onEvent?.({ type: 'failed' })
+        updateAnswer({
+          content: explain(error, t),
+          streaming: false,
+          isResting: error.problem === 'resting'
+        })
       } finally {
         setBusy(false)
         inputRef.current?.focus({ preventScroll: true })
@@ -225,7 +202,7 @@ export const HeroChat = ({
             ))}
           </Flex>
         )}
-        {messages.map(({ id, role, content, streaming }) => (
+        {messages.map(({ id, role, content, streaming, isResting }) => (
           <ChatBubble key={id} from={role}>
             {streaming && !content ? (
               <TypingDots label={t('thinking')} />
@@ -233,6 +210,16 @@ export const HeroChat = ({
               renderWithLinks(content)
             ) : (
               content
+            )}
+            {isResting && (
+              <Link
+                display="block"
+                mt={1}
+                color="phosphor.300"
+                href={`mailto:${EMAIL}`}
+              >
+                {EMAIL}
+              </Link>
             )}
           </ChatBubble>
         ))}

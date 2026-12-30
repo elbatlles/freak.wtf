@@ -5,6 +5,8 @@ export interface Message {
   role: 'user' | 'assistant'
   content: string
   streaming?: boolean
+  /** There is no credit left: offers the email instead */
+  isResting?: boolean
 }
 
 export interface HeroChatProps {
