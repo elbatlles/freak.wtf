@@ -45,7 +45,12 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/projects', destination: '/experience', permanent: true },
-      { source: '/posts', destination: '/blog', permanent: true }
+      { source: '/posts', destination: '/blog', permanent: true },
+      {
+        source: '/blog/automation-safety-intro',
+        destination: '/blog',
+        permanent: true
+      }
     ]
   },
   async headers() {
