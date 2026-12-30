@@ -100,7 +100,10 @@ const paintMate = (sheet: HTMLCanvasElement) => {
   return mate
 }
 
-/** One panel of the story of a post. It plays once and stays at its end. */
+/** When every story has already told its point: the picture for still pages */
+const STILL_AT = 5.2
+
+/** One panel of the story of a post. It never starts over by itself. */
 export class RecapPanelScene implements PixelScene {
   private readonly mate: HTMLCanvasElement
 
@@ -116,7 +119,7 @@ export class RecapPanelScene implements PixelScene {
   poke() {}
 
   draw(ctx: CanvasRenderingContext2D, now: number) {
-    const t = this.still ? 5.2 : now
+    const t = this.still ? STILL_AT : now
     ctx.fillStyle = INSIDE
     ctx.fillRect(0, 0, RECAP_W, RECAP_H)
     ctx.fillStyle = SCANLINE

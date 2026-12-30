@@ -108,6 +108,8 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
       '(prefers-reduced-motion: reduce)'
     ).matches
     bodyRef.current?.scrollIntoView({ behavior: isStill ? 'auto' : 'smooth' })
+    // The keyboard and screen readers go on from there too
+    bodyRef.current?.focus({ preventScroll: true })
   }
 
   return (
@@ -180,6 +182,8 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ post, next }) => {
         {/* HTML sanitised at build time from our own markdown */}
         <Box
           ref={bodyRef}
+          tabIndex={-1}
+          outline="none"
           scrollMarginTop="100px"
           fontSize={{ base: 'md', md: 'lg' }}
           lineHeight={1.75}

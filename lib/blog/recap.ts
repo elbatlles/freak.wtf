@@ -13,6 +13,9 @@ export const RECAP_SCENES = [
 ] as const
 export type RecapScene = (typeof RECAP_SCENES)[number]
 
+/** The title of a recap says how many panels it has */
+const PANELS = 4
+
 export interface RecapPanel {
   scene: RecapScene
   text: string
@@ -22,7 +25,7 @@ export interface RecapPanel {
 export const parseRecap = (raw: unknown, post: string): RecapPanel[] => {
   if (raw === undefined) return []
   if (!Array.isArray(raw)) throw new Error(`${post}: recap is not a list`)
-  return raw.map(({ scene, text }) => {
+  const panels = raw.map(({ scene, text }) => {
     if (!RECAP_SCENES.includes(scene)) {
       throw new Error(`${post}: unknown recap scene "${scene}"`)
     }
@@ -31,4 +34,9 @@ export const parseRecap = (raw: unknown, post: string): RecapPanel[] => {
     }
     return { scene, text }
   })
+  const scenes = new Set(panels.map(({ scene }) => scene))
+  if (panels.length !== PANELS || scenes.size !== PANELS) {
+    throw new Error(`${post}: a recap has four different scenes`)
+  }
+  return panels
 }

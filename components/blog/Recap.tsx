@@ -37,7 +37,8 @@ const Picture = ({ scene }: { scene: RecapScene }) => {
   )
 }
 
-// Height of all that goes with the picture on arrival, from the navigation down
+// Height of all that goes with the picture on arrival: the navigation, the
+// head of the post (pages/blog/[slug].tsx), the bubble and the buttons
 const AROUND_PX = 470
 /** On short windows the picture shrinks, so that its text can be seen too */
 const FITTING_WIDTH = `max(540px, calc((100svh - ${AROUND_PX}px) * ${RECAP_W / RECAP_H}))`

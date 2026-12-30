@@ -386,8 +386,9 @@ const Walkers = () => {
           nextAt = clock + 0.6
           if (saying) say(null)
           if (isAskingRef.current) setSeen(null)
-        } else if (!isAskingRef.current && answerCall()) {
-          greet()
+        } else if (answerCall()) {
+          // Already listening: the call is answered, no need to greet again
+          if (!isAskingRef.current) greet()
         } else if (!isAskingRef.current) {
           if (action.say && body.isInPlace) {
             say(action.say)
