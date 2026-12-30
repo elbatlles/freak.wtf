@@ -1,65 +1,17 @@
 {
   "home": {
-    "title": "Hola, soy un desarrollador Full-Stack especializado en desarrollo Frontend con conocimientos en Marketing Digital.",
-    "subName": "Ingeniero de software / IA & CrossFit / Siempre en beta",
-    "work": "Trabajos",
-    "workText": "Actualmente trabajo para TravelPort. Me gusta crear nuevos productos y ayudar a la gente a desarrollar sus ideas. Y cuando no estoy conectado, me gusta hacer deporte.",
-    "bottomPortfolio": "Mi Experiencia",
-    "born": "Nací in Granollers, Barcelona.",
-    "dai": "Acabé CFGS de DAI (Desarrollo de aplicacionés informaticas)",
-    "grafix": "Trabajé en Grafix Gestio Informatica! Barcelona",
-    "kumux": "Trabajé at Kumux! Barcelona",
-    "freelance": "Trabajo como freelance",
-    "travelport": "Trabajo en Travelport! Barcelona",
-    "learning": "Aprendiendo",
-    "like": "Música, Deporte, Criptomonedas",
-    "ssnn": "Redes Sociales",
-    "bottonPost": "posts",
-    "present": "hasta ahora",
-    "techStack": "Stack Tecnológico",
-    "techStackSubtitle": "Tecnologías que uso en mi día a día",
+    "subName": "Soy Angel Batlles. / De día, software. / De noche, IA.",
+    "bottomPortfolio": "Ver mi experiencia",
     "aboutMe": "Sobre mí",
-    "connectTitle": "Conectemos",
-    "connectSubtitle": "Hablemos de proyectos",
-    "connectCommand": "contact angel",
+    "connectTitle": "Hablemos",
     "connectCopy": "Copiar",
     "connectCopied": "¡Copiado!",
-    "connectInvoke": "o chatea con mi IA →",
-    "blogTech": "Blog Tech",
-    "blogSubtitle": "Tutoriales y experiencias",
-    "readMore": "Leer →",
-    "alwaysOpen": "Siempre abierto a nuevas ideas",
-    "experimentsBtn": "Ir al Lab →",
-    "nowTitle": "Ahora",
-    "nowStatus": "Construyendo en Travelport",
-    "nowDetail": "Experiencias de producto con IA. Interfaces con memoria.",
-    "nowLink": "Ver timeline →",
-    "latestPostTitle": "Último post",
-    "aboutDescription": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos.",
-    "aboutContext": "Actualmente en Travelport. Antes lanzando MVPs para startups de cero.",
-    "locationBadge": "Barcelona, España",
-    "jobBadge": "Senior Developer @ Travelport"
-  },
-  "work": {
-    "textLittlebox": "E-commerce para una marca de cajas de suscripción para el sector camping",
-    "textPersonal": "Portfolio web y servicios profesionales como desarrollador",
-    "grafix": "Como Trabajador de Grafix",
-    "textAQD": "E-commerce B2B para distribución de productos de seguridad industrial",
-    "kumux": "Como Trabajador de Kumux",
-    "kumuxText": "Desarrollo de la web corporativa",
-    "textAppkumux": "WebApp para diseñar y configurar productos de iluminación",
-    "work": "Trabajos",
-    "textPideme": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado.",
-    "textMedia": "Plataforma de telemedicina con diagnósticos asistidos por IA.",
-    "collaborations": "Colaboraciones",
-    "landing": "Landing solidaria para niños hospitalizados",
-    "landingText": "Landing para recaudar fondos para niños hospitalizados",
-    "titleLearning": "Proyectos de aprendizaje",
-    "textAvocado": "Tienda e-commerce creada para aprender Next.js, desplegada en Vercel",
-    "textWeatherApp": "App del tiempo con React, Redux y Jest para practicar gestión de estado moderna",
-    "textCryptoTracker": "App React Native con precios en tiempo real de criptomonedas desde API pública",
-    "textScrapper": "Script JavaScript + Selenium para reservar automáticamente clases de CrossFit cuando hay hueco",
-    "pidemeText": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado."
+    "experimentsBtn": "Ver qué hay en el Lab",
+    "aboutDescription": "Soy ingeniero de software en Barcelona. En Travelport construyo SDKs y plugins para productos de viajes que usan aerolíneas, hoteles y agencias.",
+    "aboutContext": "Llevo en esto desde 2011: tiendas online, apps a medida y productos para startups desde cero. Por las noches construyo agentes y automatizaciones por mi cuenta. Algunos son útiles. Otros se me han ido un poco de las manos.",
+    "latestPosts": "Últimos posts",
+    "allPosts": "Ver el blog",
+    "bottomBlog": "Leer el blog"
   },
   "blog": {
     "title": "Blog",
@@ -73,8 +25,6 @@
     "recentPosts": "Posts Recientes",
     "relatedPosts": "Posts Relacionados",
     "sharePost": "Compartir este post",
-    "commingSoon": "Próximamente...",
-    "comingSoonText": "Estoy preparando contenido increíble sobre desarrollo, tecnología y programación. ¡Vuelve pronto!",
     "filters": {
       "all": "Todos",
       "development": "Desarrollo",
@@ -86,7 +36,19 @@
       "tips": "Tips y Trucos",
       "career": "Carrera",
       "crypto": "Crypto",
-      "tools": "Herramientas"
+      "tools": "Herramientas",
+      "architecture": "Arquitectura"
+    },
+    "minRead": "{min} min de lectura",
+    "nextPost": "Sigue leyendo",
+    "recap": {
+      "title": "Te lo cuento en cuatro viñetas",
+      "skip": "Ir al texto",
+      "next": "Siguiente",
+      "previous": "Viñeta anterior",
+      "goTo": "Ir a la viñeta {number}",
+      "read": "Leer el post entero",
+      "ask": "Preguntar a Angel"
     }
   },
   "works": {
@@ -111,12 +73,28 @@
     "textWeatherApp": "Aplicación del tiempo creada para practicar React con Redux en la gestión del estado, Jest para tests unitarios y el hook useEffect para llamadas asíncronas a una API pública del tiempo.",
     "textLittlebox": "Plataforma e-commerce para una marca de cajas de suscripción orientada al sector camping y actividades al aire libre. Desarrollada con PHP y PrestaShop, con lógica de suscripción personalizada y catálogo por temporada.",
     "textCryptoTracker": "App móvil desarrollada con React Native que muestra precios y datos de mercado de criptomonedas en tiempo real, consumiendo una API pública. Proyecto práctico para explorar el desarrollo mobile multiplataforma.",
-    "textScrapper": "Script de automatización escrito en JavaScript con Selenium que monitoriza los huecos disponibles en mi gimnasio de CrossFit y reserva automáticamente una plaza cuando hay una libre — sin perder más clases."
+    "textScrapper": "Script de automatización escrito en JavaScript con Selenium que monitoriza los huecos disponibles en mi gimnasio de CrossFit y reserva automáticamente una plaza cuando hay una libre — sin perder más clases.",
+    "namePersonal": "Web personal",
+    "year": "Año",
+    "stack": "Stack",
+    "role": "Rol",
+    "location": "Ubicación",
+    "links": "Enlaces",
+    "backExperience": "Experiencia",
+    "backLab": "Lab",
+    "nextProject": "Siguiente proyecto",
+    "prevImage": "Imagen anterior",
+    "nextImage": "Imagen siguiente",
+    "goToImage": "Ir a la imagen {n}",
+    "screenshot": "Captura {n} de {name}",
+    "video": "Vídeo de {name}",
+    "travelportRoleName": "Software Development Engineer",
+    "travelportPlace": "Barcelona (híbrido)"
   },
   "navbar": {
     "experience": "Experiencia",
     "experiments": "Lab",
-    "writing": "Writing",
+    "writing": "Blog",
     "source": "Código",
     "timeline": "Timeline",
     "select": "Escoge idioma"
@@ -127,26 +105,40 @@
     "travelportBadge": "Actual",
     "travelportRole": "Software Development Engineer · Barcelona",
     "travelportDescription": "Trabajo en plugin workflows y SDKs de plataforma para una empresa global de comercio de viajes. Foco en tooling para desarrolladores, integraciones de API y rendimiento frontend para productos usados por aerolíneas, hoteles y agencias de viaje en todo el mundo.",
-    "travelportCta": "Ver detalles →",
+    "travelportCta": "Ver detalles",
     "kumux": "En Kumux",
     "grafix": "En Grafix",
     "kumuxText": "Web corporativa de Kumux desarrollada con Gatsby y JavaScript.",
     "textAppkumux": "App interna para diseñadores de iluminación, desarrollada en React puro.",
     "textAQD": "E-commerce B2B para un distribuidor de productos de seguridad industrial, desarrollado con PHP y PrestaShop.",
-    "textLittlebox": "E-commerce para una marca de cajas de suscripción enfocada en el sector camping y outdoor."
+    "textLittlebox": "E-commerce para una marca de cajas de suscripción enfocada en el sector camping y outdoor.",
+    "lead": "Llevo desde 2011 trabajando en software: de tiendas online en PHP a SDKs para una plataforma global de viajes.",
+    "kumuxTitle": "Web de Kumux",
+    "appKumuxTitle": "App para diseñadores"
   },
   "experiments": {
     "title": "Lab",
     "buildingNow": "En construcción",
     "pastExperiments": "Proyectos pasados",
-    "freakwtf": "Esta web. Next.js, Chakra UI v3, terminal interactiva con memoria IA (RAG), avatar voxel 3D, i18n. Un playground en constante evolución.",
-    "beefyGuardian": "Gestor automático de portfolio DeFi en Beefy Finance. Monitoriza APYs de vaults, auto-compone recompensas y rebalancea posiciones con estrategia LAZY HIGH — persigue los vaults de mayor rentabilidad pero solo rebalancea cuando la diferencia de APY supera un umbral, minimizando costes de gas.",
+    "freakwtf": "Esta web. Next.js, Chakra UI v3, chat con memoria IA (RAG), avatar en pixel art, i18n. Un playground en constante evolución.",
     "aiDevFlow": "Sistema multi-agente de IA para flujos de desarrollo de software. Un orquestador coordina agentes especializados para automatizar revisión de código e iteración.",
-    "auren": "App de finanzas personales que convierte extractos bancarios en respuestas. Importa CSV/Excel o conecta por open banking (PSD2), clasifica cada movimiento solo y te muestra patrimonio, presupuestos, objetivos y amortización de hipoteca. Multi-banco: Bankinter, MyInvestor, Sabadell, N26.",
     "homeAssistant": "Setup de domótica con Home Assistant. Dispositivos, automatizaciones y dashboards para casa. Más hobby que proyecto.",
     "textPideme": "Plataforma SaaS para restaurantes: menú QR, pedidos en mesa y pago integrado. Un proyecto freelance del que aprendí mucho sobre producto y clientes.",
     "textMedia": "Plataforma de telemedicina con diagnósticos asistidos por IA para el sistema de salud chileno. Desarrollada con React, Gatsby y Strapi.",
-    "textPersonal": "Portfolio personal anterior y web de servicios profesionales desarrollada con Next.js y TypeScript."
+    "textPersonal": "Portfolio personal anterior y web de servicios profesionales desarrollada con Next.js y TypeScript.",
+    "lead": "Lo que construyo por mi cuenta: agentes, automatización y alguna que otra manía.",
+    "learningProjects": "Proyectos de aprendizaje",
+    "active": "En marcha",
+    "hobby": "Hobby",
+    "ongoing": "sin fecha de fin",
+    "screens": "Bajo llave",
+    "screensLead": "Tres proyectos en los que trabajo. Cada candado se abre el día que lo publico.",
+    "soon": "Próximamente",
+    "clues": {
+      "shield": "Vigila mientras duermo",
+      "squat": "¿Ha bajado lo suficiente?",
+      "coin": "Hasta el último céntimo"
+    }
   },
   "timeline": {
     "title": "Mi Timeline",
@@ -224,7 +216,7 @@
       },
       "2021": {
         "title": "💼 Freelance & 🚀 Pideme.es",
-        "description": "Dejo Kumux y me hago freelance bajo la marca freak.wtf. Lidero desarrollo de MVPs de startups de principio a fin y creo Pideme.es — un sistema de pedidos por QR para que los clientes de restaurantes puedan pedir y pagar desde la mesa. Stack: React, Next.js, TailwindCSS, Node.js, Strapi."
+        "description": "Dejo Kumux y me hago freelance bajo la marca freak.wtf. Lidero desarrollo de MVPs de startups de principio a fin y creo Pideme.es — un sistema de pedidos por QR para que los clientes de restaurantes puedan pedir y pagar desde la mesa, hecho con PHP y Laravel."
       },
       "2022": {
         "title": "✈️ Travelport & 👥 Nuevos amigos",
@@ -246,41 +238,58 @@
   },
   "footer": {
     "timeline": "Timeline",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "lead": "¿Tienes algo entre manos? Escríbeme.",
+    "sendHome": "Mandar a Angel y Pam a casa"
   },
   "seo": {
-    "home": {
-      "title": "Angel Batlles - Ingeniero de Software",
-      "description": "Ingeniero de software obsesionado con automatización, tooling y sistemas que escalan solos. Actualmente en Travelport. Antes lanzando MVPs para startups de cero."
-    },
-    "experience": {
-      "title": "Experiencia - Angel Batlles",
-      "description": "Experiencia de Angel Batlles como ingeniero de software: Travelport desde 2022, y antes Kumux y Grafix. React, TypeScript, Node.js, integraciones de API y e-commerce."
-    },
-    "lab": {
-      "title": "Lab - Angel Batlles",
-      "description": "Proyectos personales de Angel Batlles: agentes de IA para desarrollo, automatización DeFi, finanzas personales, domótica y SaaS para restaurantes."
-    },
-    "blog": {
-      "title": "Blog - Angel Batlles",
-      "description": "Artículos de Angel Batlles sobre IA aplicada al desarrollo, automatización y arquitectura de software."
-    },
-    "timeline": {
-      "title": "Timeline - Angel Batlles",
-      "description": "Trayectoria personal y profesional de Angel Batlles, de 1989 a hoy: estudios, trabajos, proyectos, deporte y viajes."
-    },
     "404": {
       "title": "Página no encontrada - Angel Batlles",
       "description": "Esta página no existe o fue movida. Vuelve al inicio para seguir explorando."
+    },
+    "500": {
+      "title": "Error del servidor - Angel Batlles",
+      "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
+    },
+    "home": {
+      "title": "Angel Batlles, ingeniero de software en Barcelona",
+      "description": "Ingeniero de software en Travelport, en Barcelona. De noche construyo agentes de IA y automatizaciones. Entra y pregúntale lo que quieras a mi versión en píxel."
+    },
+    "blog": {
+      "title": "Blog sobre software, IA y automatización - Angel Batlles",
+      "description": "Lo que pienso en voz alta sobre software e IA: qué cuesta delegar en ella y cómo poner límites a una automatización que funciona sola."
+    },
+    "timeline": {
+      "title": "Timeline: mi historia - Angel Batlles",
+      "description": "De la primera Mega Drive a Travelport: el primer ordenador, el primer trabajo en 2011, el CrossFit, la Pam y todo lo que hay en medio."
+    },
+    "experience": {
+      "title": "Experiencia - Angel Batlles",
+      "description": "En software desde 2011: de tiendas online en PHP a SDKs para Travelport, una plataforma global de viajes, pasando por Grafix y Kumux."
+    },
+    "lab": {
+      "title": "Lab: agentes de IA y experimentos - Angel Batlles",
+      "description": "Lo que construyo por mi cuenta: agentes, automatización y alguna que otra manía. También proyectos como freelance y otros hechos para aprender."
     }
   },
-  "terminal": {
-    "banner": "freak.wtf — háblame",
-    "welcome": [
-      "  Pregúntame cualquier cosa sobre Angel.",
-      "  Trabajo, stack, proyectos, opiniones — escribe para empezar.",
-      ""
-    ],
+  "chat": {
+    "title": "Angel en píxel",
+    "subtitle": "Responde una IA con las notas de Angel",
+    "welcome": "¡Hola! Pregúntame cualquier cosa sobre Angel: trabajo, stack, proyectos, opiniones…",
+    "placeholder": "Escribe un mensaje",
+    "thinking": "Pensando…",
+    "send": "Enviar",
+    "reset": "Empezar de nuevo",
+    "errorConnect": "Error al conectar. Inténtalo de nuevo.",
+    "errorDisconnect": "No se pudo conectar.",
+    "nudges": {
+      "call": "¡Eh! Pregúntame algo",
+      "insist": "¿Hola? ¡El chat no muerde!",
+      "fetch": "Pam, ¡trae una pregunta!",
+      "sleep": "Vale… despiértame si escribes"
+    },
+    "errorTooMany": "Demasiados mensajes seguidos. Espera un poco y vuelve a preguntar.",
+    "errorDailyLimit": "Has llegado al límite de mensajes por hoy. Podrás volver a preguntar en {hours, plural, one {# hora} other {# horas}}.",
     "examples": [
       "¿En qué trabajas?",
       "¿Qué stack usas?",
@@ -288,13 +297,76 @@
       "¿Qué opinas de la IA?",
       "¿Cómo abordas los problemas?"
     ],
-    "thinking": "pensando...",
-    "errorConnect": "  Error al conectar. Inténtalo de nuevo.",
-    "errorDisconnect": "  No se pudo conectar."
+    "errorResting": "Me he quedado sin batería y ahora mismo no puedo contestar. Escríbeme un correo y te respondo yo.",
+    "writeEmail": "Escribir a Angel"
   },
   "notFound": {
     "heading": "Página no encontrada",
     "description": "La página que buscas no existe.",
     "back": "Volver al inicio"
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "mainNav": "Principal",
+    "today": "hoy",
+    "website": "Ver web",
+    "source": "Ver código",
+    "email": "Email",
+    "opensNew": "se abre en otra pestaña"
+  },
+  "serverError": {
+    "heading": "Algo se ha roto",
+    "description": "Ha fallado algo en el servidor. Prueba otra vez en un momento."
+  },
+  "companion": {
+    "sendHome": "Mandarlos a casa",
+    "arrive": {
+      "home": "¡Te acompaño!",
+      "experience": "Aquí es donde trabajo de día.",
+      "lab": "Esto es lo que hago de noche.",
+      "blog": "Yo también vengo a leer un rato.",
+      "timeline": "Uf, cuántos años… ¿los recorremos?",
+      "project": "Este te lo enseño yo.",
+      "other": "¡Hola! ¿Damos una vuelta?"
+    },
+    "point": ["Mira este.", "De este me acuerdo bien.", "Buen ojo."],
+    "sniff": [
+      "Pam dice que aquí hay algo.",
+      "¿Qué hueles, Pam?",
+      "Pam, ¡baja de ahí!"
+    ],
+    "ask": {
+      "open": "Preguntar a Angel por lo que hay en pantalla",
+      "about": "Sobre: {subject}",
+      "hello": "¿Qué te cuento de esto?",
+      "placeholder": "Pregúntame",
+      "close": "Cerrar",
+      "note": "Responde una IA con mis notas",
+      "questions": {
+        "home": ["Cuéntame más de esto", "¿Por dónde empiezo?"],
+        "experience": ["¿Qué hiciste aquí?", "¿Qué aprendiste?"],
+        "lab": ["¿Por qué lo hiciste?", "¿Cómo funciona?"],
+        "blog": ["¿Me lo resumes?", "¿Por qué lo escribiste?"],
+        "timeline": ["¿Cómo fue ese año?", "¿Qué aprendiste?"],
+        "project": ["¿Qué hiciste aquí?", "¿Qué fue lo más difícil?"],
+        "other": ["Cuéntame más de esto", "¿Por dónde empiezo?"]
+      }
+    },
+    "call": "Llamar a Angel y Pam",
+    "drop": {
+      "angel": [
+        "¡Con cuidado, que llevo el portátil!",
+        "Qué buenas vistas desde ahí arriba.",
+        "¡Otra vez!"
+      ],
+      "pam": [
+        "Pam dice que otra vez.",
+        "¡Cuidado, que tiene vértigo!",
+        "¿Has visto, Pam? ¡Volabas!"
+      ]
+    }
   }
 }

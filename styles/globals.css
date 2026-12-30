@@ -1,0 +1,88 @@
+:focus-visible {
+  outline: 2px solid #60e080;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+/* No fade: crawlers and full-page screenshots never scroll */
+@keyframes reveal {
+  from {
+    transform: translateY(56px);
+  }
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Only moves, never hides: the page has to be readable before JS runs */
+.page-enter {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Browsers without scroll-driven animations just show the content */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: has to beat inline styles */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: has to beat inline styles */
+    transition: none !important;
+  }
+
+  .motion-only {
+    /* biome-ignore lint/complexity/noImportantStyles: has to beat inline styles */
+    display: none !important;
+  }
+}
+
+.nudge {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.group:hover .nudge {
+  transform: translateX(4px);
+}
+
+/* Screenshots are taller than their frame: hovering scrolls through them */
+.shot {
+  object-fit: cover;
+  object-position: top;
+  transition: object-position 1.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.group:hover .shot,
+.group:focus-visible .shot {
+  object-position: bottom;
+}

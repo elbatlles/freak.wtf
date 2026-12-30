@@ -6,7 +6,7 @@ import rehypeSanitize from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
 import { remark } from 'remark'
 import remarkRehype from 'remark-rehype'
-import { LOCALES, type Locale } from '../site'
+import { parseRecap, type RecapPanel } from './recap'
 
 const postsDirectory = join(process.cwd(), 'content/blog')
 
@@ -22,6 +22,8 @@ export interface BlogPost {
   lang: 'en' | 'es'
   author: string
   image: string | null
+  /** The post in a few panels, if it has them */
+  recap: RecapPanel[]
 }
 
 export function getPostSlugs(): string[] {
@@ -61,22 +63,15 @@ export function getPostBySlug(
     title: data.title || '',
     date: data.date || '',
     excerpt: data.excerpt || '',
-    // The page already shows the title as its only h1
-    content: content.replace(/^\s*# .*\n/, ''),
+    content,
     readingTime: stats.text,
     tags: data.tags || [],
     category: data.category || 'development',
     lang,
     author: data.author || 'Angel Batlles',
-    image: data.image || null
+    image: data.image || null,
+    recap: parseRecap(data.recap, `${realSlug}.${lang}`)
   }
-}
-
-/** Languages a post is written in. */
-export function getPostLocales(slug: string): Locale[] {
-  return LOCALES.filter(lang =>
-    fs.existsSync(join(postsDirectory, `${slug}.${lang}.md`))
-  )
 }
 
 export async function markdownToHtml(markdown: string): Promise<string> {

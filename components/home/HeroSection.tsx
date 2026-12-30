@@ -1,38 +1,18 @@
-import {
-  Box,
-  Button,
-  Grid,
-  GridItem,
-  Heading,
-  HStack,
-  Icon,
-  Text,
-  useBreakpointValue,
-  VStack
-} from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import dynamic from 'next/dynamic'
+import { Box, Button, Grid, Heading, HStack } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
-import { IoReader } from 'react-icons/io5'
-import { LuChevronRight } from 'react-icons/lu'
+import { useCallback, useRef, useState } from 'react'
+import { outlineButton, primaryButton } from '../../lib/brand'
+import type { AvatarEvent, Nudge } from '../../lib/pixel-avatar/scene'
+import type { PixelSceneHandle } from '../../lib/pixel-avatar/usePixelScene'
+import { ArrowIcon } from '../SectionHeading'
+import { ChatCrew, CREW_HEIGHT } from './ChatCrew'
+import { HeroChat } from './HeroChat'
+import { PixelAvatar } from './PixelAvatar'
+import { useNudges } from './useNudges'
 
-const MotionBox = motion.create(Box)
-
-const VoxelMeHomepage = dynamic(() => import('./VoxelMeHomepage'), {
-  ssr: false,
-  loading: () => <Box />
-})
-const MiniTerminal = dynamic(() => import('./MiniTerminal'), {
-  ssr: false,
-  loading: () => <Box />
-})
-
-const TOGGLE_OPTIONS = [
-  { label: '◎ 3D', value: false },
-  { label: '> terminal', value: true }
-] as const
+// The viewport minus the navbar and the peek of the next section
+const HERO_HEIGHT = 'min(100svh - 176px, 760px)'
 
 interface HeroSectionProps {
   locale: string | undefined
@@ -40,264 +20,113 @@ interface HeroSectionProps {
 
 export const HeroSection = ({ locale }: HeroSectionProps) => {
   const t = useTranslations('home')
-  // "Software engineer / AI & CrossFit / Always in beta" → styled segments,
-  // last one highlighted in phosphor.
+  // The slashes in the text split it in lines
   const segments = (t('subName') as string).split('/')
-  // Default to terminal on mobile so Three.js doesn't block initial load.
-  // On desktop, Three.js is deferred via requestIdleCallback.
-  const [showTerminal, setShowTerminal] = useState(true)
-  const [loadThreeD, setLoadThreeD] = useState(false)
-  // undefined during SSR/hydration — default to true (mobile-first: don't mount 3D)
-  const isMobile = useBreakpointValue({ base: true, md: false }) ?? true
-
-  useEffect(() => {
-    // Load Three.js only AFTER LCP has been observed (or after 5s fallback).
-    // requestIdleCallback fires too early on desktop (immediately after hydration),
-    // causing Three.js WebGL compilation to block the main thread during TBT window.
-    let settled = false
-    const load = () => {
-      if (settled) return
-      settled = true
-      setLoadThreeD(true)
-    }
-
-    // Wait for LCP to fire, then load Three.js on the next idle frame
-    if (typeof PerformanceObserver !== 'undefined') {
-      try {
-        const po = new PerformanceObserver(list => {
-          // LCP entries can keep firing; schedule load after the last one
-          list.getEntries()
-          // Give the browser one more frame after LCP before loading
-          requestAnimationFrame(() => setTimeout(load, 300))
-        })
-        po.observe({ type: 'largest-contentful-paint', buffered: true })
-        // Fallback: load after 5s regardless
-        const fallback = setTimeout(load, 5000)
-        return () => {
-          po.disconnect()
-          clearTimeout(fallback)
-        }
-      } catch {
-        // PerformanceObserver not supported
-      }
-    }
-    // Final fallback for old browsers
-    const id = setTimeout(load, 3000)
-    return () => clearTimeout(id)
+  const avatarRef = useRef<PixelSceneHandle>(null)
+  const crewRef = useRef<PixelSceneHandle>(null)
+  const tellEveryone = useCallback((event: AvatarEvent) => {
+    avatarRef.current?.react(event)
+    crewRef.current?.react(event)
   }, [])
 
+  const tNudge = useTranslations('chat.nudges')
+  const sectionRef = useRef<HTMLDivElement>(null)
+  // From the moment Pam brings a question until someone uses the chat
+  const [isInviting, setIsInviting] = useState(false)
+  const handleNudge = useCallback(
+    (nudge: Nudge) => {
+      if (nudge === 'fetch') setIsInviting(true)
+      tellEveryone({ type: 'nudge', nudge })
+    },
+    [tellEveryone]
+  )
+  const { saying, stop: stopNudges } = useNudges(sectionRef, handleNudge)
+  const handleChatEvent = useCallback(
+    (event: AvatarEvent) => {
+      stopNudges()
+      setIsInviting(false)
+      tellEveryone(event)
+    },
+    [stopNudges, tellEveryone]
+  )
+
   return (
-    <Box mb={{ base: 8, md: 12 }}>
+    <Box
+      as="section"
+      ref={sectionRef}
+      // Leaves the top of the next section in view, so there is a reason to
+      // scroll
+      minH={{ md: `calc(${HERO_HEIGHT})` }}
+      borderBottom={{ md: '1px solid' }}
+      borderColor={{ md: 'line' }}
+    >
+      {/* The office sets the height and the chat takes what is left of it, so
+          both columns always end on the same line */}
       <Grid
-        templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }}
-        gap={{ base: 6, md: 6 }}
-        alignItems="center"
+        templateAreas={{
+          base: '"intro" "avatar" "panel" "actions"',
+          md: '"intro intro" "panel avatar" "actions actions"',
+          lg: '"intro avatar" "panel avatar" "actions avatar"'
+        }}
+        templateColumns={{ base: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) auto' }}
+        templateRows={{ md: 'auto 1fr auto' }}
+        columnGap={{ md: 8, lg: 12 }}
+        rowGap={{ base: 4, md: 6 }}
+        py={{ md: 6 }}
       >
-        <GridItem colSpan={{ base: 1, md: 2 }} minW={0} overflow="hidden">
-          <VStack align="stretch" gap={5} w="full" minW={0}>
-            {/* Subheading */}
-            <MotionBox
-              w="full"
-              initial={{ y: 10 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-            >
-              <Text
-                fontFamily="mono"
-                fontSize={{ base: '2xs', md: 'xs' }}
-                letterSpacing="0.08em"
-                mb={3}
-                userSelect="none"
-              >
-                <Text as="span" color="gray.500">
-                  ~/
-                </Text>
-                <Text as="span" color="phosphor.300">
-                  angel
-                </Text>
-                <Text as="span" color="gray.500">
-                  :~$
-                </Text>
-              </Text>
-              <Heading
-                as="h1"
-                fontFamily="heading"
-                fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }}
-                fontWeight="bold"
-                lineHeight={1.15}
-                letterSpacing="-0.02em"
-                mb={1}
-              >
-                {segments.map((seg, i) => {
-                  const isLast = i === segments.length - 1
-                  return (
-                    <Box as="span" key={seg}>
-                      <Box
-                        as="span"
-                        color={isLast && segments.length > 1 ? 'phosphor.300' : 'gray.100'}
-                      >
-                        {seg.trim()}
-                      </Box>
-                      {!isLast && (
-                        <Box as="span" color="phosphor.700" mx={{ base: 1, md: 2 }}>
-                          /
-                        </Box>
-                      )}
-                    </Box>
-                  )
-                })}
-              </Heading>
-            </MotionBox>
-
-            {/* Mobile toggle */}
-            <HStack display={{ base: 'flex', md: 'none' }} gap={2} mt={-1}>
-              {TOGGLE_OPTIONS.map(({ label, value }) => (
-                <Box
-                  key={label}
-                  as="button"
-                  px={3}
-                  py={1}
-                  borderRadius="md"
-                  fontSize="xs"
-                  fontFamily="mono"
-                  letterSpacing="0.05em"
-                  border="1px solid"
-                  borderColor={
-                    showTerminal === value
-                      ? 'rgba(96,224,128,0.55)'
-                      : 'rgba(96,224,128,0.22)'
-                  }
-                  bg={
-                    showTerminal === value
-                      ? 'rgba(96,224,128,0.12)'
-                      : 'transparent'
-                  }
-                  color={showTerminal === value ? 'phosphor.300' : 'gray.500'}
-                  onClick={() => {
-                    setShowTerminal(value)
-                    // Trigger Three.js load when user explicitly requests 3D
-                    if (!value) setLoadThreeD(true)
-                  }}
-                >
-                  {label}
-                </Box>
-              ))}
-            </HStack>
-
-            {/* Mobile VoxelMe — only render when user explicitly requests 3D */}
-            {!showTerminal && loadThreeD && (
-              <Box
-                display={{ base: 'block', md: 'none' }}
-                h="300px"
-                w="full"
-                position="relative"
-              >
-                <VoxelMeHomepage />
-              </Box>
-            )}
-
-            {/* Mobile: auto-animated interview (no AI, instant load) */}
-            {showTerminal && (
-              <MotionBox
-                display={{ base: 'block', md: 'none' }}
-                w="full"
-                mt={{ base: -3, md: 0 }}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-              >
-                <MiniTerminal h="360px" locale={locale} />
-              </MotionBox>
-            )}
-
-            {/* Desktop: full AI terminal */}
-            {!isMobile && (
-              <MotionBox
-                w="full"
-                mt={{ base: -3, md: 0 }}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-              >
-                <MiniTerminal
-                  h={{ base: '360px', md: '300px' }}
-                  locale={locale}
-                />
-              </MotionBox>
-            )}
-
-            {/* Action buttons */}
-            <HStack gap={{ base: 2, md: 4 }} flexWrap="wrap">
-              <NextLink href="/experience" passHref>
-                <Button
-                  size={{ base: 'md', md: 'lg' }}
-                  borderRadius="md"
-                  bg="phosphor.400"
-                  color="#0a0e0b"
-                  fontWeight="semibold"
-                  _hover={{
-                    bg: 'phosphor.300',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 8px 28px rgba(96,224,128,0.28)'
-                  }}
-                  transition="all 0.25s ease"
-                >
-                  {t('bottomPortfolio')} <LuChevronRight />
-                </Button>
-              </NextLink>
-              <NextLink href="/blog" passHref>
-                <Button
-                  size={{ base: 'md', md: 'lg' }}
-                  variant="outline"
-                  borderRadius="md"
-                  borderColor="phosphor.600"
-                  color="phosphor.300"
-                  _hover={{
-                    bg: 'rgba(96,224,128,0.1)',
-                    borderColor: 'phosphor.400',
-                    transform: 'translateY(-2px)'
-                  }}
-                  transition="all 0.25s ease"
-                >
-                  Blog <Icon as={IoReader} />
-                </Button>
-              </NextLink>
-            </HStack>
-          </VStack>
-        </GridItem>
-
-        {/* Desktop 3D model */}
-        <GridItem
-          colSpan={1}
-          display={{ base: 'none', md: 'flex' }}
-          justifyContent="center"
-          alignItems="center"
-          minH="400px"
-        >
-          <MotionBox
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            w="full"
-            h="400px"
-            position="relative"
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            style={{ transformStyle: 'preserve-3d', perspective: '1000px' }}
+        {/* The crew stands on the chat: next to the title when there is room */}
+        <Box gridArea="intro" pb={{ md: 10, lg: 0 }}>
+          <Heading
+            as="h1"
+            fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }}
+            fontWeight="bold"
+            lineHeight={1.12}
+            letterSpacing="-0.02em"
           >
-            <Box
-              position="absolute"
-              inset="0"
-              borderRadius="2xl"
-              bg="radial-gradient(circle at 50% 50%, rgba(96, 224, 128, 0.1), transparent 70%)"
-              filter="blur(40px)"
-              pointerEvents="none"
+            {segments.map((segment, i) => (
+              <Box
+                as="span"
+                display="block"
+                key={segment}
+                color={i === segments.length - 1 ? 'phosphor.300' : 'gray.50'}
+              >
+                {segment.trim()}
+              </Box>
+            ))}
+          </Heading>
+        </Box>
+
+        <Box gridArea="avatar" alignSelf="start">
+          <PixelAvatar ref={avatarRef} says={saying && tNudge(saying)} />
+        </Box>
+
+        <Box
+          gridArea="panel"
+          position="relative"
+          mt={{ base: `${CREW_HEIGHT - 16}px`, md: 0 }}
+          minH={{ md: '280px' }}
+        >
+          <ChatCrew ref={crewRef} />
+          {/* Out of the flow: a long conversation scrolls instead of growing */}
+          <Box position={{ md: 'absolute' }} inset={{ md: 0 }}>
+            <HeroChat
+              locale={locale}
+              isInviting={isInviting}
+              onEvent={handleChatEvent}
             />
-            {/* Three.js deferred until browser idle — prevents blocking LCP */}
-            {loadThreeD && <VoxelMeHomepage />}
-          </MotionBox>
-        </GridItem>
+          </Box>
+        </Box>
+
+        <HStack gridArea="actions" gap={3} flexWrap="wrap">
+          <Button asChild size="lg" {...primaryButton}>
+            <NextLink href="/experience" className="group">
+              {t('bottomPortfolio')} <ArrowIcon />
+            </NextLink>
+          </Button>
+          <Button asChild size="lg" variant="outline" {...outlineButton}>
+            <NextLink href="/blog">{t('bottomBlog')}</NextLink>
+          </Button>
+        </HStack>
       </Grid>
     </Box>
   )

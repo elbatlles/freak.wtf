@@ -1,12 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createOpenAI } from '@ai-sdk/openai'
-import { cosineSimilarity, embed, generateText } from 'ai'
+import { cosineSimilarity, embed } from 'ai'
 import { globSync } from 'glob'
 import matter from 'gray-matter'
 
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY })
-const chatModel = (id: string) => openai(id)
 const embeddingModel = () => openai.textEmbeddingModel('text-embedding-3-small')
 
 export type MemoryType = 'core' | 'timeline' | 'project' | 'note'
@@ -25,35 +24,8 @@ export interface MemoryDocument {
   sourcePath: string
 }
 
-export interface RetrievalResult {
-  answer: string
-  sources: string[]
-  confidence: 'high' | 'medium' | 'low'
-  limitedMatch: boolean
-}
-
 const MEMORY_ROOT = path.join(process.cwd(), 'content', 'memory')
-const DEFAULT_MODEL_TIMEOUT_MS = 15000
-const parsedTimeout = Number(
-  process.env.OPENAI_TIMEOUT_MS || DEFAULT_MODEL_TIMEOUT_MS
-)
-const MODEL_TIMEOUT_MS =
-  Number.isFinite(parsedTimeout) &&
-  parsedTimeout >= 1000 &&
-  parsedTimeout <= 60000
-    ? parsedTimeout
-    : DEFAULT_MODEL_TIMEOUT_MS
-
 const normalize = (value: string) => value.toLowerCase().trim()
-
-const stripMarkdown = (value: string) =>
-  value
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/[>#*_~-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
 
 const asArray = (value: unknown): string[] => {
   if (Array.isArray(value)) return value.map(String)
@@ -112,7 +84,7 @@ export const loadMemoryDocuments = (): MemoryDocument[] => {
           .filter(Boolean) as IntentSignal[],
         priority: Number(data.priority || 3),
         confidence: (data.confidence as 'high' | 'medium' | 'low') || 'medium',
-        body: stripMarkdown(content),
+        body: content.trim(),
         sourcePath: filePath.replace(`${process.cwd()}/`, '')
       }
     })
@@ -120,25 +92,20 @@ export const loadMemoryDocuments = (): MemoryDocument[] => {
   return documentCache
 }
 
-const pickConfidence = (score: number): 'high' | 'medium' | 'low' =>
-  score >= 0.2 ? 'high' : score >= 0.12 ? 'medium' : 'low'
-
 export const selectMemoryContext = async (
   query: string,
   count = 4
-): Promise<{
-  docs: MemoryDocument[]
-  confidence: 'high' | 'medium' | 'low'
-}> => {
+): Promise<MemoryDocument[]> => {
   const docs = loadMemoryDocuments()
   const store = loadEmbeddingStore()
 
   const { embedding: queryEmbedding } = await embed({
     model: embeddingModel(),
-    value: query
+    value: query,
+    maxRetries: 1
   })
 
-  const sorted = docs
+  return docs
     .map(doc => {
       const entry = store.find(e => e.id === doc.id)
       return {
@@ -147,71 +114,6 @@ export const selectMemoryContext = async (
       }
     })
     .sort((a, b) => b.score - a.score)
-
-  const selected = sorted.slice(0, count)
-  return {
-    docs: selected.map(s => s.doc),
-    confidence: pickConfidence(selected[0]?.score ?? 0)
-  }
-}
-
-const generateAnswer = async (
-  query: string,
-  docs: MemoryDocument[],
-  trace: boolean,
-  locale: 'en' | 'es'
-): Promise<string | null> => {
-  if (!process.env.OPENAI_API_KEY) return null
-
-  const system = loadSystemPrompt(locale)
-  if (!system) return null
-
-  const context = docs
-    .map(doc => `${doc.id} | ${doc.title} | ${doc.period}\n${doc.body}`)
-    .join('\n\n')
-
-  const prompt = trace
-    ? `Topic to trace through my experience: ${query}\n\nMemory context:\n${context}`
-    : `${query}\n\nRelevant context from my memory:\n${context}`
-
-  try {
-    const { text } = await generateText({
-      model: chatModel(process.env.OPENAI_MODEL || 'gpt-4o-mini'),
-      system,
-      prompt,
-      temperature: 0.4,
-      abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS)
-    })
-    return text?.trim() || null
-  } catch {
-    return null
-  }
-}
-
-export const askMemory = async (
-  query: string,
-  options?: { trace?: boolean; locale?: string }
-): Promise<RetrievalResult> => {
-  const safeQuery = String(query || '')
-    .trim()
-    .slice(0, 500)
-  const trace = Boolean(options?.trace)
-  const locale = options?.locale === 'es' ? 'es' : 'en'
-
-  const { docs, confidence } = await selectMemoryContext(
-    safeQuery,
-    trace ? 6 : 4
-  )
-  const answer =
-    (await generateAnswer(safeQuery, docs, trace, locale)) ??
-    (locale === 'es'
-      ? 'No pude generar una respuesta. Comprueba la configuración de OpenAI.'
-      : 'Could not generate a response. Check the OpenAI configuration.')
-
-  return {
-    answer,
-    sources: docs.map(d => d.id),
-    confidence,
-    limitedMatch: confidence === 'low'
-  }
+    .slice(0, count)
+    .map(({ doc }) => doc)
 }

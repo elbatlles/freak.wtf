@@ -29,18 +29,12 @@ export default class Document extends NextDocument<MyDocumentProps> {
       >
         <Head>
           {/* Performance hints */}
-          <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-            crossOrigin=""
-          />
           <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
           {/* PWA / Theme color — matches body bg (#0a0e0b) */}
           <meta name="theme-color" content="#0a0e0b" />
           <meta name="format-detection" content="telephone=no" />
         </Head>
-        <style>{`@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }`}</style>
         <body>
           <Main />
           <NextScript />

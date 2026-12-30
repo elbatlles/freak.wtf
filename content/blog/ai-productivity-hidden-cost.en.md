@@ -6,6 +6,15 @@ category: 'development'
 tags: ['ai', 'productivity', 'enterprise', 'judgment']
 author: 'Angel Batlles'
 image: '/images/contents/ai-this-is-fine.png'
+recap:
+  - scene: clash
+    text: 'My team shipped a change that worked. Another team shipped theirs… and a bug showed up.'
+  - scene: answers
+    text: 'AI gave me four solutions. All of them valid. None of them quite right.'
+  - scene: together
+    text: 'We sat down with the other team. Twenty minutes later we had it: a decision nobody had written down.'
+  - scene: judge
+    text: 'AI makes you faster, much faster. But the judgement is still yours.'
 ---
 
 A few months ago my team shipped a change that worked perfectly. Everything looked fine until another team shipped something on their end and a bug appeared — nothing obvious, the kind that takes time to surface and doesn't point clearly to its origin.

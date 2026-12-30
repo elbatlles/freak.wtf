@@ -1,8 +1,9 @@
 import type { GetServerSideProps } from 'next'
 import { getAllPosts } from '../lib/blog/api'
+import { LINKEDIN_URL } from '../lib/contact'
 import { getI18nProps } from '../lib/i18n'
-import { PROJECTS } from '../lib/seo-projects'
-import { localizedUrl, PROFILES, SITE_NAME, toLocale } from '../lib/site'
+import { PROJECTS } from '../lib/projects'
+import { localizedUrl } from '../lib/seo'
 
 const LABELS = {
   es: { pages: 'Páginas', projects: 'Trabajo y proyectos', links: 'Perfiles' },
@@ -14,14 +15,14 @@ export const getServerSideProps: GetServerSideProps = async ({
   res,
   locale
 }) => {
-  const lang = toLocale(locale)
+  const lang = locale === 'en' ? 'en' : 'es'
   const other = lang === 'es' ? 'en' : 'es'
   const { messages: m } = await getI18nProps(lang)
   const works = m.works as Record<string, string>
   const labels = LABELS[lang]
 
   const lines = [
-    `# ${SITE_NAME}`,
+    '# Angel Batlles',
     '',
     `> ${m.seo.home.description}`,
     '',
@@ -38,7 +39,7 @@ export const getServerSideProps: GetServerSideProps = async ({
     '',
     ...PROJECTS.map(
       p =>
-        `- [${p.name}](${localizedUrl(lang, `/projects/${p.slug}`)}) (${p.period}; ${p.stack.join(', ')}): ${works[p.textKey]}`
+        `- [${p.nameKey ? works[p.nameKey] : p.name}](${localizedUrl(lang, `/projects/${p.id}`)}) (${p.period}; ${p.stack}): ${works[p.textKey]}`
     ),
     '',
     '## Blog',
@@ -50,8 +51,8 @@ export const getServerSideProps: GetServerSideProps = async ({
     '',
     `## ${labels.links}`,
     '',
-    `- [LinkedIn](${PROFILES.linkedin})`,
-    `- [GitHub](${PROFILES.github})`,
+    `- [LinkedIn](${LINKEDIN_URL})`,
+    '- [GitHub](https://github.com/elbatlles)',
     `- [${other === 'en' ? 'English version' : 'Versión en español'}](${localizedUrl(other, '/llms.txt')})`,
     ''
   ]

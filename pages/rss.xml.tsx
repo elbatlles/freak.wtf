@@ -1,13 +1,13 @@
 import type { GetServerSideProps } from 'next'
 import { getAllPosts } from '../lib/blog/api'
 import { getI18nProps } from '../lib/i18n'
-import { escapeXml, localizedUrl, SITE_NAME, toLocale } from '../lib/site'
+import { escapeXml, localizedUrl } from '../lib/seo'
 
 export const getServerSideProps: GetServerSideProps = async ({
   res,
   locale
 }) => {
-  const lang = toLocale(locale)
+  const lang = locale === 'en' ? 'en' : 'es'
   const { messages } = await getI18nProps(lang)
   const items = getAllPosts(lang).map(post => {
     const url = escapeXml(localizedUrl(lang, `/blog/${post.slug}`))
@@ -21,7 +21,7 @@ export const getServerSideProps: GetServerSideProps = async ({
   )
   res.end(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>${SITE_NAME} - Blog</title>
+<title>Angel Batlles - Blog</title>
 <link>${localizedUrl(lang, '/blog')}</link>
 <description>${escapeXml(messages.blog.subtitle)}</description>
 <language>${lang}</language>
