@@ -29,10 +29,6 @@ export const ROOT_COMMANDS = {
       '                  Orchestrator coordinates specialized agents (reviewer,',
       '                  critic) to automate code review, validation & iteration.',
       '                  Vision-capable with token management.',
-      '',
-      '  beefy-guardian  Automated DeFi portfolio manager for Beefy Finance.',
-      '                  Monitors vault APYs, auto-compounds rewards and',
-      '                  rebalances positions using a LAZY HIGH yield strategy.',
       '  ─────────────────────────────────────────────────'
     ],
     env: [
@@ -85,10 +81,6 @@ export const ROOT_COMMANDS = {
       '                  Un orquestador coordina agentes especializados (revisor,',
       '                  crítico) para automatizar revisión, validación e iteración.',
       '                  Con capacidad de visión y gestión de tokens.',
-      '',
-      '  beefy-guardian  Gestor automático de portfolio DeFi en Beefy Finance.',
-      '                  Monitoriza APYs de vaults, auto-compone recompensas y',
-      '                  rebalancea posiciones con estrategia LAZY HIGH.',
       '  ─────────────────────────────────────────────────'
     ],
     env: [

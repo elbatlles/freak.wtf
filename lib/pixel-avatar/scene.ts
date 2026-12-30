@@ -6,7 +6,7 @@ import type { Light } from './atlas'
  */
 export type Nudge = 'call' | 'insist' | 'fetch' | 'sleep'
 
-/** What happens in the chat, as the characters see it */
+/** What happens on the page, as the characters see it */
 export type AvatarEvent =
   | { type: 'typing' }
   | { type: 'asked' }
@@ -14,6 +14,8 @@ export type AvatarEvent =
   | { type: 'answered'; length: number }
   | { type: 'failed' }
   | { type: 'nudge'; nudge: Nudge }
+  /** Somebody is looking at one of the Lab's screens */
+  | { type: 'visit'; screen: number }
 
 /** A drawing that lives on a canvas. Times are in seconds and only grow. */
 export interface PixelScene {
