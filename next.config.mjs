@@ -9,8 +9,6 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   compress: true,
   poweredByHeader: false,
-  // Transpile packages for better tree-shaking
-  transpilePackages: ['three'],
   experimental: {
     optimizePackageImports: [
       '@chakra-ui/react',
@@ -42,6 +40,19 @@ const nextConfig = {
       process.env.NODE_ENV === 'production'
         ? { exclude: ['error', 'warn'] }
         : false
+  },
+  // Here and not in a page, so visitors keep their language
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/experience', permanent: true },
+      { source: '/posts', destination: '/blog', permanent: true },
+      { source: '/terminal', destination: '/', permanent: true },
+      {
+        source: '/blog/automation-safety-intro',
+        destination: '/blog',
+        permanent: true
+      }
+    ]
   },
   async headers() {
     return [
@@ -86,24 +97,6 @@ const nextConfig = {
       },
       {
         source: '/_next/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ]
-      },
-      {
-        source: '/angel.glb',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ]
-      },
-      {
-        source: '/angel-rigged.glb',
         headers: [
           {
             key: 'Cache-Control',

@@ -27,15 +27,6 @@ const walk = (dir: string): string[] => {
   })
 }
 
-const stripMarkdown = (value: string) =>
-  value
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/[>#*_~-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-
 async function main() {
   if (!process.env.OPENAI_API_KEY) {
     console.warn('OPENAI_API_KEY not set — skipping embed')
@@ -52,7 +43,7 @@ async function main() {
     const { data, content } = matter(raw)
     const id = String(data.id || path.basename(filePath, '.md'))
     const title = String(data.title || id)
-    const body = stripMarkdown(content)
+    const body = content.trim()
     // Text sent to the embedding model: title + body for richer semantic coverage
     const text = `${title}\n\n${body}`
     return {

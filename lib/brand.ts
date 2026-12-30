@@ -16,6 +16,17 @@ export const outlineButton = {
   _active: { transform: 'translateY(1px)' }
 } as const
 
+/** Speech bubble: square and thick, like the pixel drawings it belongs to */
+export const pixelBubble = {
+  fontFamily: 'mono',
+  lineHeight: 1.35,
+  color: 'phosphor.200',
+  bg: '#0a0e0e',
+  border: '3px solid',
+  borderColor: 'phosphor.400',
+  animation: 'fade-in 0.2s ease-out'
+} as const
+
 export const accentGradient =
   'linear-gradient(100deg, #7deda4, #46c866)' as const
 

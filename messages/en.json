@@ -1,69 +1,17 @@
 {
   "home": {
-    "title": "Hello, I am a Full-Stack developer specialised in Frontend development with high knowledge in Digital Marketing.",
-    "subName": "Software engineer / AI & CrossFit / Always in beta",
-    "work": "Work",
-    "workText": "I am currently a full stack in TravelPort. I like to create new products and help people to develop their ideas. And when I am not online, I like to play sports.",
-    "bottomPortfolio": "My Experience",
-    "born": "Born in Granollers, Barcelona.",
-    "dai": "Completed CFGS for DAI(Development of Computer Applications)",
-    "grafix": "Worked at Grafix Gestio Informatica! Barcelona",
-    "kumux": "Worked at Kumux! Barcelona",
-    "freelance": "Works as a freelance",
-    "travelport": "Works at Travelport! Barcelona",
-    "learning": "Learning",
-    "like": "Music, Sport, CryptoCurrency",
-    "ssnn": "On the web",
-    "bottonPost": "Popular posts",
-    "present": "to present",
-    "techStack": "Tech Stack",
-    "techStackSubtitle": "Technologies I use day by day",
+    "subName": "I'm Angel Batlles. / By day, software. / By night, AI.",
+    "bottomPortfolio": "See my experience",
     "aboutMe": "About me",
-    "connectTitle": "Let's Connect",
-    "connectSubtitle": "Let's talk about projects",
-    "connectCommand": "contact angel",
+    "connectTitle": "Let's talk",
     "connectCopy": "Copy",
     "connectCopied": "Copied!",
-    "connectInvoke": "or chat with my AI →",
-    "blogTech": "Tech Blog",
-    "blogSubtitle": "Tutorials and experiences",
-    "readMore": "Read →",
-    "alwaysOpen": "Always open to new ideas",
-    "experimentsBtn": "Go to the Lab",
-    "nowTitle": "Now",
-    "nowStatus": "Building at Travelport",
-    "nowDetail": "AI-assisted product experiences. Memory-driven interfaces.",
-    "nowLink": "Full timeline →",
-    "latestPostTitle": "Latest post",
-    "aboutDescription": "Software engineer building weird systems, AI agents and fast interfaces.",
-    "aboutContext": "Currently at Travelport. Previously shipped MVPs for startups from scratch.",
-    "locationBadge": "Barcelona, Spain",
-    "jobBadge": "Senior Developer @ Travelport",
-    "selectedWork": "Selected projects",
-    "allWork": "See all experience",
+    "experimentsBtn": "See what's in the Lab",
+    "aboutDescription": "I'm a software engineer in Barcelona. At Travelport I build SDKs and plugins for travel products used by airlines, hotels and agencies.",
+    "aboutContext": "I've been at it since 2011: online shops, custom apps and startup products from scratch. At night I build agents and automations of my own. Some are useful. Others got a bit out of hand.",
     "latestPosts": "Latest posts",
-    "allPosts": "Go to the blog"
-  },
-  "work": {
-    "textLittlebox": "E-commerce for a subscription box brand targeting camping and outdoor enthusiasts",
-    "textPersonal": "Portfolio and professional services website as a developer",
-    "textPideme": "SaaS platform for restaurants: QR menu, table ordering and integrated payment.",
-    "textAQD": "B2B e-commerce for industrial safety products distribution",
-    "kumuxText": "Development of the corporate website",
-    "grafix": "As a Grafix Worker",
-    "kumux": "As a Kumux Worker",
-    "work": "Works",
-    "pidemeText": "SaaS platform for restaurants: QR menu, table ordering and integrated payment.",
-    "textMedia": "Telemedicine platform with AI-assisted diagnostics",
-    "collaborations": "Collaborations",
-    "landing": "Fundraising landing for hospitalised children",
-    "landingText": "Landing to help raise money for children in hospital",
-    "titleLearning": "Learning projects",
-    "textAvocado": "E-commerce store built to learn Next.js, deployed on Vercel",
-    "textWeatherApp": "Weather app built with React, Redux and Jest to practice modern state management",
-    "textCryptoTracker": "React Native app listing live cryptocurrency prices from a public API",
-    "textScrapper": "JavaScript + Selenium script to auto-book CrossFit classes when a slot opens",
-    "textAppkumux": "Internal web platform for lighting designers at Kumux"
+    "allPosts": "Go to the blog",
+    "bottomBlog": "Read the blog"
   },
   "blog": {
     "title": "Blog",
@@ -77,8 +25,6 @@
     "recentPosts": "Recent Posts",
     "relatedPosts": "Related Posts",
     "sharePost": "Share this post",
-    "commingSoon": "Coming Soon...",
-    "comingSoonText": "I''m preparing amazing content about development, technology and programming. Come back soon!",
     "filters": {
       "all": "All",
       "development": "Development",
@@ -94,7 +40,16 @@
       "architecture": "Architecture"
     },
     "minRead": "{min} min read",
-    "nextPost": "Keep reading"
+    "nextPost": "Keep reading",
+    "recap": {
+      "title": "The short version, in four panels",
+      "skip": "Skip to the text",
+      "next": "Next",
+      "previous": "Previous panel",
+      "goTo": "Go to panel {number}",
+      "read": "Read the whole post",
+      "ask": "Ask Angel"
+    }
   },
   "works": {
     "backToWorks": "Past projects",
@@ -165,10 +120,8 @@
     "title": "Lab",
     "buildingNow": "Building now",
     "pastExperiments": "Past projects",
-    "freakwtf": "This site. Next.js, Chakra UI v3, interactive terminal with AI memory (RAG), 3D voxel avatar, i18n. An ongoing playground for ideas.",
-    "beefyGuardian": "Automated DeFi portfolio manager for Beefy Finance. Monitors vault APYs, auto-compounds rewards and rebalances positions using a LAZY HIGH strategy — chase the highest-yield vaults but only rebalance when the APY gap crosses a threshold, keeping gas costs low.",
+    "freakwtf": "This site. Next.js, Chakra UI v3, chat with AI memory (RAG), pixel art avatar, i18n. An ongoing playground for ideas.",
     "aiDevFlow": "Multi-agent AI system for software dev workflows. An orchestrator coordinates specialised agents (reviewer, critic, vision-capable) to automate code review and iteration.",
-    "auren": "Personal finance app that turns bank statements into answers. Imports CSV/Excel extracts or connects via open banking (PSD2), auto-classifies every transaction and surfaces net worth, budgets, goals and mortgage amortisation. Multi-bank: Bankinter, MyInvestor, Sabadell, N26.",
     "homeAssistant": "Home automation setup using Home Assistant. Devices, automations and dashboards for the house. More hobby than project.",
     "textPideme": "SaaS platform for restaurants: QR menu, table ordering and integrated payment. A freelance project that taught me a lot about product and clients.",
     "textMedia": "Telemedicine platform with AI-assisted diagnostics built for the Chilean health system. Developed with React, Gatsby and Strapi.",
@@ -177,7 +130,15 @@
     "learningProjects": "Learning projects",
     "active": "Active",
     "hobby": "Hobby",
-    "ongoing": "no end date"
+    "ongoing": "no end date",
+    "screens": "Under lock and key",
+    "screensLead": "Three projects I'm working on. Each padlock opens the day I publish it.",
+    "soon": "Coming soon",
+    "clues": {
+      "shield": "It keeps watch while I sleep",
+      "squat": "Was that deep enough?",
+      "coin": "Down to the last cent"
+    }
   },
   "timeline": {
     "title": "My Timeline",
@@ -255,7 +216,7 @@
       },
       "2021": {
         "title": "💼 Freelance & 🚀 Pideme.es",
-        "description": "I leave Kumux and go freelance under the freak.wtf brand. I lead end-to-end MVP development for startups and build Pideme.es — a QR-based ordering system so restaurant customers can order and pay from the table. Stack: React, Next.js, TailwindCSS, Node.js, Strapi."
+        "description": "I leave Kumux and go freelance under the freak.wtf brand. I lead end-to-end MVP development for startups and build Pideme.es — a QR-based ordering system so restaurant customers can order and pay from the table, made with PHP and Laravel."
       },
       "2022": {
         "title": "✈️ Travelport & 👥 New friends",
@@ -278,7 +239,8 @@
   "footer": {
     "timeline": "Timeline",
     "rights": "All Rights Reserved.",
-    "lead": "Got something in mind? Write to me."
+    "lead": "Got something in mind? Write to me.",
+    "sendHome": "Send Angel and Pam home"
   },
   "notFound": {
     "heading": "Not found",
@@ -286,26 +248,6 @@
     "back": "Return to home"
   },
   "seo": {
-    "home": {
-      "title": "Angel Batlles - Software Engineer",
-      "description": "Software engineer building AI agents, weird systems and fast interfaces. Currently at Travelport. Previously shipped MVPs for startups from scratch."
-    },
-    "works": {
-      "title": "Portfolio - Angel Batlles",
-      "description": "Explore my portfolio of web development projects, including React apps, Next.js websites, and full-stack solutions."
-    },
-    "blog": {
-      "title": "Blog - Angel Batlles",
-      "description": "Articles and tutorials about web development, React, TypeScript, Next.js, and modern software engineering practices."
-    },
-    "timeline": {
-      "title": "Timeline - Angel Batlles",
-      "description": "My professional and personal journey as a software developer. Key milestones, achievements, and experiences."
-    },
-    "posts": {
-      "title": "Posts - Angel Batlles",
-      "description": "Latest articles and technical posts about web development and software engineering."
-    },
     "404": {
       "title": "Page not found - Angel Batlles",
       "description": "This page does not exist or was moved. Head back home to keep exploring."
@@ -313,15 +255,46 @@
     "500": {
       "title": "Server error - Angel Batlles",
       "description": "The server hit an error. Try again in a moment."
+    },
+    "home": {
+      "title": "Angel Batlles, software engineer in Barcelona",
+      "description": "Software engineer at Travelport, in Barcelona. At night I build AI agents and automations. Come in and ask my pixel self anything you like."
+    },
+    "blog": {
+      "title": "Blog on software, AI and automation - Angel Batlles",
+      "description": "Thinking out loud about software and AI: what it costs to delegate to it, and how to set limits on automation that runs by itself."
+    },
+    "timeline": {
+      "title": "Timeline: my story - Angel Batlles",
+      "description": "From my first Mega Drive to Travelport: the first computer, the first job in 2011, CrossFit, Pam and everything in between."
+    },
+    "experience": {
+      "title": "Experience - Angel Batlles",
+      "description": "In software since 2011: from PHP online shops to SDKs for Travelport, a global travel platform, by way of Grafix and Kumux."
+    },
+    "lab": {
+      "title": "Lab: AI agents and experiments - Angel Batlles",
+      "description": "What I build on my own: agents, automation and the odd obsession. Also freelance projects and others I made to learn."
     }
   },
-  "terminal": {
-    "banner": "freak.wtf — AI chat",
-    "welcome": [
-      "  Ask me anything about Angel.",
-      "  Work, stack, projects, opinions — type to start.",
-      ""
-    ],
+  "chat": {
+    "title": "Pixel Angel",
+    "subtitle": "An AI answers, using Angel's notes",
+    "welcome": "Hi! Ask me anything about Angel: work, stack, projects, opinions…",
+    "placeholder": "Write a message",
+    "thinking": "Thinking…",
+    "send": "Send",
+    "reset": "Start over",
+    "errorConnect": "Connection error. Please try again.",
+    "errorDisconnect": "Could not connect.",
+    "nudges": {
+      "call": "Hey! Ask me something",
+      "insist": "Hello? The chat doesn't bite!",
+      "fetch": "Pam, fetch a question!",
+      "sleep": "Okay… wake me up if you write"
+    },
+    "errorTooMany": "Too many messages in a row. Wait a moment and ask again.",
+    "errorDailyLimit": "You have reached today's message limit. You can ask again in {hours, plural, one {# hour} other {# hours}}.",
     "examples": [
       "What do you work on?",
       "What's your tech stack?",
@@ -329,10 +302,8 @@
       "What do you think about AI?",
       "How do you approach problem-solving?"
     ],
-    "thinking": "thinking...",
-    "errorConnect": "  Connection error. Please try again.",
-    "errorDisconnect": "  Could not connect.",
-    "send": "Send"
+    "errorResting": "I've run out of battery and can't answer right now. Send me an email and I'll reply myself.",
+    "writeEmail": "Email Angel"
   },
   "ui": {
     "skip": "Skip to content",
@@ -349,5 +320,53 @@
   "serverError": {
     "heading": "Something broke",
     "description": "The server hit an error. Try again in a moment."
+  },
+  "companion": {
+    "sendHome": "Send them home",
+    "arrive": {
+      "home": "I'll come with you!",
+      "experience": "This is where I work by day.",
+      "lab": "This is what I do at night.",
+      "blog": "I came to read for a while too.",
+      "timeline": "So many years… shall we walk through them?",
+      "project": "Let me show you this one.",
+      "other": "Hi! Shall we take a walk?"
+    },
+    "point": ["Look at this one.", "I remember this one well.", "Good eye."],
+    "sniff": [
+      "Pam says there is something here.",
+      "What do you smell, Pam?",
+      "Pam, get down from there!"
+    ],
+    "ask": {
+      "open": "Ask Angel about what is on the screen",
+      "about": "About: {subject}",
+      "hello": "What shall I tell you about this?",
+      "placeholder": "Ask me",
+      "close": "Close",
+      "note": "An AI answers, using my notes",
+      "questions": {
+        "home": ["Tell me more about this", "Where do I start?"],
+        "experience": ["What did you do here?", "What did you learn?"],
+        "lab": ["Why did you make it?", "How does it work?"],
+        "blog": ["Can you sum it up?", "Why did you write it?"],
+        "timeline": ["What was that year like?", "What did you learn?"],
+        "project": ["What did you do here?", "What was the hardest part?"],
+        "other": ["Tell me more about this", "Where do I start?"]
+      }
+    },
+    "call": "Call Angel and Pam",
+    "drop": {
+      "angel": [
+        "Careful, I am carrying a laptop!",
+        "What a view from up there.",
+        "Again!"
+      ],
+      "pam": [
+        "Pam says: again!",
+        "Careful, she is afraid of heights!",
+        "See that, Pam? You were flying!"
+      ]
+    }
   }
 }

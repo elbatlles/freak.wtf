@@ -1,16 +1,36 @@
 import { createOpenAI } from '@ai-sdk/openai'
 import { streamText } from 'ai'
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { getChatModel, MAX_ANSWER_TOKENS } from '../../../lib/chat-model'
+import {
+  BUBBLE_DIRECTIONS,
+  readSeen,
+  searchFor,
+  withSeen
+} from '../../../lib/companion/seen'
 import { getLangfuse } from '../../../lib/langfuse'
 import { loadSystemPrompt, selectMemoryContext } from '../../../lib/memory'
+import {
+  isModelResting,
+  letModelRest,
+  needsOwner
+} from '../../../lib/model-rest'
+import { rejectIfTooMany } from '../../../lib/rate-limit'
 
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY })
-const chatModel = (id: string) => openai(id)
 
 interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
 }
+
+/** The chat does not work, and trying again will not help */
+const sayResting = (res: NextApiResponse, locale: 'en' | 'es') =>
+  res.status(503).json({
+    code: 'resting',
+    message:
+      locale === 'es' ? 'Servicio no disponible.' : 'Service unavailable.'
+  })
 
 export default async function handler(
   req: NextApiRequest,
@@ -22,6 +42,13 @@ export default async function handler(
   }
 
   const locale = req.body?.locale === 'es' ? 'es' : 'en'
+
+  // Before counting the message: it would be unfair to charge the visitor
+  if (!process.env.OPENAI_API_KEY || isModelResting()) {
+    return sayResting(res, locale)
+  }
+  if (rejectIfTooMany(req, res)) return
+
   const rawMessages: unknown[] = Array.isArray(req.body?.messages)
     ? req.body.messages
     : []
@@ -51,70 +78,100 @@ export default async function handler(
     })
   }
 
-  if (!process.env.OPENAI_API_KEY) {
-    return res.status(503).json({
-      message:
-        locale === 'es' ? 'Servicio no disponible.' : 'Service unavailable.'
-    })
+  const question = messages[messages.length - 1].content
+  const seen = readSeen(req.body?.seen)
+  if (seen) {
+    messages[messages.length - 1].content = withSeen(question, seen)
   }
-
-  // Retrieve relevant memory context for the latest user message
-  const lastUserMessage = messages[messages.length - 1].content
-  const { docs } = await selectMemoryContext(lastUserMessage, 4)
-  const baseSystem = loadSystemPrompt(locale)
-  const memoryContext = docs
-    .map(doc => `${doc.id} | ${doc.title} | ${doc.period}\n${doc.body}`)
-    .join('\n\n')
-  const system = memoryContext
-    ? `${baseSystem}\n\nMemory context:\n${memoryContext}`
-    : baseSystem
 
   const lf = getLangfuse()
   const lfTrace = lf?.trace({
     name: 'terminal-invoke',
     input: {
-      query: lastUserMessage,
+      query: question,
       locale,
       turns: messages.length,
-      docs: docs.map(d => d.id)
+      seen: seen && (seen.subject || seen.page)
     }
   })
 
   try {
+    // Without credit this is the first thing to fail
+    const docs = await selectMemoryContext(
+      seen ? searchFor(question, seen) : question,
+      4
+    )
+    lfTrace?.update({ metadata: { docs: docs.map(d => d.id) } })
+    const memoryContext = docs
+      .map(doc => `${doc.id} | ${doc.title} | ${doc.period}\n${doc.body}`)
+      .join('\n\n')
+    const system = [
+      loadSystemPrompt(locale),
+      seen && BUBBLE_DIRECTIONS,
+      memoryContext && `Memory context:\n${memoryContext}`
+    ]
+      .filter(Boolean)
+      .join('\n\n')
+
+    const { id, providerOptions } = getChatModel()
     const result = streamText({
-      model: chatModel(process.env.OPENAI_MODEL || 'gpt-4o-mini'),
+      model: openai(id),
+      providerOptions,
       system,
       messages,
-      temperature: 0.65,
-      abortSignal: AbortSignal.timeout(30000)
+      maxOutputTokens: MAX_ANSWER_TOKENS,
+      maxRetries: 1,
+      abortSignal: AbortSignal.timeout(30000),
+      // They get to the loop below, which is the one that reports them
+      onError: () => {}
     })
 
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
-    res.setHeader('Cache-Control', 'no-cache, no-transform')
-    res.statusCode = 200
-
-    let fullResponse = ''
-    for await (const chunk of result.textStream) {
-      fullResponse += chunk
-      res.write(chunk)
+    let answer = ''
+    // `textStream` ends quietly when something fails: only this one tells
+    for await (const part of result.fullStream) {
+      if (part.type === 'error') throw part.error
+      if (part.type === 'abort') throw new Error('The model took too long')
+      if (part.type !== 'text-delta' || !part.text) continue
+      if (!answer) {
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        res.setHeader('Cache-Control', 'no-cache, no-transform')
+        // How many memory notes back the answer: the avatar's dog brings them
+        res.setHeader('X-Memory-Notes', String(docs.length))
+      }
+      answer += part.text
+      res.write(part.text)
     }
+    if (!answer.trim()) throw new Error('The model answered nothing')
 
-    lfTrace?.update({ output: { answer: fullResponse } })
+    lfTrace?.update({ output: { answer } })
     if (lf) await lf.flushAsync()
 
     res.end()
-  } catch {
+  } catch (error) {
+    const isForOwner = needsOwner(error)
+    if (isForOwner) letModelRest()
+    console.error(
+      isForOwner
+        ? '[chat] OpenAI turned us down: check the credit, the spending limits and the key.'
+        : '[chat] No answer from the model.',
+      error instanceof Error ? error.message : error
+    )
     lfTrace?.update({ output: { error: true } })
-    if (lf) await lf.flushAsync()
+    if (lf) await lf.flushAsync().catch(() => {})
 
-    if (!res.headersSent) {
-      return res.status(500).json({
-        message:
-          locale === 'es'
-            ? 'Error al conectar. Inténtalo de nuevo.'
-            : 'Connection error. Please try again.'
-      })
+    // Half an answer must not look like a whole one: cut the connection
+    if (res.headersSent) {
+      res.destroy()
+      return
     }
-    res.end()
+    if (isForOwner) return sayResting(res, locale)
+    return res.status(500).json({
+      code: 'failed',
+      message:
+        locale === 'es'
+          ? 'Error al conectar. Inténtalo de nuevo.'
+          : 'Connection error. Please try again.'
+    })
   }
 }
