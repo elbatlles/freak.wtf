@@ -1,7 +1,7 @@
 ---
 title: 'My computer is a text file'
 date: '2026-12-30'
-excerpt: 'I work on Linux with NixOS and Hyprland. This is my desktop from the inside: a system written in one file, windows that arrange themselves and a local AI one key away.'
+excerpt: 'I work on Linux with NixOS and Hyprland: a system in one file, a calendar that tells me when to leave and a local AI one key away.'
 category: 'tools'
 tags: ['linux', 'nixos', 'hyprland', 'productivity', 'local-ai']
 author: 'Angel Batlles'
@@ -10,14 +10,14 @@ recap:
   - scene: written
     text: 'My computer is written in a file: programs, services, desktop. All of it.'
   - scene: tiles
-    text: "Windows arrange themselves. I don't move them: I just choose which one to look at."
+    text: 'I have 206 keyboard shortcuts and I know one: the one that finds the rest.'
   - scene: local
     text: 'One key, and I can ask an AI that lives in my own PC.'
   - scene: rewind
     text: "Did I break something? I go back to the copy from an hour ago. That's why I dare to try things."
 ---
 
-Most talk about productivity is about going faster. My desktop is about something else: deciding less. Where do I put this window, which version did I install, how did I leave it last time. Each of those questions is small, but they show up all day long.
+Most talk about productivity is about going faster. My desktop is about something else: deciding less. What time do I have to leave, which version did I install, how did I leave it last time. Each of those questions is small, but they show up all day long.
 
 So I try to answer them once and write the answer down.
 
@@ -44,11 +44,11 @@ Every time I rebuild the system, the previous version stays in the boot menu. On
 
 > What makes me try things isn't being brave. It's knowing the way back.
 
-## Windows arrange themselves
+## 206 shortcuts and I know one
 
-The desktop is Hyprland. I open a terminal and it takes the whole screen; I open another and they share it. I don't drag or resize anything, and I hardly touch the mouse.
+My desktop is Hyprland and I hardly touch the mouse: everything goes through the keyboard. I have 206 shortcuts. Do I know them all? Not even close.
 
-I have 206 keyboard shortcuts. Do I know them all? Not even close. I know one: the one that opens the shortcut search.
+I know one: the one that opens the search. I type what I want to do and it tells me which keys to press.
 
 ![The shortcut search, showing every shortcut about windows](/images/contents/linux-setup-shortcuts.webp)
 
@@ -61,6 +61,18 @@ I have 206 keyboard shortcuts. Do I know them all? Not even close. I know one: t
 It doesn't replace the big models: for serious coding I still use the hosted ones. But for the ten-second question, the one that made you open the browser and end up somewhere else, it's perfect.
 
 I also have the way back: an alias called `gaming` that kicks it out of memory when I want to play.
+
+## The calendar that tells me when to leave
+
+The bar at the top always shows what I have next. If I hover over it, the whole year opens up with the events from all my Google calendars, each in its own color.
+
+![My calendar, in Spanish: the next event in the bar and, below, the list with the time to leave and the minutes by car](/images/contents/linux-setup-calendar.webp)
+
+The best part is the yellow line. If the event has an address, a script works out how long the drive takes with the expected traffic and tells me what time to leave. I get a notification ten minutes before, and another one when it's time to go.
+
+A normal calendar tells you when something starts. This one answers the question I really have: when do I get up from the chair.
+
+*(The events in the screenshot are made up.)*
 
 ## Every project brings its own tools
 

@@ -1,7 +1,7 @@
 ---
 title: 'Mi ordenador es un fichero de texto'
 date: '2026-12-30'
-excerpt: 'Trabajo en Linux con NixOS y Hyprland. Así es mi escritorio por dentro: el sistema escrito en un fichero, ventanas que se colocan solas y una IA local a una tecla.'
+excerpt: 'Trabajo en Linux con NixOS y Hyprland: el sistema en un fichero, un calendario que me dice cuándo salir y una IA local a una tecla.'
 category: 'tools'
 tags: ['linux', 'nixos', 'hyprland', 'productividad', 'ia-local']
 author: 'Angel Batlles'
@@ -10,14 +10,14 @@ recap:
   - scene: written
     text: 'Mi ordenador está escrito en un fichero: programas, servicios, escritorio. Todo.'
   - scene: tiles
-    text: 'Las ventanas se colocan solas. Yo no las muevo: solo elijo cuál miro.'
+    text: 'Tengo 206 atajos de teclado y me sé uno: el que busca los demás.'
   - scene: local
     text: 'Con una tecla le pregunto a una IA que vive en mi propio PC.'
   - scene: rewind
     text: '¿Rompo algo? Vuelvo a la copia de hace una hora. Por eso me atrevo a probar.'
 ---
 
-Cuando se habla de productividad casi siempre se habla de ir más rápido. Mi escritorio va de otra cosa: de decidir menos. Dónde pongo esta ventana, qué versión instalé, cómo lo dejé la última vez. Cada una de esas preguntas es pequeña, pero aparecen todo el día.
+Cuando se habla de productividad casi siempre se habla de ir más rápido. Mi escritorio va de otra cosa: de decidir menos. A qué hora tengo que salir, qué versión instalé, cómo lo dejé la última vez. Cada una de esas preguntas es pequeña, pero aparecen todo el día.
 
 Así que intento contestarlas una sola vez y dejarlo escrito.
 
@@ -44,11 +44,11 @@ Cada vez que reconstruyo el sistema, la versión anterior sigue en el menú de a
 
 > Lo que me hace probar cosas no es ser valiente. Es saber volver.
 
-## Las ventanas se colocan solas
+## 206 atajos y me sé uno
 
-El escritorio es Hyprland. Abro una terminal y ocupa la pantalla; abro otra y se la reparten. No arrastro ni redimensiono nada, y casi no toco el ratón.
+Mi escritorio es Hyprland y casi no toco el ratón: todo va por teclado. Tengo 206 atajos. ¿Me los sé? Ni de lejos.
 
-Tengo 206 atajos de teclado. ¿Me los sé? Ni de lejos. Me sé uno: el que abre el buscador de atajos.
+Me sé uno: el que abre el buscador. Escribo lo que quiero hacer y me dice qué teclas son.
 
 ![El buscador de atajos, con todos los que hablan de ventanas](/images/contents/linux-setup-shortcuts.webp)
 
@@ -61,6 +61,18 @@ Tengo 206 atajos de teclado. ¿Me los sé? Ni de lejos. Me sé uno: el que abre 
 No sustituye a los modelos grandes: para programar en serio sigo usando los de fuera. Pero para la duda de diez segundos, la que te hacía abrir el navegador y acabar en otra cosa, es perfecta.
 
 También tengo el camino contrario: un alias llamado `gaming` que la echa de la memoria cuando quiero jugar.
+
+## El calendario que me dice cuándo salir
+
+La barra de arriba siempre muestra lo próximo que tengo. Si paso el ratón por encima, se abre el año entero con los eventos de todos mis calendarios de Google, cada uno con su color.
+
+![Mi calendario: el próximo evento en la barra y, debajo, la lista con la hora de salir y los minutos en coche](/images/contents/linux-setup-calendar.webp)
+
+Lo mejor es la línea amarilla. Si el evento tiene dirección, un script calcula cuánto tardo en coche con el tráfico previsto y me dice a qué hora tengo que salir. Diez minutos antes salta un aviso, y otro cuando ya toca irse.
+
+Un calendario normal te dice a qué hora empieza algo. Este contesta a la pregunta que de verdad me hago: cuándo me levanto de la silla.
+
+*(La agenda de la captura es inventada.)*
 
 ## Cada proyecto trae sus herramientas
 
