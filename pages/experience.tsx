@@ -53,6 +53,28 @@ const Company = ({ name, period, role, children }: CompanyProps) => (
   </Grid>
 )
 
+/** What I do or did at a company, told in a paragraph */
+const Job = ({
+  text,
+  children
+}: {
+  text: string
+  children?: React.ReactNode
+}) => (
+  <Box>
+    <Text
+      fontSize={{ base: 'lg', md: '2xl' }}
+      lineHeight={1.5}
+      letterSpacing="-0.01em"
+      color="gray.100"
+      maxW="40em"
+    >
+      {text}
+    </Text>
+    {children}
+  </Box>
+)
+
 const Experience = () => {
   const t = useTranslations('experience')
   const ui = useTranslations('ui')
@@ -62,26 +84,25 @@ const Experience = () => {
       <PageHeader title={t('title')} lead={t('lead')} />
 
       <Company
+        name="Cognizant"
+        period={`${t('cognizantStart')} – ${ui('today')}`}
+        role={t('cognizantRole')}
+      >
+        <Job text={t('cognizantDescription')} />
+      </Company>
+
+      <Company
         name="Travelport"
-        period={`2022 – ${ui('today')}`}
+        period="2022 – 2026"
         role={t('travelportRole')}
       >
-        <Box>
-          <Text
-            fontSize={{ base: 'lg', md: '2xl' }}
-            lineHeight={1.5}
-            letterSpacing="-0.01em"
-            color="gray.100"
-            maxW="40em"
-          >
-            {t('travelportDescription')}
-          </Text>
+        <Job text={t('travelportDescription')}>
           <Button asChild variant="outline" mt={7} {...outlineButton}>
             <NextLink href="/projects/travelport">
               {t('travelportCta')}
             </NextLink>
           </Button>
-        </Box>
+        </Job>
       </Company>
 
       <Company name="Kumux" period="2020 – 2021">

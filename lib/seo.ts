@@ -135,7 +135,7 @@ export const structuredData = (page: StructuredPage) => {
       url: SITE_URL,
       image: `${SITE_URL}/android-chrome-512x512.png`,
       jobTitle: 'Software Engineer',
-      worksFor: { '@type': 'Organization', name: 'Travelport' },
+      worksFor: { '@type': 'Organization', name: 'Cognizant' },
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Barcelona',
