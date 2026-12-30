@@ -327,6 +327,7 @@
       "sleep": "Vale… despiértame si escribes"
     },
     "errorTooMany": "Demasiados mensajes seguidos. Espera un poco y vuelve a preguntar.",
+    "errorDailyLimit": "Has llegado al límite de mensajes por hoy. Podrás volver a preguntar en {hours, plural, one {# hora} other {# horas}}.",
     "examples": [
       "¿En qué trabajas?",
       "¿Qué stack usas?",

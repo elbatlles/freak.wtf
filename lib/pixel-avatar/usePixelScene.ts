@@ -21,6 +21,7 @@ type SceneFactory = (
 ) => PixelScene
 
 const FRAME_MS = 1000 / 24
+const MAX_STEP_S = 0.25
 
 const loadSheet = async (src: string) => {
   const image = new window.Image()
@@ -62,16 +63,19 @@ export const usePixelScene = (
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
     let last = 0
-    let start = 0
+    let clock = 0
     let cancelled = false
     let onScreen = true
 
     const tick = (time: number) => {
       raf = requestAnimationFrame(tick)
       if (time - last < FRAME_MS - 2) return
+      // Stands still while nothing is drawn, so whatever happens off screen is
+      // acted out in full once it can be seen
+      clock += Math.min((time - last) / 1000, MAX_STEP_S)
       last = time
       const light = lightAt(new Date().getHours())
-      sceneRef.current?.draw(ctx, performance.now() / 1000 - start, light)
+      sceneRef.current?.draw(ctx, clock, light)
     }
     const resume = () => {
       cancelAnimationFrame(raf)
@@ -96,7 +100,6 @@ export const usePixelScene = (
       .then(loaded => {
         if (cancelled || !loaded) return
         sceneRef.current = create(loaded.sheet, loaded.pixels, still)
-        start = performance.now() / 1000
         setReady(true)
         resume()
       })

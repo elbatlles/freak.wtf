@@ -2,6 +2,8 @@ import { Box, HStack, Input, Text, VStack } from '@chakra-ui/react'
 import type { GetStaticProps } from 'next'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
+import { useTranslations } from 'next-intl'
+import { hoursToWait } from '../lib/chat-wait'
 import { getI18nProps } from '../lib/i18n'
 import {
   type KeyboardEvent,
@@ -44,6 +46,8 @@ export default function TerminalPage() {
 
   const banner = locale === 'es' ? BANNER_ES : BANNER_EN
   const welcome = locale === 'es' ? WELCOME_ES : WELCOME_EN
+
+  const tChat = useTranslations('chat')
 
   const buildWelcome = useCallback(
     (): Message[] =>
@@ -162,11 +166,13 @@ export default function TerminalPage() {
         })
 
         if (res.status === 429) {
+          const hours = hoursToWait(res.headers)
           updateMessage(assistantId, {
-            content:
-              locale === 'es'
-                ? '  Demasiados mensajes seguidos. Espera un poco y vuelve a preguntar.'
-                : '  Too many messages in a row. Wait a moment and ask again.',
+            content: `  ${
+              hours > 0
+                ? tChat('errorDailyLimit', { hours })
+                : tChat('errorTooMany')
+            }`,
             streaming: false
           })
           return
@@ -214,7 +220,7 @@ export default function TerminalPage() {
         inputRef.current?.focus()
       }
     },
-    [busy, locale, buildWelcome, router, updateMessage, append]
+    [busy, locale, buildWelcome, router, updateMessage, append, tChat]
   )
 
   const handleKey = (e: KeyboardEvent<HTMLInputElement>) => {

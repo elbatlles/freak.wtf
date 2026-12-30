@@ -332,6 +332,7 @@
       "sleep": "Okay… wake me up if you write"
     },
     "errorTooMany": "Too many messages in a row. Wait a moment and ask again.",
+    "errorDailyLimit": "You have reached today's message limit. You can ask again in {hours, plural, one {# hour} other {# hours}}.",
     "examples": [
       "What do you work on?",
       "What's your tech stack?",

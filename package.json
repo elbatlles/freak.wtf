@@ -9,6 +9,7 @@
     "analyze": "ANALYZE=true next build --webpack",
     "start": "next start",
     "embed": "tsx scripts/embed.ts",
+    "test": "tsx --test lib/*.test.ts",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --write ."

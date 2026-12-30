@@ -6,7 +6,7 @@ const DAY = 24 * 60 * MINUTE
 /** Messages one visitor can send to the paid model */
 const LIMITS = [
   { windowMs: MINUTE, max: 10 },
-  { windowMs: DAY, max: 80 }
+  { windowMs: DAY, max: 30 }
 ]
 const MAX_VISITORS = 5_000
 
@@ -18,13 +18,14 @@ const visits = new Map<string, number[]>()
 export const takeTurn = (visitor: string, now = Date.now()): number => {
   const recent = (visits.get(visitor) ?? []).filter(at => now - at < DAY)
 
-  for (const { windowMs, max } of LIMITS) {
+  const waits = LIMITS.map(({ windowMs, max }) => {
     const inWindow = recent.filter(at => now - at < windowMs)
-    if (inWindow.length >= max) {
-      const freesUpAt = inWindow[inWindow.length - max] + windowMs
-      return Math.max(1, Math.ceil((freesUpAt - now) / 1000))
-    }
-  }
+    if (inWindow.length < max) return 0
+    const freesUpAt = inWindow[inWindow.length - max] + windowMs
+    return Math.max(1, Math.ceil((freesUpAt - now) / 1000))
+  })
+  const wait = Math.max(...waits)
+  if (wait > 0) return wait
 
   // Back to the end of the map, so the first ones are the longest unseen
   visits.delete(visitor)

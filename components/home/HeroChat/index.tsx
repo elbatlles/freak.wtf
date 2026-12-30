@@ -8,6 +8,7 @@ import {
   useRef,
   useState
 } from 'react'
+import { hoursToWait } from '../../../lib/chat-wait'
 import { ChatBubble, Face, TypingDots } from './ChatBubble'
 import { renderWithLinks } from './RichText'
 import type { HeroChatProps, Message } from './types'
@@ -86,7 +87,10 @@ export const HeroChat = ({
         })
 
         if (!res.ok || !res.body) {
-          fail(t(res.status === 429 ? 'errorTooMany' : 'errorConnect'))
+          const hours = hoursToWait(res.headers)
+          if (res.status !== 429) fail(t('errorConnect'))
+          else if (hours > 0) fail(t('errorDailyLimit', { hours }))
+          else fail(t('errorTooMany'))
           return
         }
 
