@@ -114,7 +114,7 @@ const Lab = () => {
             active
             name="freak.wtf"
             period={`2024 – ${ui('today')}`}
-            field="Next.js / Three.js / RAG"
+            field="Next.js / Canvas / RAG"
             description={t('freakwtf')}
             link={{ href: GITHUB_URL, label: ui('source') }}
           />

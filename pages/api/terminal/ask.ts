@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { getLangfuse } from '../../../lib/langfuse'
 import { askMemory } from '../../../lib/memory'
+import { rejectIfTooMany } from '../../../lib/rate-limit'
 
 const STREAM_CHUNK_SIZE = 48
 const STREAM_CHUNK_REGEX = new RegExp(`.{1,${STREAM_CHUNK_SIZE}}(\\s|$)`, 'g')
@@ -22,6 +23,8 @@ export default async function handler(
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ message: 'Method not allowed' })
   }
+
+  if (rejectIfTooMany(req, res)) return
 
   const query = String(req.body?.query || '').trim()
   const trace = Boolean(req.body?.trace)

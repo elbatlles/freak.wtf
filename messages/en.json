@@ -165,7 +165,7 @@
     "title": "Lab",
     "buildingNow": "Building now",
     "pastExperiments": "Past projects",
-    "freakwtf": "This site. Next.js, Chakra UI v3, interactive terminal with AI memory (RAG), 3D voxel avatar, i18n. An ongoing playground for ideas.",
+    "freakwtf": "This site. Next.js, Chakra UI v3, chat with AI memory (RAG), pixel art avatar, i18n. An ongoing playground for ideas.",
     "beefyGuardian": "Automated DeFi portfolio manager for Beefy Finance. Monitors vault APYs, auto-compounds rewards and rebalances positions using a LAZY HIGH strategy — chase the highest-yield vaults but only rebalance when the APY gap crosses a threshold, keeping gas costs low.",
     "aiDevFlow": "Multi-agent AI system for software dev workflows. An orchestrator coordinates specialised agents (reviewer, critic, vision-capable) to automate code review and iteration.",
     "auren": "Personal finance app that turns bank statements into answers. Imports CSV/Excel extracts or connects via open banking (PSD2), auto-classifies every transaction and surfaces net worth, budgets, goals and mortgage amortisation. Multi-bank: Bankinter, MyInvestor, Sabadell, N26.",
@@ -286,6 +286,14 @@
     "back": "Return to home"
   },
   "seo": {
+    "404": {
+      "title": "Page not found - Angel Batlles",
+      "description": "This page does not exist or was moved. Head back home to keep exploring."
+    },
+    "500": {
+      "title": "Server error - Angel Batlles",
+      "description": "The server hit an error. Try again in a moment."
+    },
     "home": {
       "title": "Angel Batlles - Software Engineer",
       "description": "Software engineer building AI agents, weird systems and fast interfaces. Currently at Travelport. Previously shipped MVPs for startups from scratch."
@@ -305,34 +313,32 @@
     "posts": {
       "title": "Posts - Angel Batlles",
       "description": "Latest articles and technical posts about web development and software engineering."
-    },
-    "404": {
-      "title": "Page not found - Angel Batlles",
-      "description": "This page does not exist or was moved. Head back home to keep exploring."
-    },
-    "500": {
-      "title": "Server error - Angel Batlles",
-      "description": "The server hit an error. Try again in a moment."
     }
   },
-  "terminal": {
-    "banner": "freak.wtf — AI chat",
-    "welcome": [
-      "  Ask me anything about Angel.",
-      "  Work, stack, projects, opinions — type to start.",
-      ""
-    ],
+  "chat": {
+    "title": "Pixel Angel",
+    "subtitle": "An AI answers, using Angel's notes",
+    "welcome": "Hi! Ask me anything about Angel: work, stack, projects, opinions…",
+    "placeholder": "Write a message",
+    "thinking": "Thinking…",
+    "send": "Send",
+    "reset": "Start over",
+    "errorConnect": "Connection error. Please try again.",
+    "errorDisconnect": "Could not connect.",
+    "nudges": {
+      "call": "Hey! Ask me something",
+      "insist": "Hello? The chat doesn't bite!",
+      "fetch": "Pam, fetch a question!",
+      "sleep": "Okay… wake me up if you write"
+    },
+    "errorTooMany": "Too many messages in a row. Wait a moment and ask again.",
     "examples": [
       "What do you work on?",
       "What's your tech stack?",
       "Tell me about your projects",
       "What do you think about AI?",
       "How do you approach problem-solving?"
-    ],
-    "thinking": "thinking...",
-    "errorConnect": "  Connection error. Please try again.",
-    "errorDisconnect": "  Could not connect.",
-    "send": "Send"
+    ]
   },
   "ui": {
     "skip": "Skip to content",

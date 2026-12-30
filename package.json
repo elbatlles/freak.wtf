@@ -39,8 +39,7 @@
     "rehype-stringify": "^10.0.1",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "remark-rehype": "^11.1.2",
-    "three": "^0.184.0"
+    "remark-rehype": "^11.1.2"
   },
   "devDependencies": {
     "@biomejs/biome": "^2",
@@ -48,7 +47,6 @@
     "@types/gtag.js": "^0.0.20",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
-    "@types/three": "^0.184.0",
     "sharp": "^0.34.5",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"

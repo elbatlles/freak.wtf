@@ -9,8 +9,6 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   compress: true,
   poweredByHeader: false,
-  // Transpile packages for better tree-shaking
-  transpilePackages: ['three'],
   experimental: {
     optimizePackageImports: [
       '@chakra-ui/react',
@@ -86,24 +84,6 @@ const nextConfig = {
       },
       {
         source: '/_next/static/(.*)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ]
-      },
-      {
-        source: '/angel.glb',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ]
-      },
-      {
-        source: '/angel-rigged.glb',
         headers: [
           {
             key: 'Cache-Control',

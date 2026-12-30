@@ -161,6 +161,17 @@ export default function TerminalPage() {
           body: JSON.stringify({ messages: turnHistory, locale })
         })
 
+        if (res.status === 429) {
+          updateMessage(assistantId, {
+            content:
+              locale === 'es'
+                ? '  Demasiados mensajes seguidos. Espera un poco y vuelve a preguntar.'
+                : '  Too many messages in a row. Wait a moment and ask again.',
+            streaming: false
+          })
+          return
+        }
+
         if (!res.ok || !res.body) {
           updateMessage(assistantId, {
             content:

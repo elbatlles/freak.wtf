@@ -3,6 +3,7 @@ import { streamText } from 'ai'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { getLangfuse } from '../../../lib/langfuse'
 import { loadSystemPrompt, selectMemoryContext } from '../../../lib/memory'
+import { rejectIfTooMany } from '../../../lib/rate-limit'
 
 const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY })
 const chatModel = (id: string) => openai(id)
@@ -20,6 +21,8 @@ export default async function handler(
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ message: 'Method not allowed' })
   }
+
+  if (rejectIfTooMany(req, res)) return
 
   const locale = req.body?.locale === 'es' ? 'es' : 'en'
   const rawMessages: unknown[] = Array.isArray(req.body?.messages)
@@ -91,6 +94,8 @@ export default async function handler(
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8')
     res.setHeader('Cache-Control', 'no-cache, no-transform')
+    // How many memory notes back the answer: the avatar's dog brings them
+    res.setHeader('X-Memory-Notes', String(docs.length))
     res.statusCode = 200
 
     let fullResponse = ''
