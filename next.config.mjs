@@ -46,6 +46,7 @@ const nextConfig = {
     return [
       { source: '/projects', destination: '/experience', permanent: true },
       { source: '/posts', destination: '/blog', permanent: true },
+      { source: '/terminal', destination: '/', permanent: true },
       {
         source: '/blog/automation-safety-intro',
         destination: '/blog',

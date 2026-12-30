@@ -31,11 +31,6 @@ const Main = ({ children, router, seo }: MainProps) => {
   const ui = useTranslations('ui')
   const isHomepage = router.pathname === '/'
 
-  // Dedicated full-screen pages skip the layout shell entirely
-  if (router.pathname === '/terminal') {
-    return <>{children}</>
-  }
-
   // Also the page's key in the `seo` messages, unless it brings its own texts
   const page = router.pathname.split('/')[1] || 'home'
   const isError = page === '404' || page === '500'
